@@ -185,6 +185,43 @@
             return;
         }
 
+        // Keep the full-page skeleton visible until the stored token is
+        // confirmed by the server, so admin content never flashes before
+        // an expired session redirects to the login page.
+        const authSkeleton = document.getElementById("adminAuthSkeleton");
+        const revealAdminPage = () => {
+            if (!authSkeleton) return;
+            authSkeleton.classList.add("pointer-events-none", "opacity-0");
+            setTimeout(() => authSkeleton.remove(), 220);
+        };
+        const verifyAdminSession = async () => {
+            try {
+                const res = await fetch("/api/admin/session", {
+                    headers: {
+                        Accept: "application/json",
+                        Authorization: "Bearer " + token(),
+                    },
+                });
+                const data = await res.json().catch(() => ({}));
+
+                if (res.ok && data.success) {
+                    revealAdminPage();
+                    return;
+                }
+
+                if (res.status === 401 && (await refreshToken())) {
+                    revealAdminPage();
+                    return;
+                }
+
+                clearTokens();
+                window.location.replace("/admin/login");
+            } catch (e) {
+                revealAdminPage();
+            }
+        };
+        verifyAdminSession();
+
         // ── Sidebar (mobile) ──
         const sidebar = document.getElementById("adminSidebar");
         const overlay = document.getElementById("sidebarOverlay");
@@ -203,6 +240,29 @@
         document.querySelectorAll("[data-smooth]").forEach((a) => {
             a.addEventListener("click", () => closeSidebar());
         });
+
+        // ── Avatar dropdown ────────────────────────────────────
+        const userMenuBtn = document.getElementById("adminUserMenuBtn");
+        const userMenu = document.getElementById("adminUserMenu");
+        const userMenuWrap = document.getElementById("adminUserMenuWrap");
+        if (userMenuBtn && userMenu) {
+            const setUserMenu = (open) => {
+                userMenu.classList.toggle("hidden", !open);
+                userMenuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+            };
+            userMenuBtn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                setUserMenu(userMenu.classList.contains("hidden"));
+            });
+            document.addEventListener("click", (e) => {
+                if (!userMenu.classList.contains("hidden") && !userMenuWrap.contains(e.target)) {
+                    setUserMenu(false);
+                }
+            });
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape") setUserMenu(false);
+            });
+        }
 
         // ── Dashboard — page-specific ──────────────────────────
         const dashWrap = document.getElementById("dashboard-section");

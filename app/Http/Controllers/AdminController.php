@@ -5,8 +5,11 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 use App\Models\BlogPost;
 use App\Models\ContactMessage;
+use App\Models\FooterLink;
+use App\Models\FooterSetting;
 use App\Models\GalleryImage;
 use App\Models\HeroSlide;
+use App\Models\HostingPlan;
 use App\Models\Location;
 use App\Models\Faq;
 use App\Models\MarqueeItem;
@@ -1549,6 +1552,348 @@ class AdminController extends Controller
         return $data;
     }
 
+    // ── Hosting Plans CRUD ─────────────────────────────────
+
+    public function hostingPlanApiGateway(Request $request)
+    {
+        if ($request->expectsJson()) {
+            if (auth('admin')->check()) {
+                return $this->hostingPlanIndex($request);
+            }
+
+            return response()->json([
+                'message' => 'Unauthenticated.',
+            ], 401);
+        }
+
+        return $this->hostingPlanView();
+    }
+
+    public function hostingPlanView()
+    {
+        return view('admin.hosting-plans');
+    }
+
+    public function hostingPlanIndex(Request $request)
+    {
+        $plans = HostingPlan::where('seed', false)
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
+
+        return response()->json([
+            'success' => true,
+            'data' => $plans,
+        ]);
+    }
+
+    public function hostingPlanStore(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'name' => 'required|string|max:255',
+            'tagline' => 'nullable|string|max:255',
+            'price' => 'required|string|max:255',
+            'price_prefix' => 'nullable|string|max:100',
+            'period' => 'nullable|string|max:100',
+            'features' => 'nullable|string',
+            'link' => 'nullable|string|max:1000',
+            'featured' => 'nullable|boolean',
+            'sort_order' => 'nullable|integer|min:1',
+        ], [
+            'name.required' => 'Plan name is required.',
+            'price.required' => 'Price is required.',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'success' => false,
+                'errors' => $validator->errors(),
+            ], 422);
+        }
+
+        $data = $this->buildHostingPlanData($validator->validated());
+        $data['seed'] = false;
+
+        $plan = HostingPlan::create($data);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Hosting plan created successfully.',
+            'data' => $plan,
+        ], 201);
+    }
+
+    public function hostingPlanShow(HostingPlan $hostingPlan)
+    {
+        if ($hostingPlan->seed) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Seed hosting plans cannot be managed.',
+            ], 403);
+        }
+
+        return response()->json([
+            'success' => true,
+            'data' => $hostingPlan,
+        ]);
+    }
+
+    public function hostingPlanUpdate(Request $request, HostingPlan $hostingPlan)
+    {
+        if ($hostingPlan->seed) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Seed hosting plans cannot be managed.',
+            ], 403);
+        }
+
+        $validator = Validator::make($request->all(), [
+            'name' => 'required|string|max:255',
+            'tagline' => 'nullable|string|max:255',
+            'price' => 'required|string|max:255',
+            'price_prefix' => 'nullable|string|max:100',
+            'period' => 'nullable|string|max:100',
+            'features' => 'nullable|string',
+            'link' => 'nullable|string|max:1000',
+            'featured' => 'nullable|boolean',
+            'sort_order' => 'nullable|integer|min:1',
+        ], [
+            'name.required' => 'Plan name is required.',
+            'price.required' => 'Price is required.',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'success' => false,
+                'errors' => $validator->errors(),
+            ], 422);
+        }
+
+        $hostingPlan->update($this->buildHostingPlanData($validator->validated()));
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Hosting plan updated successfully.',
+            'data' => $hostingPlan,
+        ]);
+    }
+
+    public function hostingPlanDestroy(HostingPlan $hostingPlan)
+    {
+        if ($hostingPlan->seed) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Seed hosting plans cannot be managed.',
+            ], 403);
+        }
+
+        $hostingPlan->delete();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Hosting plan deleted successfully.',
+        ]);
+    }
+
+    private function buildHostingPlanData(array $data): array
+    {
+        $data['featured'] = isset($data['featured']) && $data['featured'];
+        if (isset($data['features']) && is_string($data['features'])) {
+            $lines = array_filter(array_map('trim', explode("\n", $data['features'])), fn ($line) => $line !== '');
+            $data['features'] = array_values($lines);
+        }
+
+        return $data;
+    }
+
+    // ── Footer Settings & Links ────────────────────────────
+
+    public function footerApiGateway(Request $request)
+    {
+        if ($request->expectsJson()) {
+            if (auth('admin')->check()) {
+                return $this->footerData();
+            }
+
+            return response()->json([
+                'message' => 'Unauthenticated.',
+            ], 401);
+        }
+
+        return $this->footerView();
+    }
+
+    public function footerView()
+    {
+        return view('admin.footer');
+    }
+
+    private function footerData()
+    {
+        $settings = FooterSetting::query()->first()
+            ?? new FooterSetting(FooterSetting::defaults());
+
+        $links = FooterLink::query()
+            ->orderBy('section')
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
+
+        return response()->json([
+            'success' => true,
+            'settings' => $settings,
+            'links' => $links,
+        ]);
+    }
+
+    public function footerNavigationToggle(Request $request, FooterLink $footerLink)
+    {
+        if ($footerLink->section !== 'navigation') {
+            return response()->json([
+                'success' => false,
+                'message' => 'Only footer navigation links can be toggled.',
+            ], 422);
+        }
+
+        $validator = Validator::make($request->all(), [
+            'visible' => 'required|boolean',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'success' => false,
+                'errors' => $validator->errors(),
+            ], 422);
+        }
+
+        $footerLink->update(['is_visible' => $request->boolean('visible')]);
+
+        return response()->json([
+            'success' => true,
+            'message' => $footerLink->is_visible
+                ? 'Link will show in the footer.'
+                : 'Link hidden from the footer.',
+            'data' => $footerLink,
+        ]);
+    }
+
+    public function footerUpdate(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'about_text' => 'nullable|string',
+            'email' => 'nullable|string|max:255',
+            'phone1' => 'nullable|string|max:100',
+            'phone2' => 'nullable|string|max:100',
+            'head_office_address' => 'nullable|string|max:1000',
+            'branch_office_address' => 'nullable|string|max:1000',
+            'facebook_url' => 'nullable|string|max:1000',
+            'twitter_url' => 'nullable|string|max:1000',
+            'linkedin_url' => 'nullable|string|max:1000',
+            'instagram_url' => 'nullable|string|max:1000',
+            'copyright_text' => 'nullable|string|max:255',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'success' => false,
+                'errors' => $validator->errors(),
+            ], 422);
+        }
+
+        $settings = FooterSetting::query()->first() ?? new FooterSetting();
+        $settings->fill($validator->validated());
+        $settings->save();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Footer settings updated successfully.',
+            'settings' => $settings,
+        ]);
+    }
+
+    public function footerLinkStore(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'section' => 'required|string|in:bottom',
+            'label' => 'required|string|max:255',
+            'url' => 'required|string|max:1000',
+            'sort_order' => 'nullable|integer|min:1',
+        ], [
+            'section.in' => 'Only bottom bar links can be added. Use the navigation toggles to control menu items.',
+            'section.required' => 'Link section is required.',
+            'label.required' => 'Link label is required.',
+            'url.required' => 'Link URL is required.',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'success' => false,
+                'errors' => $validator->errors(),
+            ], 422);
+        }
+
+        $link = FooterLink::create($validator->validated());
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Footer link added successfully.',
+            'data' => $link,
+        ], 201);
+    }
+
+    public function footerLinkUpdate(Request $request, FooterLink $footerLink)
+    {
+        if ($footerLink->section !== 'bottom') {
+            return response()->json([
+                'success' => false,
+                'message' => 'Navigation links are managed with the visibility toggles.',
+            ], 403);
+        }
+
+        $validator = Validator::make($request->all(), [
+            'section' => 'required|string|in:bottom',
+            'label' => 'required|string|max:255',
+            'url' => 'required|string|max:1000',
+            'sort_order' => 'nullable|integer|min:1',
+        ], [
+            'section.in' => 'Only bottom bar links can be updated.',
+            'section.required' => 'Link section is required.',
+            'label.required' => 'Link label is required.',
+            'url.required' => 'Link URL is required.',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'success' => false,
+                'errors' => $validator->errors(),
+            ], 422);
+        }
+
+        $footerLink->update($validator->validated());
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Footer link updated successfully.',
+            'data' => $footerLink,
+        ]);
+    }
+
+    public function footerLinkDestroy(FooterLink $footerLink)
+    {
+        if ($footerLink->section !== 'bottom') {
+            return response()->json([
+                'success' => false,
+                'message' => 'Navigation links cannot be deleted, only hidden with the toggles.',
+            ], 403);
+        }
+
+        $footerLink->delete();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Footer link deleted successfully.',
+        ]);
+    }
 
     // ── FAQs CRUD ────────────────────────────────────────────
 

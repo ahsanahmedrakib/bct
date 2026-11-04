@@ -23,6 +23,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::post('refresh', [AdminAuthController::class, 'refresh'])->name('refresh');
 
     Route::middleware('auth:admin')->group(function () {
+        Route::get('session', [AdminAuthController::class, 'session'])->name('session');
         Route::post('logout', [AdminAuthController::class, 'logout'])->name('logout');
 
         Route::get('dashboard', [AdminController::class, 'dashboard'])->name('dashboard');
@@ -67,6 +68,17 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('pricing-plans', [AdminController::class, 'pricingStore'])->name('pricing-plans.store');
         Route::post('pricing-plans/{pricingPlan}', [AdminController::class, 'pricingUpdate'])->name('pricing-plans.update');
         Route::delete('pricing-plans/{pricingPlan}', [AdminController::class, 'pricingDestroy'])->name('pricing-plans.destroy');
+
+        Route::get('hosting-plans/{hostingPlan}', [AdminController::class, 'hostingPlanShow'])->name('hosting-plans.show');
+        Route::post('hosting-plans', [AdminController::class, 'hostingPlanStore'])->name('hosting-plans.store');
+        Route::post('hosting-plans/{hostingPlan}', [AdminController::class, 'hostingPlanUpdate'])->name('hosting-plans.update');
+        Route::delete('hosting-plans/{hostingPlan}', [AdminController::class, 'hostingPlanDestroy'])->name('hosting-plans.destroy');
+
+        Route::post('footer', [AdminController::class, 'footerUpdate'])->name('footer.update');
+        Route::post('footer/navigation/{footerLink}', [AdminController::class, 'footerNavigationToggle'])->name('footer.navigation.toggle');
+        Route::post('footer/links', [AdminController::class, 'footerLinkStore'])->name('footer.links.store');
+        Route::post('footer/links/{footerLink}', [AdminController::class, 'footerLinkUpdate'])->name('footer.links.update');
+        Route::delete('footer/links/{footerLink}', [AdminController::class, 'footerLinkDestroy'])->name('footer.links.destroy');
 
         Route::get('locations/{location}', [AdminController::class, 'locationShow'])->name('locations.show');
         Route::post('locations', [AdminController::class, 'locationStore'])->name('locations.store');

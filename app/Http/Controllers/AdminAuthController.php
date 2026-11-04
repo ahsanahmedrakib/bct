@@ -81,6 +81,14 @@ class AdminAuthController extends Controller
         ]);
     }
 
+    public function session(): JsonResponse
+    {
+        return response()->json([
+            'success' => true,
+            'admin' => $this->guard()->user(),
+        ]);
+    }
+
     public function refresh(): JsonResponse
     {
         try {

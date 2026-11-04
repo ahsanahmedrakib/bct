@@ -118,40 +118,73 @@
     <div class="reveal reveal-fade-up max-w-365 mx-auto px-6 lg:px-8">
         <h2 class="text-3xl text-center font-bold text-blue-900 mb-12">Hosting Plans</h2>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            @forelse ($hostingPlans as $plan)
+                <div
+                    class="group relative flex h-full flex-col overflow-hidden rounded-2xl border-2 bg-white p-7 shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-all border-blue-100 hover:border-blue-300 hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] hover:-translate-y-1">
+                    <div class="absolute top-0 left-8 w-16 h-1 bg-blue-600 rounded-b-md"></div>
 
-            {{-- Starter Plan --}}
-            <div class="relative border-2 rounded-2xl p-6 shadow-[0_8px_30px_rgb(0,0,0,0.04)] bg-white transition-all h-full border-blue-100 hover:border-blue-300">
-                <div class="absolute top-0 left-8 w-16 h-1 bg-blue-600 rounded-b-md"></div>
-                <h3 class="text-xl font-bold text-slate-900 mb-4">Starter Plan</h3>
-                <div class="flex items-start mb-3"><svg class="w-5 h-5 mr-2 mt-0.5 text-blue-500 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><span class="text-slate-600 text-sm">1 Website Hosting</span></div>
-                <div class="flex items-start mb-3"><svg class="w-5 h-5 mr-2 mt-0.5 text-blue-500 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><span class="text-slate-600 text-sm">10 GB SSD Storage</span></div>
-                <div class="flex items-start mb-3"><svg class="w-5 h-5 mr-2 mt-0.5 text-blue-500 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><span class="text-slate-600 text-sm">Free SSL Certificate</span></div>
-                <div class="flex items-start mb-3"><svg class="w-5 h-5 mr-2 mt-0.5 text-blue-500 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><span class="text-slate-600 text-sm">1 Email Account</span></div>
-                <div class="flex items-start mb-3"><svg class="w-5 h-5 mr-2 mt-0.5 text-blue-500 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><span class="text-slate-600 text-sm">Bandwidth Unmetered</span></div>
-            </div>
+                    @if ($plan->featured)
+                        <span
+                            class="absolute top-4 right-4 rounded-full bg-amber-500 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white shadow">Popular</span>
+                    @endif
 
-            {{-- Business Plan --}}
-            <div class="relative border-2 rounded-2xl p-6 shadow-[0_8px_30px_rgb(0,0,0,0.04)] bg-white transition-all h-full border-blue-100 hover:border-blue-300">
-                <div class="absolute top-0 left-8 w-16 h-1 bg-blue-600 rounded-b-md"></div>
-                <h3 class="text-xl font-bold text-slate-900 mb-4">Business Plan</h3>
-                <div class="flex items-start mb-3"><svg class="w-5 h-5 mr-2 mt-0.5 text-blue-500 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><span class="text-slate-600 text-sm">Unlimited Websites</span></div>
-                <div class="flex items-start mb-3"><svg class="w-5 h-5 mr-2 mt-0.5 text-blue-500 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><span class="text-slate-600 text-sm">50 GB SSD Storage</span></div>
-                <div class="flex items-start mb-3"><svg class="w-5 h-5 mr-2 mt-0.5 text-blue-500 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><span class="text-slate-600 text-sm">Free SSL Certificate</span></div>
-                <div class="flex items-start mb-3"><svg class="w-5 h-5 mr-2 mt-0.5 text-blue-500 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><span class="text-slate-600 text-sm">Unlimited Email Accounts</span></div>
-                <div class="flex items-start mb-3"><svg class="w-5 h-5 mr-2 mt-0.5 text-blue-500 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><span class="text-slate-600 text-sm">Priority Support</span></div>
-            </div>
+                    <h3 class="text-xl font-bold text-slate-900">{{ $plan->name }}</h3>
+                    @if ($plan->tagline)
+                        <p class="mt-1 text-sm text-slate-500">{{ $plan->tagline }}</p>
+                    @endif
 
-            {{-- Enterprise Plan --}}
-            <div class="relative border-2 rounded-2xl p-6 shadow-[0_8px_30px_rgb(0,0,0,0.04)] bg-white transition-all h-full border-blue-100 hover:border-blue-300">
-                <div class="absolute top-0 left-8 w-16 h-1 bg-blue-600 rounded-b-md"></div>
-                <h3 class="text-xl font-bold text-slate-900 mb-4">Enterprise Plan</h3>
-                <div class="flex items-start mb-3"><svg class="w-5 h-5 mr-2 mt-0.5 text-blue-500 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><span class="text-slate-600 text-sm">Unlimited Websites</span></div>
-                <div class="flex items-start mb-3"><svg class="w-5 h-5 mr-2 mt-0.5 text-blue-500 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><span class="text-slate-600 text-sm">200 GB SSD Storage</span></div>
-                <div class="flex items-start mb-3"><svg class="w-5 h-5 mr-2 mt-0.5 text-blue-500 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><span class="text-slate-600 text-sm">Free SSL + Domain</span></div>
-                <div class="flex items-start mb-3"><svg class="w-5 h-5 mr-2 mt-0.5 text-blue-500 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><span class="text-slate-600 text-sm">Unlimited Email Accounts</span></div>
-                <div class="flex items-start mb-3"><svg class="w-5 h-5 mr-2 mt-0.5 text-blue-500 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><span class="text-slate-600 text-sm">Dedicated Support</span></div>
-            </div>
+                    <div class="mt-4 mb-5 flex items-end gap-1">
+                        @if ($plan->price_prefix)
+                            <span class="pb-1.5 text-xs font-semibold uppercase tracking-wide text-slate-500">{{ $plan->price_prefix }}</span>
+                        @endif
+                        <span
+                            class="text-4xl font-extrabold tracking-tight text-transparent bg-clip-text bg-linear-to-r from-brand-blue to-brand-active">{{ $plan->price }}</span>
+                        @if ($plan->period)
+                            <span class="pb-1.5 text-sm font-medium text-slate-500">{{ $plan->period }}</span>
+                        @endif
+                    </div>
 
+                    <div class="mb-5 h-px bg-linear-to-r from-blue-200 via-blue-100 to-transparent"></div>
+
+                    @if (!empty($plan->features))
+                        <ul class="mb-7 flex-1 space-y-3">
+                            @foreach ($plan->features as $feature)
+                                <li class="flex items-start">
+                                    <svg class="w-5 h-5 mr-2 mt-0.5 text-blue-500 shrink-0" xmlns="http://www.w3.org/2000/svg"
+                                        fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                                    </svg>
+                                    <span class="text-sm text-slate-600">{{ $feature }}</span>
+                                </li>
+                            @endforeach
+                        </ul>
+                    @endif
+
+                    <a href="{{ $plan->link ?: route('contact') }}"
+                        class="mt-auto block rounded-full bg-linear-to-r from-brand-blue to-brand-hover px-8 py-3 text-center text-sm font-semibold text-white shadow-lg shadow-brand-blue/25 transition-all duration-300 hover:from-brand-hover hover:to-brand-active hover:-translate-y-0.5 hover:shadow-xl">
+                        Learn More
+                    </a>
+                </div>
+            @empty
+                <div class="col-span-full text-center">
+                    <div
+                        class="rounded-2xl border-2 border-dashed border-blue-200 bg-blue-50/40 px-8 py-16 flex flex-col items-center gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                            stroke-linejoin="round" class="w-10 h-10 text-blue-300">
+                            <rect width="20" height="8" x="2" y="2" rx="2" ry="2"></rect>
+                            <rect width="20" height="8" x="2" y="14" rx="2" ry="2"></rect>
+                            <line x1="6" x2="6.01" y1="6" y2="6"></line>
+                            <line x1="6" x2="6.01" y1="18" y2="18"></line>
+                        </svg>
+                        <p class="text-blue-300 font-medium text-sm">Hosting plans are being updated. Please check back
+                            soon.</p>
+                        <a href="{{ route('contact') }}"
+                            class="text-blue-600 font-medium text-sm hover:text-blue-800 transition-colors">Contact
+                            us for a custom quote</a>
+                    </div>
+                </div>
+            @endforelse
         </div>
     </div>
 </section>

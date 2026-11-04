@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="h-full antialiased">
+<html lang="en" class="admin-layout h-full antialiased">
 
 <head>
     <meta charset="UTF-8">
@@ -7,6 +7,14 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Admin Panel') - BCT</title>
     <meta name="robots" content="noindex, nofollow">
+
+    <script>
+        (function () {
+            if (!localStorage.getItem('bct_admin_token')) {
+                window.location.replace(@json(route('admin.login')));
+            }
+        })();
+    </script>
 
     <link rel="icon" type="image/png" href="{{ asset('/favicon.png') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -20,16 +28,50 @@
 </head>
 
 <body class="h-full bg-slate-100 text-slate-900">
+    {{-- Full-page skeleton shown until the admin session is verified --}}
+    <div id="adminAuthSkeleton" aria-hidden="true"
+        class="fixed inset-0 z-[100] flex bg-slate-100 transition-opacity duration-200">
+        <div class="hidden w-64 shrink-0 bg-[#0b1526] p-4 lg:block">
+            <div class="mx-auto h-8 w-32 animate-pulse rounded bg-white/10"></div>
+            <div class="mt-8 space-y-3">
+                <div class="h-10 animate-pulse rounded-lg bg-white/10"></div>
+                <div class="h-10 animate-pulse rounded-lg bg-white/10"></div>
+                <div class="h-10 animate-pulse rounded-lg bg-white/10"></div>
+                <div class="h-10 animate-pulse rounded-lg bg-white/10"></div>
+                <div class="h-10 animate-pulse rounded-lg bg-white/10"></div>
+                <div class="h-10 animate-pulse rounded-lg bg-white/10"></div>
+            </div>
+        </div>
+        <div class="flex min-w-0 flex-1 flex-col">
+            <div class="flex h-16 items-center justify-between border-b border-slate-200 bg-white px-4 sm:px-6">
+                <div class="space-y-2">
+                    <div class="h-5 w-36 animate-pulse rounded bg-slate-200"></div>
+                    <div class="hidden h-3 w-48 animate-pulse rounded bg-slate-100 sm:block"></div>
+                </div>
+                <div class="h-9 w-9 animate-pulse rounded-full bg-slate-200"></div>
+            </div>
+            <div class="space-y-6 p-4 sm:p-6">
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                    <div class="h-28 animate-pulse rounded-xl border border-slate-200 bg-white"></div>
+                    <div class="h-28 animate-pulse rounded-xl border border-slate-200 bg-white"></div>
+                    <div class="h-28 animate-pulse rounded-xl border border-slate-200 bg-white"></div>
+                    <div class="h-28 animate-pulse rounded-xl border border-slate-200 bg-white"></div>
+                </div>
+                <div class="h-72 animate-pulse rounded-xl border border-slate-200 bg-white"></div>
+            </div>
+        </div>
+    </div>
+
     <div class="min-h-full">
         <aside id="adminSidebar"
-            class="fixed inset-y-0 left-0 z-40 w-64 -translate-x-full bg-[#0b1526] text-white transition-transform duration-200 lg:translate-x-0">
-            <div class="flex h-16 items-center justify-center gap-3 border-b border-white/10 px-6">
+            class="fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full flex-col bg-[#0b1526] text-white transition-transform duration-200 lg:translate-x-0">
+            <div class="flex h-16 shrink-0 items-center justify-center gap-3 border-b border-white/10 px-6">
                 <a href="{{ route('home') }}">
                     <img src="{{ asset('logo-white.svg') }}" alt="Logo">
                 </a>
             </div>
 
-            <nav class="px-3 py-4">
+            <nav class="flex-1 overflow-y-auto px-3 py-4">
                 <p class="px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Menu</p>
                 <a href="{{ route('admin.dashboard-view') }}"
                     class="mt-1 ml-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium {{ request()->routeIs('admin.dashboard-view') ? 'bg-brand-blue text-white' : 'text-slate-200 hover:bg-white/10' }}"
@@ -93,6 +135,18 @@
                     <i class="fa-solid fa-tags w-5 text-center {{ request()->routeIs('admin.pricing-plans') ? 'text-white' : 'text-brand-blue' }}"></i>
                     Pricing Plans
                 </a>
+                <a href="{{ route('admin.hosting-plans') }}"
+                    class="mt-0.5 ml-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium {{ request()->routeIs('admin.hosting-plans') ? 'bg-brand-blue text-white' : 'text-slate-200 hover:bg-white/10' }}"
+                    data-smooth>
+                    <i class="fa-solid fa-server w-5 text-center {{ request()->routeIs('admin.hosting-plans') ? 'text-white' : 'text-brand-blue' }}"></i>
+                    Hosting Plans
+                </a>
+                <a href="{{ route('admin.footer') }}"
+                    class="mt-0.5 ml-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium {{ request()->routeIs('admin.footer') ? 'bg-brand-blue text-white' : 'text-slate-200 hover:bg-white/10' }}"
+                    data-smooth>
+                    <i class="fa-solid fa-shoe-prints w-5 text-center {{ request()->routeIs('admin.footer') ? 'text-white' : 'text-brand-blue' }}"></i>
+                    Footer
+                </a>
                 <a href="{{ route('admin.faqs') }}"
                     class="mt-0.5 ml-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium {{ request()->routeIs('admin.faqs') ? 'bg-brand-blue text-white' : 'text-slate-200 hover:bg-white/10' }}"
                     data-smooth>
@@ -139,10 +193,25 @@
                     </div>
                 </div>
                 <div class="flex items-center gap-3">
-                    <span id="adminName" class="hidden text-sm font-medium text-slate-600 sm:inline">Admin</span>
-                    <div
-                        class="flex h-9 w-9 items-center justify-center rounded-full bg-brand-blue text-sm font-bold text-white">
-                        A
+                    <div id="adminUserMenuWrap" class="relative">
+                        <button id="adminUserMenuBtn" type="button" aria-haspopup="true" aria-expanded="false"
+                            class="flex items-center gap-2 rounded-lg p-1 text-left hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-[#157cc1]/30">
+                            <span id="adminName"
+                                class="hidden text-sm font-medium text-slate-600 sm:inline">Admin</span>
+                            <span
+                                class="flex h-9 w-9 items-center justify-center rounded-full bg-brand-blue text-sm font-bold text-white">
+                                A
+                            </span>
+                            <i class="fa-solid fa-chevron-down text-[10px] text-slate-400"></i>
+                        </button>
+                        <div id="adminUserMenu"
+                            class="absolute right-0 mt-2 hidden w-44 overflow-hidden rounded-lg border border-slate-200 bg-white py-1 shadow-lg">
+                            <a href="{{ route('admin.login') }}" onclick="event.preventDefault(); window.AdminLogout();"
+                                class="flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-red-600 hover:bg-red-50">
+                                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                                Logout
+                            </a>
+                        </div>
                     </div>
                 </div>
             </header>

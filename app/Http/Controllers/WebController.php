@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Category;
+use App\Models\HostingPlan;
 use App\Models\Project;
 
 class WebController extends Controller
@@ -19,7 +20,16 @@ class WebController extends Controller
 
     public function hosting()
     {
-        return view('pages.web.hosting');
+        // If admin (non-seed) plans exist, only admin plans are shown on
+        // the public hosting page. Otherwise the seed plans are shown.
+        $query = HostingPlan::query();
+        if (HostingPlan::where('seed', false)->exists()) {
+            $query->where('seed', false);
+        }
+
+        $hostingPlans = $query->orderBy('sort_order')->orderBy('id')->get();
+
+        return view('pages.web.hosting', compact('hostingPlans'));
     }
 
     public function seo()

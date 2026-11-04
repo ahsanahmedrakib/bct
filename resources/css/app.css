@@ -27,6 +27,15 @@ body {
     border-radius: 0px !important;
 }
 
+.admin-layout {
+    scrollbar-color: var(--color-brand-secondary) transparent;
+}
+
+.admin-layout::-webkit-scrollbar-track,
+.admin-layout ::-webkit-scrollbar-track {
+    background: transparent;
+}
+
 ::-webkit-scrollbar-thumb:hover {
     background: var(--color-brand-secondary-hover);
 }
