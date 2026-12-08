@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\HeroSlide;
 use App\Models\MarqueeItem;
 use App\Models\TeamMember;
+use App\Models\Testimonial;
 
 class HomeController extends Controller
 {
@@ -50,6 +51,13 @@ class HomeController extends Controller
             ->pluck('text')
             ->toArray();
 
-        return view('pages.home', compact('teamMembers', 'heroV2Slides', 'marqueeItems'));
+        // Testimonials: admin (non-seed) entries replace the seed ones.
+        $testimonialQuery = Testimonial::query();
+        if (Testimonial::where('seed', false)->exists()) {
+            $testimonialQuery->where('seed', false);
+        }
+        $testimonials = $testimonialQuery->orderBy('sort_order')->orderBy('id')->get();
+
+        return view('pages.home', compact('teamMembers', 'heroV2Slides', 'marqueeItems', 'testimonials'));
     }
 }

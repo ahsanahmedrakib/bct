@@ -136,6 +136,12 @@
                     <i class="fa-solid fa-server w-5 text-center {{ request()->routeIs('admin.hosting-plans') ? 'text-white' : 'text-brand-blue' }}"></i>
                     Hosting Plans
                 </a>
+                <a href="{{ route('admin.domain-plans') }}"
+                    class="mt-0.5 ml-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium {{ request()->routeIs('admin.domain-plans') ? 'bg-brand-blue text-white' : 'text-slate-200 hover:bg-white/10' }}"
+                    data-smooth>
+                    <i class="fa-solid fa-globe w-5 text-center {{ request()->routeIs('admin.domain-plans') ? 'text-white' : 'text-brand-blue' }}"></i>
+                    Domain Plans
+                </a>
                 <a href="{{ route('admin.footer') }}"
                     class="mt-0.5 ml-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium {{ request()->routeIs('admin.footer') ? 'bg-brand-blue text-white' : 'text-slate-200 hover:bg-white/10' }}"
                     data-smooth>
@@ -147,6 +153,12 @@
                     data-smooth>
                     <i class="fa-solid fa-circle-question w-5 text-center {{ request()->routeIs('admin.faqs') ? 'text-white' : 'text-brand-blue' }}"></i>
                     FAQs
+                </a>
+                <a href="{{ route('admin.testimonials') }}"
+                    class="mt-0.5 ml-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium {{ request()->routeIs('admin.testimonials') ? 'bg-brand-blue text-white' : 'text-slate-200 hover:bg-white/10' }}"
+                    data-smooth>
+                    <i class="fa-solid fa-quote-right w-5 text-center {{ request()->routeIs('admin.testimonials') ? 'text-white' : 'text-brand-blue' }}"></i>
+                    Testimonials
                 </a>
 
                 <p class="mt-4 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Blog</p>

@@ -10,6 +10,7 @@ class HostingPlan extends Model
     use HasFactory;
 
     protected $fillable = [
+        'category_id',
         'name',
         'tagline',
         'price',
@@ -27,4 +28,9 @@ class HostingPlan extends Model
         'featured' => 'boolean',
         'seed' => 'boolean',
     ];
+
+    public function category()
+    {
+        return $this->belongsTo(Category::class);
+    }
 }

@@ -33,9 +33,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/blogs', [App\Http\Controllers\AdminController::class, 'blogView'])->name('blogs');
     Route::get('/pricing-plans', [App\Http\Controllers\AdminController::class, 'pricingView'])->name('pricing-plans');
     Route::get('/hosting-plans', [App\Http\Controllers\AdminController::class, 'hostingPlanView'])->name('hosting-plans');
+    Route::get('/domain-plans', [App\Http\Controllers\AdminController::class, 'domainPlanView'])->name('domain-plans');
     Route::get('/footer', [App\Http\Controllers\AdminController::class, 'footerView'])->name('footer');
     Route::get('/locations', [App\Http\Controllers\AdminController::class, 'locationView'])->name('locations');
     Route::get('/faqs', [App\Http\Controllers\AdminController::class, 'faqView'])->name('faqs');
+    Route::get('/testimonials', [App\Http\Controllers\AdminController::class, 'testimonialView'])->name('testimonials');
     Route::get('/marquee', [App\Http\Controllers\AdminController::class, 'marqueeView'])->name('marquee');
 });
 Route::get('/api/admin/projects', [App\Http\Controllers\AdminController::class, 'projectApiGateway']);
@@ -46,9 +48,11 @@ Route::get('/api/admin/gallery', [App\Http\Controllers\AdminController::class, '
 Route::get('/api/admin/blogs', [App\Http\Controllers\AdminController::class, 'blogApiGateway']);
 Route::get('/api/admin/pricing-plans', [App\Http\Controllers\AdminController::class, 'pricingApiGateway']);
 Route::get('/api/admin/hosting-plans', [App\Http\Controllers\AdminController::class, 'hostingPlanApiGateway']);
+Route::get('/api/admin/domain-plans', [App\Http\Controllers\AdminController::class, 'domainPlanApiGateway']);
 Route::get('/api/admin/footer', [App\Http\Controllers\AdminController::class, 'footerApiGateway']);
 Route::get('/api/admin/locations', [App\Http\Controllers\AdminController::class, 'locationApiGateway']);
 Route::get('/api/admin/faqs', [App\Http\Controllers\AdminController::class, 'faqApiGateway']);
+Route::get('/api/admin/testimonials', [App\Http\Controllers\AdminController::class, 'testimonialApiGateway']);
 Route::get('/api/admin/marquee', [App\Http\Controllers\AdminController::class, 'marqueeApiGateway']);
 Route::get('/industries', [App\Http\Controllers\IndustriesController::class, 'index'])->name('industries');
 Route::prefix('industries')->name('industries.')->group(function () {
@@ -172,7 +176,7 @@ Route::get('/web', [App\Http\Controllers\WebController::class, 'index'])->name('
 Route::prefix('web')->name('web.')->group(function () {
     Route::get('/development', [App\Http\Controllers\WebController::class, 'development'])->name('development');
     Route::get('/ecommerce', [App\Http\Controllers\WebController::class, 'ecommerce'])->name('ecommerce');
-    Route::get('/hosting', [App\Http\Controllers\WebController::class, 'hosting'])->name('hosting');
+    Route::get('/domain-hosting', [App\Http\Controllers\WebController::class, 'hosting'])->name('domain-hosting');
     Route::get('/portfolio', [App\Http\Controllers\WebController::class, 'portfolio'])->name('portfolio');
     Route::get('/seo', [App\Http\Controllers\WebController::class, 'seo'])->name('seo');
 });

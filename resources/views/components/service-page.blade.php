@@ -45,7 +45,7 @@
             <svg class="relative block w-full h-16" viewBox="0 0 1200 120" preserveAspectRatio="none">
                 <path
                     d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V0C73.23,28.79,158.46,59.39,235.9,67.65,264.44,70.67,293.12,61.7,321.39,56.44Z"
-                    fill="#f8fafc"></path>
+                    fill="#ffffff"></path>
             </svg>
         </div>
     </section>
@@ -175,9 +175,8 @@
                             @foreach ($section['items'] ?? [] as $i => $item)
                                 <div class="reveal reveal-fade-up flex items-start gap-3 bg-white rounded-xl p-4 shadow-sm border border-slate-100"
                                     style="animation-delay: {{ $i * 0.05 }}s">
-                                    <svg class="size-5 text-brand-blue shrink-0 mt-0.5"
-                                        xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                        stroke-width="2" stroke="currentColor">
+                                    <svg class="size-5 text-brand-blue shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg"
+                                        fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                                     </svg>
                                     <span class="text-slate-700 text-sm font-medium">{{ $item }}</span>

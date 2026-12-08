@@ -202,7 +202,7 @@
                 preserveAspectRatio="none">
                 <path
                     d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V0C73.23,28.79,158.46,59.39,235.9,67.65,264.44,70.67,293.12,61.7,321.39,56.44Z"
-                    fill="#f8fafc"></path>
+                    fill="#ffffff"></path>
             </svg>
         </div>
     </section>
@@ -244,8 +244,7 @@
                                 <li class="flex items-center text-blue-700 font-medium">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
                                         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round"
-                                        class="size-5 mr-3 text-blue-500">
+                                        stroke-linecap="round" stroke-linejoin="round" class="size-5 mr-3 text-blue-500">
                                         <path
                                             d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3">
                                         </path>
@@ -255,8 +254,7 @@
                                 <li class="flex items-center text-blue-700 font-medium">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
                                         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round"
-                                        class="size-5 mr-3 text-blue-500">
+                                        stroke-linecap="round" stroke-linejoin="round" class="size-5 mr-3 text-blue-500">
                                         <path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
                                         <rect width="20" height="14" x="2" y="6" rx="2"></rect>
                                     </svg>
@@ -265,8 +263,7 @@
                                 <li class="flex items-center text-blue-700 font-medium">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
                                         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round"
-                                        class="size-5 mr-3 text-blue-500">
+                                        stroke-linecap="round" stroke-linejoin="round" class="size-5 mr-3 text-blue-500">
                                         <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
                                     </svg>
                                     Cloud Integrations
@@ -289,8 +286,7 @@
                                 @if ($card['icon'] === 'hard-drive')
                                     <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"
                                         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round"
-                                        class="size-8 text-blue-600 mb-4">
+                                        stroke-linecap="round" stroke-linejoin="round" class="size-8 text-blue-600 mb-4">
                                         <line x1="22" x2="2" y1="12" y2="12"></line>
                                         <path
                                             d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z">
@@ -301,8 +297,7 @@
                                 @elseif($card['icon'] === 'wifi')
                                     <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"
                                         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round"
-                                        class="size-8 text-blue-600 mb-4">
+                                        stroke-linecap="round" stroke-linejoin="round" class="size-8 text-blue-600 mb-4">
                                         <path d="M12 20h.01"></path>
                                         <path d="M2 8.82a15 15 0 0 1 20 0"></path>
                                         <path d="M5 12.859a10 10 0 0 1 14 0"></path>
@@ -311,8 +306,7 @@
                                 @elseif($card['icon'] === 'monitor-cloud')
                                     <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"
                                         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round"
-                                        class="size-8 text-blue-600 mb-4">
+                                        stroke-linecap="round" stroke-linejoin="round" class="size-8 text-blue-600 mb-4">
                                         <rect x="2" y="3" width="20" height="14" rx="2"></rect>
                                         <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
                                     </svg>

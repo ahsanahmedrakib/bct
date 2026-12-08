@@ -1,7 +1,8 @@
 @extends('layouts.app')
 
 @section('title', 'Phone Systems - Bismillah Computer & Technology')
-@section('description', 'Scalable phone systems for small, medium and enterprise businesses. VoIP, cloud and on-premise
+@section('description',
+    'Scalable phone systems for small, medium and enterprise businesses. VoIP, cloud and on-premise
     PBX solutions with automatic call distributor, advanced voice mail, and more.')
 
 @section('content')
@@ -37,7 +38,7 @@
                 viewBox="0 0 1200 120" preserveAspectRatio="none">
                 <path
                     d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V0C73.23,28.79,158.46,59.39,235.9,67.65,264.44,70.67,293.12,61.7,321.39,56.44Z"
-                    fill="#f8fafc"></path>
+                    fill="#ffffff"></path>
             </svg>
         </div>
     </section>
@@ -122,20 +123,20 @@
                         large
                         organisations with mission-critical and multi-site requirements.</p>
                     <ul class="space-y-3 mb-8 text-sm text-slate-600">
-                        <li class="flex items-center"><svg class="size-5 text-blue-600 mr-3 shrink-0"
-                                fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                        <li class="flex items-center"><svg class="size-5 text-blue-600 mr-3 shrink-0" fill="none"
+                                viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                             </svg>Unlimited extensions</li>
-                        <li class="flex items-center"><svg class="size-5 text-blue-600 mr-3 shrink-0"
-                                fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                        <li class="flex items-center"><svg class="size-5 text-blue-600 mr-3 shrink-0" fill="none"
+                                viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                             </svg>Multi-site support</li>
-                        <li class="flex items-center"><svg class="size-5 text-blue-600 mr-3 shrink-0"
-                                fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                        <li class="flex items-center"><svg class="size-5 text-blue-600 mr-3 shrink-0" fill="none"
+                                viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                             </svg>Advanced analytics</li>
-                        <li class="flex items-center"><svg class="size-5 text-blue-600 mr-3 shrink-0"
-                                fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                        <li class="flex items-center"><svg class="size-5 text-blue-600 mr-3 shrink-0" fill="none"
+                                viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                             </svg>Dedicated support</li>
                     </ul>

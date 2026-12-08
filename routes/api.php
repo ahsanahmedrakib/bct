@@ -75,6 +75,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('hosting-plans/{hostingPlan}', [AdminController::class, 'hostingPlanUpdate'])->name('hosting-plans.update');
         Route::delete('hosting-plans/{hostingPlan}', [AdminController::class, 'hostingPlanDestroy'])->name('hosting-plans.destroy');
 
+        Route::get('domain-plans/{domainPlan}', [AdminController::class, 'domainPlanShow'])->name('domain-plans.show');
+        Route::post('domain-plans', [AdminController::class, 'domainPlanStore'])->name('domain-plans.store');
+        Route::post('domain-plans/{domainPlan}', [AdminController::class, 'domainPlanUpdate'])->name('domain-plans.update');
+        Route::delete('domain-plans/{domainPlan}', [AdminController::class, 'domainPlanDestroy'])->name('domain-plans.destroy');
+
         Route::post('footer', [AdminController::class, 'footerUpdate'])->name('footer.update');
         Route::post('footer/navigation/{footerLink}', [AdminController::class, 'footerNavigationToggle'])->name('footer.navigation.toggle');
         Route::post('footer/links', [AdminController::class, 'footerLinkStore'])->name('footer.links.store');
@@ -90,6 +95,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('faqs', [AdminController::class, 'faqStore'])->name('faqs.store');
         Route::post('faqs/{faq}', [AdminController::class, 'faqUpdate'])->name('faqs.update');
         Route::delete('faqs/{faq}', [AdminController::class, 'faqDestroy'])->name('faqs.destroy');
+
+        Route::get('testimonials/{testimonial}', [AdminController::class, 'testimonialShow'])->name('testimonials.show');
+        Route::post('testimonials', [AdminController::class, 'testimonialStore'])->name('testimonials.store');
+        Route::post('testimonials/{testimonial}', [AdminController::class, 'testimonialUpdate'])->name('testimonials.update');
+        Route::delete('testimonials/{testimonial}', [AdminController::class, 'testimonialDestroy'])->name('testimonials.destroy');
 
         Route::get('marquee/{marqueeItem}', [AdminController::class, 'marqueeShow'])->name('marquee.show');
         Route::post('marquee', [AdminController::class, 'marqueeStore'])->name('marquee.store');

@@ -118,6 +118,15 @@
                         <p id="errorName" class="mt-1 hidden text-xs text-red-500"></p>
                     </div>
                     <div>
+                        <label for="formCategory" class="mb-1 block text-sm font-semibold text-slate-700">Category</label>
+                        <select id="formCategory"
+                            class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-[#157cc1] focus:outline-none focus:ring-1 focus:ring-[#157cc1]">
+                            <option value="">Uncategorized</option>
+                        </select>
+                        <p class="mt-1 text-xs text-slate-400">Plans are grouped by category on the public page.</p>
+                        <p id="errorCategoryId" class="mt-1 hidden text-xs text-red-500"></p>
+                    </div>
+                    <div>
                         <label for="formTagline" class="mb-1 block text-sm font-semibold text-slate-700">Tagline</label>
                         <input type="text" id="formTagline"
                             class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-[#157cc1] focus:outline-none focus:ring-1 focus:ring-[#157cc1]"
@@ -266,6 +275,7 @@
                             <h3 class="text-sm font-bold text-slate-900 truncate">${escapeHtml(plan.name)}</h3>
                             ${plan.featured ? '<span class="rounded-full bg-amber-500 px-2.5 py-0.5 text-[10px] font-bold text-white">Popular</span>' : ""}
                         </div>
+                        ${plan.category ? `<span class="mt-1 inline-block rounded-full bg-blue-50 px-2.5 py-0.5 text-[10px] font-semibold text-blue-700">${escapeHtml(plan.category.name)}</span>` : ""}
                         ${plan.tagline ? `<p class="mt-1 text-xs text-slate-500">${escapeHtml(plan.tagline)}</p>` : ""}
                         <p class="mt-2 text-lg font-extrabold text-slate-900">${plan.price_prefix ? `<span class="text-xs font-medium text-slate-500">${escapeHtml(plan.price_prefix)} </span>` : ""}${escapeHtml(plan.price || '')}<span class="ml-1 text-xs font-normal text-slate-500">${escapeHtml(plan.period || '')}</span></p>
                         <ul class="mt-3 space-y-1.5">
@@ -320,6 +330,7 @@
         const form = document.getElementById("planForm");
         const formId = document.getElementById("formId");
         const formName = document.getElementById("formName");
+        const formCategory = document.getElementById("formCategory");
         const formTagline = document.getElementById("formTagline");
         const formPricePrefix = document.getElementById("formPricePrefix");
         const formPrice = document.getElementById("formPrice");
@@ -351,6 +362,7 @@
             if (editMode && plan) {
                 formId.value = plan.id;
                 formName.value = plan.name || "";
+                formCategory.value = plan.category_id || "";
                 formTagline.value = plan.tagline || "";
                 formPricePrefix.value = plan.price_prefix || "";
                 formPrice.value = plan.price || "";
@@ -427,7 +439,7 @@
         });
 
         function clearErrors() {
-            ["errorName", "errorTagline", "errorPricePrefix", "errorPrice", "errorPeriod", "errorFeatures", "errorLink", "errorSortOrder"].forEach(id => {
+            ["errorName", "errorCategoryId", "errorTagline", "errorPricePrefix", "errorPrice", "errorPeriod", "errorFeatures", "errorLink", "errorSortOrder"].forEach(id => {
                 const el = document.getElementById(id);
                 el.textContent = "";
                 hide(el);
@@ -440,7 +452,7 @@
         }
 
         function showErrors(errors) {
-            ["name", "tagline", "price_prefix", "price", "period", "features", "link", "sort_order"].forEach((key) => {
+            ["name", "category_id", "tagline", "price_prefix", "price", "period", "features", "link", "sort_order"].forEach((key) => {
                 if (errors[key]) {
                     const id = "error" + key.split("_").map((p) => p.charAt(0).toUpperCase() + p.slice(1)).join("");
                     const el = document.getElementById(id);
@@ -463,6 +475,7 @@
             const id = formId.value;
             const fd = new FormData();
             fd.append("name", formName.value.trim());
+            if (formCategory.value) fd.append("category_id", formCategory.value);
             fd.append("tagline", formTagline.value.trim());
             if (formPricePrefix.value.trim()) fd.append("price_prefix", formPricePrefix.value.trim());
             fd.append("price", formPrice.value.trim());
@@ -531,6 +544,15 @@
             }
         });
 
+        // ── Category dropdown ────────────────────────────────────
+        async function loadCategoryOptions() {
+            const res = await api("/categories/options?type=hosting");
+            if (res && res.ok) {
+                formCategory.innerHTML = '<option value="">Uncategorized</option>' +
+                    (res.data || []).map((c) => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join("");
+            }
+        }
+
         // ── Init ────────────────────────────────────────────────
         document.addEventListener("DOMContentLoaded", () => {
             window.BctAdminSortable?.(plansGrid, {
@@ -538,6 +560,7 @@
                 reload: loadPlans,
             });
         });
+        loadCategoryOptions();
         loadPlans();
     })();
     </script>

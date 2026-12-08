@@ -18,7 +18,7 @@ class CategorySeeder extends Seeder
         ];
 
         foreach ($categories as $index => $name) {
-            Category::firstOrCreate(['name' => $name], ['seed' => true, 'sort_order' => $index + 1]);
+            Category::firstOrCreate(['name' => $name, 'type' => 'web'], ['seed' => true, 'sort_order' => $index + 1]);
         }
     }
 }

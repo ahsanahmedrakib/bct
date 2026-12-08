@@ -179,6 +179,9 @@
         </style>
     </div>
 
+    {{-- Domain search --}}
+    <x-domain-search />
+
     {{-- do not removed  --}}
     {{-- ======================== HERO SLIDER ======================== --}}
     {{-- <section class="relative w-full overflow-hidden bg-white py-8 md:pt-16">
@@ -678,7 +681,7 @@
                     class="wwog-content flex flex-col gap-6 pt-12 transition-all duration-500 opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0">
                     <p class="text-sm font-light leading-relaxed text-gray-200 md:text-base">Reliable, high-speed cloud
                         hosting and domain registration solutions to keep your web apps online 24/7.</p>
-                    <a href="{{ route('web.hosting') }}"><button
+                    <a href="{{ route('web.domain-hosting') }}"><button
                             class="cursor-pointer inline-flex items-center gap-2 rounded-full bg-white px-6 py-2.5 text-sm font-semibold text-slate-900 transition-transform duration-300 hover:bg-gray-100 hover:scale-105 active:scale-95"><span>View
                                 Details</span><svg class="size-4" fill="none" stroke="currentColor" stroke-width="2"
                                 viewBox="0 0 24 24">
@@ -1141,43 +1144,24 @@
             <div class="reveal fade-left lg:col-span-7 relative w-full">
                 <div class="swiper testimonial-swiper">
                     <div class="swiper-wrapper">
-                        @php
-                            $testimonials = [
-                                [
-                                    'quote' =>
-                                        'Their IT solutions greatly improved our workflow and enhanced productivity across teams. Reliable technology services we can always trust. The team delivered innovative strategies.',
-                                    'name' => 'Bisirat Futsum',
-                                    'role' => 'Digital Manager',
-                                    'avatar' => '/images/home/avatar-01.jpg',
-                                ],
-                                [
-                                    'quote' =>
-                                        'Working with this team transformed our digital operations. Their proactive support and seamless implementation exceeded all our initial expectations.',
-                                    'name' => 'Marcus Vance',
-                                    'role' => 'CTO, TechCorp',
-                                    'avatar' => '/images/home/avatar-02.jpg',
-                                ],
-                                [
-                                    'quote' =>
-                                        'Exceptional quality of work and incredible communication. They guided us every step of the way to complete our cloud migration smoothly.',
-                                    'name' => 'Sarah Jenkins',
-                                    'role' => 'Operations Lead',
-                                    'avatar' => '/images/home/avatar-03.jpg',
-                                ],
-                            ];
-                        @endphp
                         @foreach ($testimonials as $item)
                             <div class="swiper-slide pb-12">
                                 <div class="space-y-8">
                                     <p
                                         class="text-xl sm:text-2xl md:text-[26px] font-normal leading-relaxed text-gray-200 text-justify">
-                                        &quot;{{ $item['quote'] }}&quot;</p>
+                                        &quot;{{ $item->quote }}&quot;</p>
                                     <div class="flex items-center space-x-4">
                                         <div class="relative">
                                             <div
                                                 class="relative size-14 rounded-full overflow-hidden border-2 border-white/10 shadow-lg">
-                                                <img src="{{ $item['avatar'] }}" alt="{{ $item['name'] }}"
-                                                    class="object-cover w-full h-full" />
+                                                @if ($item->avatar)
+                                                    <img src="{{ $item->avatar }}" alt="{{ $item->name }}"
+                                                        class="object-cover w-full h-full" />
+                                                @else
+                                                    <div class="flex h-full w-full items-center justify-center bg-brand-blue text-sm font-bold text-white">
+                                                        {{ collect(explode(' ', $item->name))->map(fn ($part) => mb_substr($part, 0, 1))->take(2)->implode('') }}
+                                                    </div>
+                                                @endif
                                             </div>
                                             <div
                                                 class="absolute -bottom-1 -right-1 bg-brand-secondary text-white p-1 rounded-full shadow-md">
@@ -1194,9 +1178,22 @@
                                         </div>
                                         <div>
                                             <h4 class="font-bold text-white text-base sm:text-lg leading-tight">
-                                                {{ $item['name'] }}</h4>
-                                            <p class="text-gray-400 text-xs sm:text-sm font-medium">{{ $item['role'] }}
+                                                {{ $item->name }}</h4>
+                                            <p class="text-gray-400 text-xs sm:text-sm font-medium">{{ $item->role }}
                                             </p>
+                                            @if ($item->rating)
+                                                <div class="flex items-center gap-0.5 pt-1 text-brand-secondary">
+                                                    @for ($star = 1; $star <= 5; $star++)
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12"
+                                                            viewBox="0 0 24 24" fill="currentColor" stroke="none"
+                                                            class="size-3 {{ $star <= $item->rating ? '' : 'opacity-30' }}">
+                                                            <polygon
+                                                                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                                                            </polygon>
+                                                        </svg>
+                                                    @endfor
+                                                </div>
+                                            @endif
                                         </div>
                                     </div>
                                 </div>

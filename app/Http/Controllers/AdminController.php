@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 use App\Models\BlogPost;
 use App\Models\ContactMessage;
+use App\Models\DomainPlan;
 use App\Models\FooterLink;
 use App\Models\FooterSetting;
 use App\Models\GalleryImage;
@@ -16,9 +17,11 @@ use App\Models\MarqueeItem;
 use App\Models\PricingPlan;
 use App\Models\Project;
 use App\Models\TeamMember;
+use App\Models\Testimonial;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
 
 class AdminController extends Controller
 {
@@ -195,7 +198,7 @@ class AdminController extends Controller
         $validator = Validator::make($request->all(), [
             'title' => 'required|string|max:255',
             'url' => 'required|url|max:500',
-            'category_id' => 'required|integer|exists:categories,id',
+            'category_id' => ['required', 'integer', Rule::exists('categories', 'id')->where('type', 'web')],
             'image' => 'required|image|mimes:png,jpg,jpeg,webp|max:2048',
             'sort_order' => 'nullable|integer|min:1',
         ], [
@@ -263,7 +266,7 @@ class AdminController extends Controller
         $validator = Validator::make($request->all(), [
             'title' => 'required|string|max:255',
             'url' => 'required|url|max:500',
-            'category_id' => 'required|integer|exists:categories,id',
+            'category_id' => ['required', 'integer', Rule::exists('categories', 'id')->where('type', 'web')],
             'image' => 'nullable|image|mimes:png,jpg,jpeg,webp|max:2048',
             'sort_order' => 'nullable|integer|min:1',
         ], [
@@ -351,10 +354,14 @@ class AdminController extends Controller
 
     public function categoryIndex(Request $request)
     {
-        $query = Category::where('seed', false)->withCount('projects');
+        $query = Category::where('seed', false)->withCount(['projects', 'hostingPlans', 'domainPlans']);
 
         if ($request->filled('search')) {
             $query->where('name', 'like', "%{$request->search}%");
+        }
+
+        if ($request->filled('type') && in_array($request->type, ['web', 'hosting', 'domain'], true)) {
+            $query->where('type', $request->type);
         }
 
         $categories = $query->orderBy('sort_order')->orderBy('id')->paginate($this->perPage($request));
@@ -371,11 +378,19 @@ class AdminController extends Controller
         ]);
     }
 
-    public function categoryOptions()
+    public function categoryOptions(Request $request)
     {
+        $type = in_array($request->input('type'), ['web', 'hosting', 'domain'], true)
+            ? $request->input('type')
+            : 'web';
+
         return response()->json([
             'success' => true,
-            'data' => Category::where('seed', false)->orderBy('sort_order')->orderBy('name')->get(['id', 'name']),
+            'data' => Category::where('seed', false)
+                ->where('type', $type)
+                ->orderBy('sort_order')
+                ->orderBy('name')
+                ->get(['id', 'name']),
         ]);
     }
 
@@ -390,18 +405,26 @@ class AdminController extends Controller
 
         return response()->json([
             'success' => true,
-            'data' => $category->loadCount('projects'),
+            'data' => $category->loadCount(['projects', 'hostingPlans', 'domainPlans']),
         ]);
     }
 
     public function categoryStore(Request $request)
     {
+        $type = in_array($request->input('type'), ['web', 'hosting', 'domain'], true)
+            ? $request->input('type')
+            : 'web';
+
         $validator = Validator::make($request->all(), [
-            'name' => 'required|string|max:255|unique:categories,name',
+            'name' => [
+                'required', 'string', 'max:255',
+                Rule::unique('categories', 'name')->where(fn ($q) => $q->where('type', $type)),
+            ],
+            'type' => 'nullable|string|in:web,hosting,domain',
             'sort_order' => 'nullable|integer|min:1',
         ], [
             'name.required' => 'Category name is required.',
-            'name.unique' => 'This category already exists.',
+            'name.unique' => 'This category already exists in this section.',
         ]);
 
         if ($validator->fails()) {
@@ -413,6 +436,7 @@ class AdminController extends Controller
 
         $category = Category::create([
             'name' => $request->name,
+            'type' => $type,
             'sort_order' => (int) $request->input('sort_order', 0),
             'seed' => false,
         ]);
@@ -433,12 +457,22 @@ class AdminController extends Controller
             ], 403);
         }
 
+        $type = in_array($request->input('type'), ['web', 'hosting', 'domain'], true)
+            ? $request->input('type')
+            : $category->type;
+
         $validator = Validator::make($request->all(), [
-            'name' => 'required|string|max:255|unique:categories,name,'.$category->id,
+            'name' => [
+                'required', 'string', 'max:255',
+                Rule::unique('categories', 'name')
+                    ->where(fn ($q) => $q->where('type', $type))
+                    ->ignore($category->id),
+            ],
+            'type' => 'nullable|string|in:web,hosting,domain',
             'sort_order' => 'nullable|integer|min:1',
         ], [
             'name.required' => 'Category name is required.',
-            'name.unique' => 'This category already exists.',
+            'name.unique' => 'This category already exists in this section.',
         ]);
 
         if ($validator->fails()) {
@@ -448,7 +482,7 @@ class AdminController extends Controller
             ], 422);
         }
 
-        $data = ['name' => $request->name];
+        $data = ['name' => $request->name, 'type' => $type];
         if ($request->filled('sort_order')) {
             $data['sort_order'] = (int) $request->input('sort_order');
         }
@@ -471,10 +505,14 @@ class AdminController extends Controller
             ], 403);
         }
 
-        if ($category->projects()->count() > 0) {
+        $inUse = $category->projects()->count()
+            + $category->hostingPlans()->count()
+            + $category->domainPlans()->count();
+
+        if ($inUse > 0) {
             return response()->json([
                 'success' => false,
-                'message' => 'This category has projects. Delete its projects first.',
+                'message' => 'This category is in use. Delete or move its items first.',
             ], 409);
         }
 
@@ -1589,7 +1627,13 @@ class AdminController extends Controller
 
     public function hostingPlanIndex(Request $request)
     {
-        $plans = HostingPlan::where('seed', false)
+        $query = HostingPlan::where('seed', false)->with('category');
+
+        if ($request->filled('category_id')) {
+            $query->where('category_id', $request->category_id);
+        }
+
+        $plans = $query
             ->orderBy('sort_order')
             ->orderBy('id')
             ->get();
@@ -1603,6 +1647,7 @@ class AdminController extends Controller
     public function hostingPlanStore(Request $request)
     {
         $validator = Validator::make($request->all(), [
+            'category_id' => ['nullable', 'integer', Rule::exists('categories', 'id')->where('type', 'hosting')],
             'name' => 'required|string|max:255',
             'tagline' => 'nullable|string|max:255',
             'price' => 'required|string|max:255',
@@ -1661,6 +1706,7 @@ class AdminController extends Controller
         }
 
         $validator = Validator::make($request->all(), [
+            'category_id' => ['nullable', 'integer', Rule::exists('categories', 'id')->where('type', 'hosting')],
             'name' => 'required|string|max:255',
             'tagline' => 'nullable|string|max:255',
             'price' => 'required|string|max:255',
@@ -1717,6 +1763,353 @@ class AdminController extends Controller
         }
 
         return $data;
+    }
+
+    // ── Domain Plans CRUD ─────────────────────────────────
+
+    public function domainPlanApiGateway(Request $request)
+    {
+        if ($request->expectsJson()) {
+            if (auth('admin')->check()) {
+                return $this->domainPlanIndex($request);
+            }
+
+            return response()->json([
+                'message' => 'Unauthenticated.',
+            ], 401);
+        }
+
+        return $this->domainPlanView();
+    }
+
+    public function domainPlanView()
+    {
+        return view('admin.domain-plans');
+    }
+
+    public function domainPlanIndex(Request $request)
+    {
+        $query = DomainPlan::where('seed', false)->with('category');
+
+        if ($request->filled('category_id')) {
+            $query->where('category_id', $request->category_id);
+        }
+
+        $plans = $query
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
+
+        return response()->json([
+            'success' => true,
+            'data' => $plans,
+        ]);
+    }
+
+    public function domainPlanStore(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'category_id' => ['nullable', 'integer', Rule::exists('categories', 'id')->where('type', 'domain')],
+            'name' => 'required|string|max:255',
+            'tagline' => 'nullable|string|max:255',
+            'price' => 'required|string|max:255',
+            'price_prefix' => 'nullable|string|max:100',
+            'period' => 'nullable|string|max:100',
+            'features' => 'nullable|string',
+            'link' => 'nullable|string|max:1000',
+            'featured' => 'nullable|boolean',
+            'sort_order' => 'nullable|integer|min:1',
+        ], [
+            'name.required' => 'Plan name is required.',
+            'price.required' => 'Price is required.',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'success' => false,
+                'errors' => $validator->errors(),
+            ], 422);
+        }
+
+        $data = $this->buildDomainPlanData($validator->validated());
+        $data['seed'] = false;
+
+        $plan = DomainPlan::create($data);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Domain plan created successfully.',
+            'data' => $plan,
+        ], 201);
+    }
+
+    public function domainPlanShow(DomainPlan $domainPlan)
+    {
+        if ($domainPlan->seed) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Seed domain plans cannot be managed.',
+            ], 403);
+        }
+
+        return response()->json([
+            'success' => true,
+            'data' => $domainPlan,
+        ]);
+    }
+
+    public function domainPlanUpdate(Request $request, DomainPlan $domainPlan)
+    {
+        if ($domainPlan->seed) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Seed domain plans cannot be managed.',
+            ], 403);
+        }
+
+        $validator = Validator::make($request->all(), [
+            'category_id' => ['nullable', 'integer', Rule::exists('categories', 'id')->where('type', 'domain')],
+            'name' => 'required|string|max:255',
+            'tagline' => 'nullable|string|max:255',
+            'price' => 'required|string|max:255',
+            'price_prefix' => 'nullable|string|max:100',
+            'period' => 'nullable|string|max:100',
+            'features' => 'nullable|string',
+            'link' => 'nullable|string|max:1000',
+            'featured' => 'nullable|boolean',
+            'sort_order' => 'nullable|integer|min:1',
+        ], [
+            'name.required' => 'Plan name is required.',
+            'price.required' => 'Price is required.',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'success' => false,
+                'errors' => $validator->errors(),
+            ], 422);
+        }
+
+        $domainPlan->update($this->buildDomainPlanData($validator->validated()));
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Domain plan updated successfully.',
+            'data' => $domainPlan,
+        ]);
+    }
+
+    public function domainPlanDestroy(DomainPlan $domainPlan)
+    {
+        if ($domainPlan->seed) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Seed domain plans cannot be managed.',
+            ], 403);
+        }
+
+        $domainPlan->delete();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Domain plan deleted successfully.',
+        ]);
+    }
+
+    private function buildDomainPlanData(array $data): array
+    {
+        $data['featured'] = isset($data['featured']) && $data['featured'];
+        if (isset($data['features']) && is_string($data['features'])) {
+            $lines = array_filter(array_map('trim', explode("\n", $data['features'])), fn ($line) => $line !== '');
+            $data['features'] = array_values($lines);
+        }
+
+        return $data;
+    }
+
+    // ── Testimonials CRUD ─────────────────────────────────
+
+    public function testimonialApiGateway(Request $request)
+    {
+        if ($request->expectsJson()) {
+            if (auth('admin')->check()) {
+                return $this->testimonialIndex($request);
+            }
+
+            return response()->json([
+                'message' => 'Unauthenticated.',
+            ], 401);
+        }
+
+        return $this->testimonialView();
+    }
+
+    public function testimonialView()
+    {
+        return view('admin.testimonials');
+    }
+
+    public function testimonialIndex(Request $request)
+    {
+        $query = Testimonial::where('seed', false);
+
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                    ->orWhere('role', 'like', "%{$search}%")
+                    ->orWhere('quote', 'like', "%{$search}%");
+            });
+        }
+
+        $testimonials = $query->orderBy('sort_order')->orderBy('id')->paginate($this->perPage($request));
+
+        return response()->json([
+            'success' => true,
+            'data' => $testimonials->items(),
+            'pagination' => [
+                'total' => $testimonials->total(),
+                'per_page' => $testimonials->perPage(),
+                'current_page' => $testimonials->currentPage(),
+                'last_page' => $testimonials->lastPage(),
+            ],
+        ]);
+    }
+
+    public function testimonialStore(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'name' => 'required|string|max:255',
+            'role' => 'nullable|string|max:255',
+            'quote' => 'required|string',
+            'avatar' => 'nullable|image|mimes:png,jpg,jpeg,webp,jfif|max:2048',
+            'rating' => 'nullable|integer|min:1|max:5',
+            'sort_order' => 'nullable|integer|min:1',
+        ], [
+            'name.required' => 'Client name is required.',
+            'quote.required' => 'Testimonial text is required.',
+            'avatar.image' => 'File must be an image.',
+            'avatar.mimes' => 'Image must be PNG, JPG, JPEG, WebP, or JFIF.',
+            'avatar.max' => 'Image must not exceed 2MB.',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'success' => false,
+                'errors' => $validator->errors(),
+            ], 422);
+        }
+
+        $data = $validator->validated();
+        $data['seed'] = false;
+        $data['rating'] = (int) $request->input('rating', 5);
+
+        if ($request->hasFile('avatar')) {
+            $file = $request->file('avatar');
+            $filename = time().'_'.preg_replace('/\s+/', '_', strtolower(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME))).'.'.$file->getClientOriginalExtension();
+            $file->move(public_path('images/home/testimonials'), $filename);
+            $data['avatar'] = '/images/home/testimonials/'.$filename;
+        }
+
+        $testimonial = Testimonial::create($data);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Testimonial created successfully.',
+            'data' => $testimonial,
+        ], 201);
+    }
+
+    public function testimonialShow(Testimonial $testimonial)
+    {
+        if ($testimonial->seed) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Seed testimonials cannot be managed.',
+            ], 403);
+        }
+
+        return response()->json([
+            'success' => true,
+            'data' => $testimonial,
+        ]);
+    }
+
+    public function testimonialUpdate(Request $request, Testimonial $testimonial)
+    {
+        if ($testimonial->seed) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Seed testimonials cannot be managed.',
+            ], 403);
+        }
+
+        $validator = Validator::make($request->all(), [
+            'name' => 'required|string|max:255',
+            'role' => 'nullable|string|max:255',
+            'quote' => 'required|string',
+            'avatar' => 'nullable|image|mimes:png,jpg,jpeg,webp,jfif|max:2048',
+            'rating' => 'nullable|integer|min:1|max:5',
+            'sort_order' => 'nullable|integer|min:1',
+        ], [
+            'name.required' => 'Client name is required.',
+            'quote.required' => 'Testimonial text is required.',
+            'avatar.image' => 'File must be an image.',
+            'avatar.mimes' => 'Image must be PNG, JPG, JPEG, WebP, or JFIF.',
+            'avatar.max' => 'Image must not exceed 2MB.',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'success' => false,
+                'errors' => $validator->errors(),
+            ], 422);
+        }
+
+        $data = $validator->validated();
+        $data['rating'] = (int) $request->input('rating', 5);
+
+        if ($request->hasFile('avatar')) {
+            if ($testimonial->avatar && str_starts_with($testimonial->avatar, '/images/home/testimonials/')
+                && file_exists(public_path($testimonial->avatar))) {
+                unlink(public_path($testimonial->avatar));
+            }
+            $file = $request->file('avatar');
+            $filename = time().'_'.preg_replace('/\s+/', '_', strtolower(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME))).'.'.$file->getClientOriginalExtension();
+            $file->move(public_path('images/home/testimonials'), $filename);
+            $data['avatar'] = '/images/home/testimonials/'.$filename;
+        } else {
+            unset($data['avatar']);
+        }
+
+        $testimonial->update($data);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Testimonial updated successfully.',
+            'data' => $testimonial,
+        ]);
+    }
+
+    public function testimonialDestroy(Testimonial $testimonial)
+    {
+        if ($testimonial->seed) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Seed testimonials cannot be managed.',
+            ], 403);
+        }
+
+        if ($testimonial->avatar && str_starts_with($testimonial->avatar, '/images/home/testimonials/')
+            && file_exists(public_path($testimonial->avatar))) {
+            unlink(public_path($testimonial->avatar));
+        }
+        $testimonial->delete();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Testimonial deleted successfully.',
+        ]);
     }
 
     // ── Footer Settings & Links ────────────────────────────
@@ -2376,8 +2769,10 @@ class AdminController extends Controller
             'blogs' => BlogPost::class,
             'pricing-plans' => PricingPlan::class,
             'hosting-plans' => HostingPlan::class,
+            'domain-plans' => DomainPlan::class,
             'locations' => Location::class,
             'faqs' => Faq::class,
+            'testimonials' => Testimonial::class,
             'marquee' => MarqueeItem::class,
             'footer-links' => FooterLink::class,
         ];

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Category;
+use App\Models\DomainPlan;
 use App\Models\HostingPlan;
 use App\Models\Project;
 
@@ -22,14 +23,33 @@ class WebController extends Controller
     {
         // If admin (non-seed) plans exist, only admin plans are shown on
         // the public hosting page. Otherwise the seed plans are shown.
-        $query = HostingPlan::query();
+        $hostingQuery = HostingPlan::with('category');
         if (HostingPlan::where('seed', false)->exists()) {
-            $query->where('seed', false);
+            $hostingQuery->where('seed', false);
         }
 
-        $hostingPlans = $query->orderBy('sort_order')->orderBy('id')->get();
+        $hostingPlans = $hostingQuery->orderBy('sort_order')->orderBy('id')->get();
 
-        return view('pages.web.hosting', compact('hostingPlans'));
+        $domainQuery = DomainPlan::with('category');
+        if (DomainPlan::where('seed', false)->exists()) {
+            $domainQuery->where('seed', false);
+        }
+
+        $domainPlans = $domainQuery->orderBy('sort_order')->orderBy('id')->get();
+
+        $hostingCategories = Category::whereIn('id', $hostingPlans->pluck('category_id')->filter()->unique())
+            ->where('type', 'hosting')
+            ->orderBy('sort_order')
+            ->orderBy('name')
+            ->get();
+
+        $domainCategories = Category::whereIn('id', $domainPlans->pluck('category_id')->filter()->unique())
+            ->where('type', 'domain')
+            ->orderBy('sort_order')
+            ->orderBy('name')
+            ->get();
+
+        return view('pages.web.hosting', compact('hostingPlans', 'domainPlans', 'hostingCategories', 'domainCategories'));
     }
 
     public function seo()
@@ -55,7 +75,7 @@ class WebController extends Controller
 
         // Only show categories that belong to the projects actually displayed.
         $categoryIds = $projects->pluck('category_id')->filter()->unique();
-        $categories = Category::whereIn('id', $categoryIds)->orderBy('sort_order')->orderBy('name')->get();
+        $categories = Category::whereIn('id', $categoryIds)->where('type', 'web')->orderBy('sort_order')->orderBy('name')->get();
 
         return view('pages.web.portfolio', compact('projects', 'categories'));
     }

@@ -63,7 +63,7 @@
                 viewBox="0 0 1200 120" preserveAspectRatio="none">
                 <path
                     d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V0C73.23,28.79,158.46,59.39,235.9,67.65,264.44,70.67,293.12,61.7,321.39,56.44Z"
-                    fill="#f8fafc"></path>
+                    fill="#ffffff"></path>
             </svg>
         </div>
     </section>
@@ -170,7 +170,7 @@
                     $contentOrder = $isReverse ? 'order-1 lg:order-2' : 'order-2 lg:order-1';
                 @endphp
                 <div class="reveal reveal-fade-up grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-                    @if (!empty($section['image']) && ! $isReverse)
+                    @if (!empty($section['image']) && !$isReverse)
                         <div class="order-1 lg:order-2 flex justify-center items-center">
                             <img src="{{ $section['image'] }}" alt="{{ $section['imageAlt'] ?? $section['title'] }}"
                                 height="400" width="600" class="object-cover rounded-xl w-full h-auto" />
@@ -253,8 +253,7 @@
                         </h2>
                     @endif
                     @if (!empty($section['subtitle']))
-                        <p
-                            class="text-slate-500 text-sm leading-relaxed max-w-3xl mx-auto mb-10 text-justify">
+                        <p class="text-slate-500 text-sm leading-relaxed max-w-3xl mx-auto mb-10 text-justify">
                             {{ $section['subtitle'] }}
                         </p>
                     @endif

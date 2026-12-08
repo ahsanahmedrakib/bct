@@ -30,7 +30,7 @@ class ProjectSeeder extends Seeder
         ];
 
         foreach ($projects as $index => $project) {
-            $category = Category::firstOrCreate(['name' => $project['category']], ['seed' => true]);
+            $category = Category::firstOrCreate(['name' => $project['category'], 'type' => 'web'], ['seed' => true]);
             Project::firstOrCreate(
                 ['title' => $project['title']],
                 [
