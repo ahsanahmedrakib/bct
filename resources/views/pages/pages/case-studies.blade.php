@@ -84,7 +84,7 @@
                             <img src="{{ $study['image'] }}" alt="{{ $study['title'] }}"
                                 class="w-full h-72 object-cover group-hover:scale-110 transition-transform duration-500" />
                             <div
-                                class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                                class="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
                                 <div>
                                     <span class="text-brand-blue text-sm font-semibold">{{ $study['category'] }}</span>
                                     <h3 class="text-xl font-bold text-white mt-1">{{ $study['title'] }}</h3>

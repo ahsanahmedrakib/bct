@@ -66,7 +66,7 @@
                         <img src="{{ $project['image'] }}" alt="{{ $project['title'] }}"
                             class="w-full h-72 object-cover group-hover:scale-110 transition-transform duration-500" />
                         <div
-                            class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                            class="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
                             <div>
                                 <span class="text-brand-blue text-sm font-semibold">{{ $project['category'] }}</span>
                                 <h3 class="text-xl font-bold text-white mt-1">{{ $project['title'] }}</h3>
@@ -78,15 +78,15 @@
             {{-- Pagination --}}
             <div class="reveal reveal-fade-up flex items-center justify-center gap-2 mt-12">
                 <a href="#"
-                    class="w-10 h-10 rounded-full bg-brand-blue text-white flex items-center justify-center font-semibold text-sm">1</a>
+                    class="size-10 rounded-full bg-brand-blue text-white flex items-center justify-center font-semibold text-sm">1</a>
                 <a href="#"
-                    class="w-10 h-10 rounded-full bg-brand-light-bg text-heading hover:bg-brand-blue hover:text-white flex items-center justify-center font-semibold text-sm transition-colors">2</a>
+                    class="size-10 rounded-full bg-brand-light-bg text-heading hover:bg-brand-blue hover:text-white flex items-center justify-center font-semibold text-sm transition-colors">2</a>
                 <a href="#"
-                    class="w-10 h-10 rounded-full bg-brand-light-bg text-heading hover:bg-brand-blue hover:text-white flex items-center justify-center font-semibold text-sm transition-colors">3</a>
+                    class="size-10 rounded-full bg-brand-light-bg text-heading hover:bg-brand-blue hover:text-white flex items-center justify-center font-semibold text-sm transition-colors">3</a>
                 <a href="#"
-                    class="w-10 h-10 rounded-full bg-brand-light-bg text-heading hover:bg-brand-blue hover:text-white flex items-center justify-center font-semibold text-sm transition-colors">4</a>
+                    class="size-10 rounded-full bg-brand-light-bg text-heading hover:bg-brand-blue hover:text-white flex items-center justify-center font-semibold text-sm transition-colors">4</a>
                 <a href="#"
-                    class="w-10 h-10 rounded-full bg-brand-light-bg text-heading hover:bg-brand-blue hover:text-white flex items-center justify-center font-semibold text-sm transition-colors">Next</a>
+                    class="size-10 rounded-full bg-brand-light-bg text-heading hover:bg-brand-blue hover:text-white flex items-center justify-center font-semibold text-sm transition-colors">Next</a>
             </div>
         </div>
     </section>

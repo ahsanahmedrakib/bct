@@ -150,7 +150,7 @@
                         <ul class="mb-7 flex-1 space-y-3">
                             @foreach ($plan->features as $feature)
                                 <li class="flex items-start">
-                                    <svg class="w-5 h-5 mr-2 mt-0.5 text-blue-500 shrink-0" xmlns="http://www.w3.org/2000/svg"
+                                    <svg class="size-5 mr-2 mt-0.5 text-blue-500 shrink-0" xmlns="http://www.w3.org/2000/svg"
                                         fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                                     </svg>
@@ -171,7 +171,7 @@
                         class="rounded-2xl border-2 border-dashed border-blue-200 bg-blue-50/40 px-8 py-16 flex flex-col items-center gap-3">
                         <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                            stroke-linejoin="round" class="w-10 h-10 text-blue-300">
+                            stroke-linejoin="round" class="size-10 text-blue-300">
                             <rect width="20" height="8" x="2" y="2" rx="2" ry="2"></rect>
                             <rect width="20" height="8" x="2" y="14" rx="2" ry="2"></rect>
                             <line x1="6" x2="6.01" y1="6" y2="6"></line>
@@ -205,7 +205,7 @@
                     details.</p>
                 <a href="{{ route('contact') }}"
                     class="text-blue-600 font-medium flex items-center hover:text-blue-800">
-                    <svg class="w-4 h-4 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+                    <svg class="size-4 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
                     Get Started Today
                 </a>
             </div>

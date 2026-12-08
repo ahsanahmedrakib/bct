@@ -20,7 +20,7 @@
                     <a href="#services"
                         class="group flex cursor-pointer items-center justify-between px-6 py-4 bg-navy text-white text-sm font-semibold rounded-xl shadow-md hover:bg-navy-active hover:-translate-y-0.5 hover:shadow-lg transition-all">
                         SERVICES
-                        <svg class="w-4 h-4 text-sky-300 group-hover:translate-x-1 transition-transform"
+                        <svg class="size-4 text-sky-300 group-hover:translate-x-1 transition-transform"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />

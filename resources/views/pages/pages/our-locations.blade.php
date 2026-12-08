@@ -11,7 +11,7 @@
             <div class="text-center max-w-2xl mx-auto mb-14">
                 <span
                     class="inline-flex items-center gap-2 px-5 py-1.5 rounded-full bg-blue-50 text-blue-700 text-xs font-bold uppercase tracking-wider mb-4">
-                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                    <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
                         stroke-linecap="round" stroke-linejoin="round">
                         <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
                         <circle cx="12" cy="10" r="3" />
@@ -69,8 +69,8 @@
                         <div class="absolute top-0 left-8 w-16 h-1.5 {{ $bar }} rounded-b-md"></div>
 
                         <div class="flex items-center gap-4 mb-6 mt-6 px-8 pt-2">
-                            <div class="w-12 h-12 rounded-xl {{ $iconBg }} flex items-center justify-center shrink-0">
-                                <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            <div class="size-12 rounded-xl {{ $iconBg }} flex items-center justify-center shrink-0">
+                                <svg class="size-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="4" y="2" width="16" height="20" rx="2" ry="2" />
                                     <line x1="9" y1="22" x2="9" y2="22.01" />
@@ -94,7 +94,7 @@
                         <div class="px-8 pb-8">
                             <ul class="space-y-4 mb-6">
                                 <li class="flex items-start gap-3">
-                                    <svg class="w-4.5 h-4.5 {{ $iconColor }} mt-0.5 shrink-0" viewBox="0 0 24 24"
+                                    <svg class="size-4.5 {{ $iconColor }} mt-0.5 shrink-0" viewBox="0 0 24 24"
                                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                         stroke-linejoin="round">
                                         <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
@@ -103,7 +103,7 @@
                                     <span class="text-sm text-slate-700 leading-relaxed">{{ $loc['address'] }}</span>
                                 </li>
                                 <li class="flex items-start gap-3">
-                                    <svg class="w-4.5 h-4.5 {{ $iconColor }} mt-0.5 shrink-0" viewBox="0 0 24 24"
+                                    <svg class="size-4.5 {{ $iconColor }} mt-0.5 shrink-0" viewBox="0 0 24 24"
                                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                         stroke-linejoin="round">
                                         <path
@@ -120,7 +120,7 @@
                                     </div>
                                 </li>
                                 <li class="flex items-start gap-3">
-                                    <svg class="w-4.5 h-4.5 {{ $iconColor }} mt-0.5 shrink-0" viewBox="0 0 24 24"
+                                    <svg class="size-4.5 {{ $iconColor }} mt-0.5 shrink-0" viewBox="0 0 24 24"
                                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                         stroke-linejoin="round">
                                         <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
@@ -133,7 +133,7 @@
 
                             <a href="{{ $loc['directions_link'] }}" target="_blank" rel="noopener"
                                 class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold {{ $btnFont }} transition-all duration-300">
-                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                     stroke-linecap="round" stroke-linejoin="round">
                                     <polygon points="3 11 22 2 13 21 11 13 3 11" />
                                 </svg>

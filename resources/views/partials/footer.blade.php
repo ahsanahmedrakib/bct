@@ -58,7 +58,7 @@
                     <div class="flex items-center gap-2">
                         @foreach ($socials as $social)
                             <a href="{{ $social['url'] }}" target="_blank" rel="noopener noreferrer"
-                                class="flex items-center justify-center w-10 h-10 transition-opacity hover:opacity-90 {{ $social['bg'] }} rounded-lg"
+                                class="flex items-center justify-center size-10 transition-opacity hover:opacity-90 {{ $social['bg'] }} rounded-lg"
                                 aria-label="{{ $social['label'] }}">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
                                     viewBox="0 0 24 24" fill="currentColor" class="text-white">
@@ -78,7 +78,7 @@
                         @foreach ($navLinks as $link)
                             <li><a href="{{ $link['url'] }}"
                                     class="hover:text-white transition-colors inline-flex items-center gap-2"><span
-                                        class="w-1.5 h-1.5 bg-brand-blue rounded-full shrink-0"></span>{{ $link['label'] }}</a>
+                                        class="size-1.5 bg-brand-blue rounded-full shrink-0"></span>{{ $link['label'] }}</a>
                             </li>
                         @endforeach
                     </ul>
@@ -91,7 +91,7 @@
 
                 @if ($footer->email)
                     <div class="flex items-start gap-3">
-                        <div class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center shrink-0 mt-0.5">
+                        <div class="size-9 rounded-lg bg-white/10 flex items-center justify-center shrink-0 mt-0.5">
                             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
                                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                 stroke-linecap="round" stroke-linejoin="round" class="text-brand-blue">
@@ -109,7 +109,7 @@
 
                 @if ($footer->phone1 || $footer->phone2)
                     <div class="flex items-start gap-3">
-                        <div class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center shrink-0 mt-0.5">
+                        <div class="size-9 rounded-lg bg-white/10 flex items-center justify-center shrink-0 mt-0.5">
                             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
                                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                 stroke-linecap="round" stroke-linejoin="round" class="text-brand-blue">
@@ -134,7 +134,7 @@
 
                 @if ($footer->head_office_address)
                     <div class="flex items-start gap-3">
-                        <div class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center shrink-0 mt-0.5">
+                        <div class="size-9 rounded-lg bg-white/10 flex items-center justify-center shrink-0 mt-0.5">
                             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
                                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                 stroke-linecap="round" stroke-linejoin="round" class="text-brand-blue">
@@ -152,7 +152,7 @@
 
                 @if ($footer->branch_office_address)
                     <div class="flex items-start gap-3">
-                        <div class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center shrink-0 mt-0.5">
+                        <div class="size-9 rounded-lg bg-white/10 flex items-center justify-center shrink-0 mt-0.5">
                             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
                                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                 stroke-linecap="round" stroke-linejoin="round" class="text-brand-blue">
@@ -185,7 +185,7 @@
                     <div class="flex items-center gap-2">
                         @foreach ($socials as $social)
                             <a href="{{ $social['url'] }}" target="_blank" rel="noopener noreferrer"
-                                class="flex items-center justify-center w-10 h-10 transition-opacity hover:opacity-90 {{ $social['bg'] }} rounded-lg"
+                                class="flex items-center justify-center size-10 transition-opacity hover:opacity-90 {{ $social['bg'] }} rounded-lg"
                                 aria-label="{{ $social['label'] }}">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
                                     viewBox="0 0 24 24" fill="currentColor" class="text-white">
@@ -205,7 +205,7 @@
                         @foreach ($navLinks as $link)
                             <li><a href="{{ $link['url'] }}"
                                     class="hover:text-white transition-colors inline-flex items-center gap-2"><span
-                                        class="w-1.5 h-1.5 bg-brand-blue rounded-full shrink-0"></span>{{ $link['label'] }}</a>
+                                        class="size-1.5 bg-brand-blue rounded-full shrink-0"></span>{{ $link['label'] }}</a>
                             </li>
                         @endforeach
                     </ul>
@@ -220,7 +220,7 @@
                         @if ($footer->email)
                             <div class="flex items-start gap-3">
                                 <div
-                                    class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center shrink-0 mt-0.5">
+                                    class="size-9 rounded-lg bg-white/10 flex items-center justify-center shrink-0 mt-0.5">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
                                         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                         stroke-linecap="round" stroke-linejoin="round" class="text-brand-blue">
@@ -238,7 +238,7 @@
                         @if ($footer->phone1 || $footer->phone2)
                             <div class="flex items-start gap-3">
                                 <div
-                                    class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center shrink-0 mt-0.5">
+                                    class="size-9 rounded-lg bg-white/10 flex items-center justify-center shrink-0 mt-0.5">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
                                         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                         stroke-linecap="round" stroke-linejoin="round" class="text-brand-blue">
@@ -264,7 +264,7 @@
 
                     @if ($footer->head_office_address)
                         <div class="flex items-start gap-3">
-                            <div class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center shrink-0 mt-0.5">
+                            <div class="size-9 rounded-lg bg-white/10 flex items-center justify-center shrink-0 mt-0.5">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
                                     viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                     stroke-linecap="round" stroke-linejoin="round" class="text-brand-blue">
@@ -282,7 +282,7 @@
 
                     @if ($footer->branch_office_address)
                         <div class="flex items-start gap-3">
-                            <div class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center shrink-0 mt-0.5">
+                            <div class="size-9 rounded-lg bg-white/10 flex items-center justify-center shrink-0 mt-0.5">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
                                     viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                     stroke-linecap="round" stroke-linejoin="round" class="text-brand-blue">

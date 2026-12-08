@@ -80,19 +80,19 @@
                         </p>
                         <ul class="space-y-2 mt-6">
                             <li class="flex items-center gap-3 text-slate-700"><span
-                                    class="w-2 h-2 rounded-full bg-blue-600 shrink-0"></span>SIP</li>
+                                    class="size-2 rounded-full bg-blue-600 shrink-0"></span>SIP</li>
                             <li class="flex items-center gap-3 text-slate-700"><span
-                                    class="w-2 h-2 rounded-full bg-blue-600 shrink-0"></span>Built-in bridging function</li>
+                                    class="size-2 rounded-full bg-blue-600 shrink-0"></span>Built-in bridging function</li>
                             <li class="flex items-center gap-3 text-slate-700"><span
-                                    class="w-2 h-2 rounded-full bg-blue-600 shrink-0"></span>Zero Touch Installation</li>
+                                    class="size-2 rounded-full bg-blue-600 shrink-0"></span>Zero Touch Installation</li>
                             <li class="flex items-center gap-3 text-slate-700"><span
-                                    class="w-2 h-2 rounded-full bg-blue-600 shrink-0"></span>Meeting size: more than 20
+                                    class="size-2 rounded-full bg-blue-600 shrink-0"></span>Meeting size: more than 20
                                 people
                             </li>
                             <li class="flex items-center gap-3 text-slate-700"><span
-                                    class="w-2 h-2 rounded-full bg-blue-600 shrink-0"></span>OmniSound® with HD audio</li>
+                                    class="size-2 rounded-full bg-blue-600 shrink-0"></span>OmniSound® with HD audio</li>
                             <li class="flex items-center gap-3 text-slate-700"><span
-                                    class="w-2 h-2 rounded-full bg-blue-600 shrink-0"></span>Recording on memory card</li>
+                                    class="size-2 rounded-full bg-blue-600 shrink-0"></span>Recording on memory card</li>
                         </ul>
                     </div>
                 </div>
@@ -124,16 +124,16 @@
                         everyone in the conversation.</p>
                     <ul class="space-y-2 mt-6">
                         <li class="flex items-center gap-3 text-slate-700"><span
-                                class="w-2 h-2 rounded-full bg-blue-600 shrink-0"></span>Speakerphone with Bluetooth</li>
+                                class="size-2 rounded-full bg-blue-600 shrink-0"></span>Speakerphone with Bluetooth</li>
                         <li class="flex items-center gap-3 text-slate-700"><span
-                                class="w-2 h-2 rounded-full bg-blue-600 shrink-0"></span>Certified for Business &amp; Teams
+                                class="size-2 rounded-full bg-blue-600 shrink-0"></span>Certified for Business &amp; Teams
                         </li>
                         <li class="flex items-center gap-3 text-slate-700"><span
-                                class="w-2 h-2 rounded-full bg-blue-600 shrink-0"></span>Convenient controls</li>
+                                class="size-2 rounded-full bg-blue-600 shrink-0"></span>Convenient controls</li>
                         <li class="flex items-center gap-3 text-slate-700"><span
-                                class="w-2 h-2 rounded-full bg-blue-600 shrink-0"></span>Available expansion mics</li>
+                                class="size-2 rounded-full bg-blue-600 shrink-0"></span>Available expansion mics</li>
                         <li class="flex items-center gap-3 text-slate-700"><span
-                                class="w-2 h-2 rounded-full bg-blue-600 shrink-0"></span>Cabling made easy</li>
+                                class="size-2 rounded-full bg-blue-600 shrink-0"></span>Cabling made easy</li>
                     </ul>
                 </div>
             </div>

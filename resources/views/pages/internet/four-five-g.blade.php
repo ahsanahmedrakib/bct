@@ -24,7 +24,7 @@
                     <a href="{{ route('contact') }}"
                         class="group flex cursor-pointer items-center justify-between px-6 py-4 text-white text-sm font-semibold rounded-xl shadow-md transition-all bg-navy hover:bg-navy-active hover:-translate-y-0.5 hover:shadow-lg">
                         Get Connected Today
-                        <svg class="w-4 h-4 text-sky-300 transition-transform group-hover:translate-x-1"
+                        <svg class="size-4 text-sky-300 transition-transform group-hover:translate-x-1"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
@@ -73,7 +73,7 @@
                     technicians will then neatly run concealed cabling to connect the external antenna to your internet
                     router, bringing you fast and reliable access to the web.</p>
                 <a href="{{ route('contact') }}" class="text-blue-600 font-medium flex items-center hover:text-blue-800">
-                    <svg class="w-4 h-4 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    <svg class="size-4 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                         stroke-width="2" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
                     </svg>
@@ -101,7 +101,7 @@
                     <div class="absolute top-0 left-8 w-16 h-1 bg-blue-600 rounded-b-md"></div>
                     <div class="flex items-start gap-4 mb-4">
                         <span
-                            class="shrink-0 w-11 h-11 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center">1</span>
+                            class="shrink-0 size-11 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center">1</span>
                         <h3 class="text-xl font-bold text-slate-900 pt-2">Site Survey / Assessment</h3>
                     </div>
                     <p class="text-slate-600 text-sm text-justify leading-relaxed">A BCT technician will come
@@ -120,7 +120,7 @@
                     <div class="absolute top-0 left-8 w-16 h-1 bg-blue-600 rounded-b-md"></div>
                     <div class="flex items-start gap-4 mb-4">
                         <span
-                            class="shrink-0 w-11 h-11 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center">2</span>
+                            class="shrink-0 size-11 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center">2</span>
                         <h3 class="text-xl font-bold text-slate-900 pt-2">Installation</h3>
                     </div>
                     <p class="text-slate-600 text-sm text-justify leading-relaxed">We securely mount the 4G/5G equipment to
@@ -136,7 +136,7 @@
                     <div class="absolute top-0 left-8 w-16 h-1 bg-blue-600 rounded-b-md"></div>
                     <div class="flex items-start gap-4 mb-4">
                         <span
-                            class="shrink-0 w-11 h-11 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center">3</span>
+                            class="shrink-0 size-11 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center">3</span>
                         <h3 class="text-xl font-bold text-slate-900 pt-2">Assessment of Efficiency</h3>
                     </div>
                     <p class="text-slate-600 text-sm text-justify leading-relaxed">Once complete, your technician will run
@@ -160,7 +160,7 @@
                     class="relative border-2 rounded-2xl p-6 shadow-[0_8px_30px_rgb(0,0,0,0.04)] bg-white transition-all h-full border-blue-100 hover:border-blue-300">
                     <div class="absolute top-0 left-8 w-16 h-1 bg-blue-600 rounded-b-md"></div>
                     <h3 class="text-xl font-bold text-slate-900 mb-4">Faster & Cheaper</h3>
-                    <div class="flex items-start mb-3"><svg class="w-5 h-5 mr-2 mt-0.5 text-blue-500 shrink-0"
+                    <div class="flex items-start mb-3"><svg class="size-5 mr-2 mt-0.5 text-blue-500 shrink-0"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
@@ -173,7 +173,7 @@
                     class="relative border-2 rounded-2xl p-6 shadow-[0_8px_30px_rgb(0,0,0,0.04)] bg-white transition-all h-full border-blue-100 hover:border-blue-300">
                     <div class="absolute top-0 left-8 w-16 h-1 bg-blue-600 rounded-b-md"></div>
                     <h3 class="text-xl font-bold text-slate-900 mb-4">Rapid, Neat Setup</h3>
-                    <div class="flex items-start mb-3"><svg class="w-5 h-5 mr-2 mt-0.5 text-blue-500 shrink-0"
+                    <div class="flex items-start mb-3"><svg class="size-5 mr-2 mt-0.5 text-blue-500 shrink-0"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
@@ -186,7 +186,7 @@
                     class="relative border-2 rounded-2xl p-6 shadow-[0_8px_30px_rgb(0,0,0,0.04)] bg-white transition-all h-full border-blue-100 hover:border-blue-300">
                     <div class="absolute top-0 left-8 w-16 h-1 bg-blue-600 rounded-b-md"></div>
                     <h3 class="text-xl font-bold text-slate-900 mb-4">High Gain Antenna Performance</h3>
-                    <div class="flex items-start mb-3"><svg class="w-5 h-5 mr-2 mt-0.5 text-blue-500 shrink-0"
+                    <div class="flex items-start mb-3"><svg class="size-5 mr-2 mt-0.5 text-blue-500 shrink-0"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
@@ -199,7 +199,7 @@
                     class="relative border-2 rounded-2xl p-6 shadow-[0_8px_30px_rgb(0,0,0,0.04)] bg-white transition-all h-full border-blue-100 hover:border-blue-300">
                     <div class="absolute top-0 left-8 w-16 h-1 bg-blue-600 rounded-b-md"></div>
                     <h3 class="text-xl font-bold text-slate-900 mb-4">Expert Installation & Support</h3>
-                    <div class="flex items-start mb-3"><svg class="w-5 h-5 mr-2 mt-0.5 text-blue-500 shrink-0"
+                    <div class="flex items-start mb-3"><svg class="size-5 mr-2 mt-0.5 text-blue-500 shrink-0"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />

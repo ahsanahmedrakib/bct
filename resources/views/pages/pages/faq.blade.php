@@ -55,7 +55,7 @@
                             <button @click="open = !open"
                                 class="w-full flex items-center justify-between p-6 text-left hover:bg-brand-light-bg/80 transition-colors">
                                 <span class="font-semibold text-heading pr-4">{{ $question }}</span>
-                                <svg class="w-5 h-5 text-brand-blue flex-shrink-0 transition-transform duration-300"
+                                <svg class="size-5 text-brand-blue shrink-0 transition-transform duration-300"
                                     :class="{ 'rotate-180': open }" fill="none" stroke="currentColor" stroke-width="2"
                                     viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />

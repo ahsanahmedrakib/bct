@@ -61,7 +61,7 @@
                             <a href="{{ route('voice.brand-vodia') }}"
                                 class="mt-auto inline-flex items-center text-blue-600 font-semibold text-sm hover:underline">Learn
                                 More
-                                <svg class="w-4 h-4 ml-1" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                <svg class="size-4 ml-1" fill="none" viewBox="0 0 24 24" stroke-width="2"
                                     stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
                                 </svg>
@@ -85,7 +85,7 @@
                             <a href="{{ route('voice.brand-grandstream') }}"
                                 class="mt-auto inline-flex items-center text-blue-600 font-semibold text-sm hover:underline">Learn
                                 More
-                                <svg class="w-4 h-4 ml-1" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                <svg class="size-4 ml-1" fill="none" viewBox="0 0 24 24" stroke-width="2"
                                     stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
                                 </svg>
@@ -109,7 +109,7 @@
                             <a href="{{ route('voice.brand-avaya') }}"
                                 class="mt-auto inline-flex items-center text-blue-600 font-semibold text-sm hover:underline">Learn
                                 More
-                                <svg class="w-4 h-4 ml-1" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                <svg class="size-4 ml-1" fill="none" viewBox="0 0 24 24" stroke-width="2"
                                     stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
                                 </svg>
@@ -134,7 +134,7 @@
                             <a href="{{ route('voice.brand-lg-ipecs') }}"
                                 class="mt-auto inline-flex items-center text-blue-600 font-semibold text-sm hover:underline">Learn
                                 More
-                                <svg class="w-4 h-4 ml-1" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                <svg class="size-4 ml-1" fill="none" viewBox="0 0 24 24" stroke-width="2"
                                     stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
                                 </svg>
@@ -158,7 +158,7 @@
                             <a href="{{ route('voice.hardware-celfi') }}"
                                 class="mt-auto inline-flex items-center text-blue-600 font-semibold text-sm hover:underline">Learn
                                 More
-                                <svg class="w-4 h-4 ml-1" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                <svg class="size-4 ml-1" fill="none" viewBox="0 0 24 24" stroke-width="2"
                                     stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
                                 </svg>
@@ -190,7 +190,7 @@
                         reliable all-in-one solution, or an affordable entry point, we have a brand that delivers.</p>
                     <a href="{{ route('contact') }}"
                         class="text-blue-600 font-medium flex items-center hover:text-blue-800">
-                        <svg class="w-4 h-4 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                        <svg class="size-4 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                             stroke-width="2" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
                         </svg>

@@ -23,7 +23,7 @@
                         class="group flex cursor-pointer items-center justify-between px-6 py-4 bg-navy text-white text-sm font-semibold rounded-xl shadow-md hover:bg-navy-active hover:-translate-y-0.5 hover:shadow-lg transition-all">
                         Web Development
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
-                            stroke="currentColor" class="h-4 w-4 ml-2 transition-transform group-hover:translate-x-1">
+                            stroke="currentColor" class="size-4 ml-2 transition-transform group-hover:translate-x-1">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
                         </svg>
                     </a>
@@ -31,7 +31,7 @@
                         class="group flex cursor-pointer items-center justify-between px-6 py-4 bg-navy text-white text-sm font-semibold rounded-xl shadow-md hover:bg-navy-active hover:-translate-y-0.5 hover:shadow-lg transition-all">
                         SEO
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
-                            stroke="currentColor" class="h-4 w-4 ml-2 transition-transform group-hover:translate-x-1">
+                            stroke="currentColor" class="size-4 ml-2 transition-transform group-hover:translate-x-1">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
                         </svg>
                     </a>
@@ -39,7 +39,7 @@
                         class="group flex cursor-pointer items-center justify-between px-6 py-4 bg-navy text-white text-sm font-semibold rounded-xl shadow-md hover:bg-navy-active hover:-translate-y-0.5 hover:shadow-lg transition-all">
                         Domain &amp; Hosting
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
-                            stroke="currentColor" class="h-4 w-4 ml-2 transition-transform group-hover:translate-x-1">
+                            stroke="currentColor" class="size-4 ml-2 transition-transform group-hover:translate-x-1">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
                         </svg>
                     </a>
@@ -47,7 +47,7 @@
                         class="group flex cursor-pointer items-center justify-between px-6 py-4 bg-navy text-white text-sm font-semibold rounded-xl shadow-md hover:bg-navy-active hover:-translate-y-0.5 hover:shadow-lg transition-all">
                         Ecommerce
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
-                            stroke="currentColor" class="h-4 w-4 ml-2 transition-transform group-hover:translate-x-1">
+                            stroke="currentColor" class="size-4 ml-2 transition-transform group-hover:translate-x-1">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
                         </svg>
                     </a>
@@ -216,7 +216,7 @@
                         <a href="#" class="text-blue-600 font-medium flex items-center hover:text-blue-800">More
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round" class="w-4 h-4 ml-2">
+                                stroke-linejoin="round" class="size-4 ml-2">
                                 <path d="M5 12h14"></path>
                                 <path d="m12 5 7 7-7 7"></path>
                             </svg></a>
@@ -242,7 +242,7 @@
                         <a href="#" class="text-blue-600 font-medium flex items-center hover:text-blue-800">More
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round" class="w-4 h-4 ml-2">
+                                stroke-linejoin="round" class="size-4 ml-2">
                                 <path d="M5 12h14"></path>
                                 <path d="m12 5 7 7-7 7"></path>
                             </svg></a>
@@ -269,7 +269,7 @@
                         <li class="flex items-start">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round" class="w-5 h-5 mr-2 mt-0.5 text-blue-500 shrink-0">
+                                stroke-linejoin="round" class="size-5 mr-2 mt-0.5 text-blue-500 shrink-0">
                                 <path d="m9 18 6-6-6-6"></path>
                             </svg>
                             <span class="text-gray-600">Regular backups</span>
@@ -277,7 +277,7 @@
                         <li class="flex items-start">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round" class="w-5 h-5 mr-2 mt-0.5 text-blue-500 shrink-0">
+                                stroke-linejoin="round" class="size-5 mr-2 mt-0.5 text-blue-500 shrink-0">
                                 <path d="m9 18 6-6-6-6"></path>
                             </svg>
                             <span class="text-gray-600">SSL</span>
@@ -285,7 +285,7 @@
                         <li class="flex items-start">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round" class="w-5 h-5 mr-2 mt-0.5 text-blue-500 shrink-0">
+                                stroke-linejoin="round" class="size-5 mr-2 mt-0.5 text-blue-500 shrink-0">
                                 <path d="m9 18 6-6-6-6"></path>
                             </svg>
                             <span class="text-gray-600">User-friendly design</span>
@@ -293,7 +293,7 @@
                         <li class="flex items-start">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round" class="w-5 h-5 mr-2 mt-0.5 text-blue-500 shrink-0">
+                                stroke-linejoin="round" class="size-5 mr-2 mt-0.5 text-blue-500 shrink-0">
                                 <path d="m9 18 6-6-6-6"></path>
                             </svg>
                             <span class="text-gray-600">Security</span>
@@ -310,7 +310,7 @@
                         <li class="flex items-start">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round" class="w-5 h-5 mr-2 mt-0.5 text-blue-500 shrink-0">
+                                stroke-linejoin="round" class="size-5 mr-2 mt-0.5 text-blue-500 shrink-0">
                                 <path d="m9 18 6-6-6-6"></path>
                             </svg>
                             <span class="text-gray-600">Speed</span>
@@ -318,7 +318,7 @@
                         <li class="flex items-start">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round" class="w-5 h-5 mr-2 mt-0.5 text-blue-500 shrink-0">
+                                stroke-linejoin="round" class="size-5 mr-2 mt-0.5 text-blue-500 shrink-0">
                                 <path d="m9 18 6-6-6-6"></path>
                             </svg>
                             <span class="text-gray-600">Bangladeshi hosting</span>
@@ -326,7 +326,7 @@
                         <li class="flex items-start">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round" class="w-5 h-5 mr-2 mt-0.5 text-blue-500 shrink-0">
+                                stroke-linejoin="round" class="size-5 mr-2 mt-0.5 text-blue-500 shrink-0">
                                 <path d="m9 18 6-6-6-6"></path>
                             </svg>
                             <span class="text-gray-600">User-friendly design</span>
@@ -334,7 +334,7 @@
                         <li class="flex items-start">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round" class="w-5 h-5 mr-2 mt-0.5 text-blue-500 shrink-0">
+                                stroke-linejoin="round" class="size-5 mr-2 mt-0.5 text-blue-500 shrink-0">
                                 <path d="m9 18 6-6-6-6"></path>
                             </svg>
                             <span class="text-gray-600">Data sovereignty</span>
@@ -351,7 +351,7 @@
                         <li class="flex items-start">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round" class="w-5 h-5 mr-2 mt-0.5 text-blue-500 shrink-0">
+                                stroke-linejoin="round" class="size-5 mr-2 mt-0.5 text-blue-500 shrink-0">
                                 <path d="m9 18 6-6-6-6"></path>
                             </svg>
                             <span class="text-gray-600">Keywords</span>
@@ -359,7 +359,7 @@
                         <li class="flex items-start">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round" class="w-5 h-5 mr-2 mt-0.5 text-blue-500 shrink-0">
+                                stroke-linejoin="round" class="size-5 mr-2 mt-0.5 text-blue-500 shrink-0">
                                 <path d="m9 18 6-6-6-6"></path>
                             </svg>
                             <span class="text-gray-600">Backlinks</span>
@@ -367,7 +367,7 @@
                         <li class="flex items-start">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round" class="w-5 h-5 mr-2 mt-0.5 text-blue-500 shrink-0">
+                                stroke-linejoin="round" class="size-5 mr-2 mt-0.5 text-blue-500 shrink-0">
                                 <path d="m9 18 6-6-6-6"></path>
                             </svg>
                             <span class="text-gray-600">SEO</span>
@@ -375,7 +375,7 @@
                         <li class="flex items-start">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round" class="w-5 h-5 mr-2 mt-0.5 text-blue-500 shrink-0">
+                                stroke-linejoin="round" class="size-5 mr-2 mt-0.5 text-blue-500 shrink-0">
                                 <path d="m9 18 6-6-6-6"></path>
                             </svg>
                             <span class="text-gray-600">Data tracking</span>
@@ -392,7 +392,7 @@
                         <li class="flex items-start">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round" class="w-5 h-5 mr-2 mt-0.5 text-blue-500 shrink-0">
+                                stroke-linejoin="round" class="size-5 mr-2 mt-0.5 text-blue-500 shrink-0">
                                 <path d="m9 18 6-6-6-6"></path>
                             </svg>
                             <span class="text-gray-600">Professional design</span>
@@ -400,7 +400,7 @@
                         <li class="flex items-start">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round" class="w-5 h-5 mr-2 mt-0.5 text-blue-500 shrink-0">
+                                stroke-linejoin="round" class="size-5 mr-2 mt-0.5 text-blue-500 shrink-0">
                                 <path d="m9 18 6-6-6-6"></path>
                             </svg>
                             <span class="text-gray-600">Mobile responsiveness</span>
@@ -408,7 +408,7 @@
                         <li class="flex items-start">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round" class="w-5 h-5 mr-2 mt-0.5 text-blue-500 shrink-0">
+                                stroke-linejoin="round" class="size-5 mr-2 mt-0.5 text-blue-500 shrink-0">
                                 <path d="m9 18 6-6-6-6"></path>
                             </svg>
                             <span class="text-gray-600">Secure ecommerce</span>
@@ -416,7 +416,7 @@
                         <li class="flex items-start">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round" class="w-5 h-5 mr-2 mt-0.5 text-blue-500 shrink-0">
+                                stroke-linejoin="round" class="size-5 mr-2 mt-0.5 text-blue-500 shrink-0">
                                 <path d="m9 18 6-6-6-6"></path>
                             </svg>
                             <span class="text-gray-600">Showcase</span>

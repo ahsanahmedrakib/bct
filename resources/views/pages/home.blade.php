@@ -91,7 +91,7 @@
                                         <a href="{{ $btnLink }}"
                                             class="inline-flex items-center gap-3 bg-[#1d65f5] hover:bg-[#1450c9] text-white text-base font-semibold rounded-full px-10 md:px-12 py-4 md:py-5 transition-all duration-300 ">
                                             <span>Get Started</span>
-                                            <svg class="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+                                            <svg class="size-5 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
                                                 fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round"
                                                     d="M7 17L17 7M17 7H7M17 7v10" />
@@ -134,12 +134,12 @@
         {{-- Spinning badge --}}
         <div
             class="video-circle absolute hidden lg:flex items-center justify-center p-1.5 rounded-full border border-dashed border-white/40">
-            <div class="circle-logo relative flex items-center justify-center bg-cover bg-center rounded-full w-47.5 h-47.5"
+            <div class="circle-logo relative flex items-center justify-center bg-cover bg-center rounded-full size-47.5"
                 style="background-image:url('{{ asset('/images/home/hero/bullets-circle.png') }}');background-color:hsla(0,0%,100%,0.26);backdrop-filter:blur(39.6px);-webkit-backdrop-filter:blur(39.6px);">
 
                 {{-- Play Icon (Stationary smaller center circle) --}}
                 <a href="https://www.youtube.com/watch?v=pQpFebyALV0" target="_blank"
-                    class="play-icon z-10 absolute flex items-center justify-center w-17 h-17 rounded-full bg-[#0B1423] border border-white/10 shadow-2xl hover:scale-105 transition-transform duration-300">
+                    class="play-icon z-10 absolute flex items-center justify-center size-17 rounded-full bg-[#0B1423] border border-white/10 shadow-2xl hover:scale-105 transition-transform duration-300">
                     <img src="/images/home/play.svg"alt="play" class="object-contain" />
                 </a>
 
@@ -394,23 +394,23 @@
 
     {{-- ======================== ABOUT SECTION ======================== --}}
     <section id="about-sec" class="relative bg-white py-16 mt-4 px-4 sm:px-6 lg:px-8 lg:overflow-hidden">
-        <div class="absolute top-32 right-0 w-125 h-125 rounded-full pointer-events-none"
+        <div class="absolute top-32 right-0 size-125 rounded-full pointer-events-none"
             style="background:radial-gradient(circle, rgba(11,89,219,0.08) 0%, transparent 70%)"></div>
-        <div class="absolute bottom-24 left-0 w-125 h-125 rounded-full pointer-events-none"
+        <div class="absolute bottom-24 left-0 size-125 rounded-full pointer-events-none"
             style="background:radial-gradient(circle, rgba(11,89,219,0.08) 0%, transparent 70%)"></div>
 
         <div class="max-w-365 mx-auto relative z-10">
             {{-- Section Title --}}
             <div class="reveal reveal-fade-up text-center max-w-3xl mx-auto -mt-2 sm:-mt-6">
                 <span class="inline-flex items-center gap-3 text-theme-blue text-lg sm:text-xl font-medium tracking-wide">
-                    <span class="relative inline-block h-5 w-5 shrink-0" aria-hidden="true">
-                        <span class="absolute left-0 top-0 h-2.5 w-2.5 bg-theme-border"></span>
-                        <span class="absolute bottom-0 right-0 h-2.5 w-2.5 bg-theme-blue"></span>
+                    <span class="relative inline-block size-5 shrink-0" aria-hidden="true">
+                        <span class="absolute left-0 top-0 size-2.5 bg-theme-border"></span>
+                        <span class="absolute bottom-0 right-0 size-2.5 bg-theme-blue"></span>
                     </span>
                     <span class="font-bold uppercase">About Us Our Company</span>
-                    <span class="relative inline-block h-5 w-5 shrink-0" aria-hidden="true">
-                        <span class="absolute left-0 top-0 h-2.5 w-2.5 bg-theme-blue"></span>
-                        <span class="absolute bottom-0 right-0 h-2.5 w-2.5 bg-theme-border"></span>
+                    <span class="relative inline-block size-5 shrink-0" aria-hidden="true">
+                        <span class="absolute left-0 top-0 size-2.5 bg-theme-blue"></span>
+                        <span class="absolute bottom-0 right-0 size-2.5 bg-theme-border"></span>
                     </span>
                 </span>
                 <h2
@@ -458,7 +458,7 @@
                         <div class="reveal reveal-fade-up">
                             <div class="group flex items-start gap-4">
                                 <div
-                                    class="shrink-0 flex items-center justify-center w-18 h-18 rounded-[20px] bg-blue-50 transition-colors duration-500 group-hover:bg-theme-navy">
+                                    class="shrink-0 flex items-center justify-center size-18 rounded-[20px] bg-blue-50 transition-colors duration-500 group-hover:bg-theme-navy">
                                     <img alt="Innovation at our core" loading="lazy" width="34" height="34"
                                         class="object-contain transition-transform duration-500 group-hover:transform-[rotateY(180deg)]"
                                         src="/images/home/about/about_13_1.svg" />
@@ -475,7 +475,7 @@
                         <div class="reveal reveal-fade-up">
                             <div class="group flex items-start gap-4">
                                 <div
-                                    class="shrink-0 flex items-center justify-center w-18 h-18 rounded-[20px] bg-blue-50 transition-colors duration-500 group-hover:bg-theme-navy">
+                                    class="shrink-0 flex items-center justify-center size-18 rounded-[20px] bg-blue-50 transition-colors duration-500 group-hover:bg-theme-navy">
                                     <img alt="Internal Networking" loading="lazy" width="34" height="34"
                                         class="object-contain transition-transform duration-500 group-hover:transform-[rotateY(180deg)]"
                                         src="/images/home/about/about_13_2.svg" />
@@ -492,7 +492,7 @@
                         <div class="reveal reveal-fade-up">
                             <div class="group flex items-start gap-4">
                                 <div
-                                    class="shrink-0 flex items-center justify-center w-18 h-18 rounded-[20px] bg-blue-50 transition-colors duration-500 group-hover:bg-theme-navy">
+                                    class="shrink-0 flex items-center justify-center size-18 rounded-[20px] bg-blue-50 transition-colors duration-500 group-hover:bg-theme-navy">
                                     <img alt="Simplifying complexity" loading="lazy" width="34" height="34"
                                         class="object-contain transition-transform duration-500 group-hover:transform-[rotateY(180deg)]"
                                         src="/images/home/about/about_13_3.svg" />
@@ -530,7 +530,7 @@
                         </div>
                         {{-- Spinning badge --}}
                         <div class="absolute top-0 right-0">
-                            <div class="relative flex items-center justify-center rounded-full bg-[#F3F7FD] h-50 w-50">
+                            <div class="relative flex items-center justify-center rounded-full bg-[#F3F7FD] size-50">
                                 <div class="absolute inset-0 animate-[spin-badge_10s_linear_infinite_alternate] motion-reduce:animate-none"
                                     style="will-change:transform">
                                     @php
@@ -582,14 +582,14 @@
         class="reveal reveal-fade-up text-start -mt-2 sm:-mt-6 max-w-365 mx-auto flex flex-col md:flex-row justify-between px-2">
         <div>
             <span class="inline-flex items-center gap-3 text-theme-blue text-lg sm:text-xl font-medium tracking-wide">
-                <span class="relative inline-block h-5 w-5 shrink-0" aria-hidden="true">
-                    <span class="absolute left-0 top-0 h-2.5 w-2.5 bg-theme-border"></span>
-                    <span class="absolute bottom-0 right-0 h-2.5 w-2.5 bg-theme-blue"></span>
+                <span class="relative inline-block size-5 shrink-0" aria-hidden="true">
+                    <span class="absolute left-0 top-0 size-2.5 bg-theme-border"></span>
+                    <span class="absolute bottom-0 right-0 size-2.5 bg-theme-blue"></span>
                 </span>
                 <span class="font-bold uppercase">What We Offer</span>
-                <span class="relative inline-block h-5 w-5 shrink-0" aria-hidden="true">
-                    <span class="absolute left-0 top-0 h-2.5 w-2.5 bg-theme-blue"></span>
-                    <span class="absolute bottom-0 right-0 h-2.5 w-2.5 bg-theme-border"></span>
+                <span class="relative inline-block size-5 shrink-0" aria-hidden="true">
+                    <span class="absolute left-0 top-0 size-2.5 bg-theme-blue"></span>
+                    <span class="absolute bottom-0 right-0 size-2.5 bg-theme-border"></span>
                 </span>
             </span>
             <h2
@@ -638,7 +638,7 @@
                         manage, and scale their IT infrastructure with expert guidance and on-site support.</p>
                     <a href="{{ route('it-support') }}"><button
                             class="cursor-pointer inline-flex items-center gap-2 rounded-full bg-white px-6 py-2.5 text-sm font-semibold text-slate-900 transition-transform duration-300 hover:bg-gray-100 hover:scale-105 active:scale-95"><span>View
-                                Details</span><svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2"
+                                Details</span><svg class="size-4" fill="none" stroke="currentColor" stroke-width="2"
                                 viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round"
                                     d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"></path>
@@ -659,7 +659,7 @@
                         websites tailored to elevate your brand identity and drive user engagement.</p>
                     <a href="{{ route('web.development') }}"><button
                             class="cursor-pointer inline-flex items-center gap-2 rounded-full bg-white px-6 py-2.5 text-sm font-semibold text-slate-900 transition-transform duration-300 hover:bg-gray-100 hover:scale-105 active:scale-95"><span>View
-                                Details</span><svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2"
+                                Details</span><svg class="size-4" fill="none" stroke="currentColor" stroke-width="2"
                                 viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round"
                                     d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"></path>
@@ -680,7 +680,7 @@
                         hosting and domain registration solutions to keep your web apps online 24/7.</p>
                     <a href="{{ route('web.hosting') }}"><button
                             class="cursor-pointer inline-flex items-center gap-2 rounded-full bg-white px-6 py-2.5 text-sm font-semibold text-slate-900 transition-transform duration-300 hover:bg-gray-100 hover:scale-105 active:scale-95"><span>View
-                                Details</span><svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2"
+                                Details</span><svg class="size-4" fill="none" stroke="currentColor" stroke-width="2"
                                 viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round"
                                     d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"></path>
@@ -702,7 +702,7 @@
                     <div class="flex items-center gap-12 whitespace-nowrap">
                         <span
                             class="text-5xl text-[#D1D5DB] font-black uppercase tracking-wider md:text-7xl lg:text-8xl transition-colors duration-500 ease-out hover:text-[#0B132A] p-0 w-fit">{{ $item }}</span>
-                        <div class="relative flex h-16 w-16 items-center justify-center md:h-20 md:w-20">
+                        <div class="relative flex size-16 items-center justify-center md:size-20">
                             <svg class="h-full w-full animate-spin-slow text-gray-400" viewBox="0 0 100 100">
                                 <path id="textPath-{{ $index }}"
                                     d="M 50,50 m -37,0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="none" />
@@ -712,7 +712,7 @@
                                 </text>
                             </svg>
                             <div class="absolute inset-0 flex items-center justify-center text-blue-600">
-                                <svg class="h-5 w-5 md:h-6 md:w-6" viewBox="0 0 24 24" fill="none"
+                                <svg class="size-5 md:size-6" viewBox="0 0 24 24" fill="none"
                                     stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                     stroke-linejoin="round">
                                     <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M4.93 19.07l14.14-14.14" />
@@ -727,7 +727,7 @@
 
     {{-- ======================== WHAT WE DO ======================== --}}
     <section class="bg-linear-to-b from-gray-50 via-white to-gray-50 py-20 px-4 sm:px-6 lg:px-8 overflow-hidden relative">
-        <div class="absolute top-20 left-1/2 -translate-x-1/2 w-125 h-125 rounded-full pointer-events-none"
+        <div class="absolute top-20 left-1/2 -translate-x-1/2 size-125 rounded-full pointer-events-none"
             style="background:radial-gradient(circle, rgba(191,219,254,0.15) 0%, transparent 70%);will-change:transform">
         </div>
         <div class="max-w-365 px-4 sm:px-6 lg:px-8 mx-auto relative z-10">
@@ -747,28 +747,28 @@
                         $services = [
                             [
                                 'icon' =>
-                                    '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 text-brand-light-bg"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>',
+                                    '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-6 text-brand-light-bg"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>',
                                 'title' => 'IT Support',
                                 'description' =>
                                     'Plan, design, implement and manage IT infrastructure for small business, medium-sized business and residential.',
                             ],
                             [
                                 'icon' =>
-                                    '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 text-brand-light-bg"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>',
+                                    '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-6 text-brand-light-bg"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>',
                                 'title' => 'Phone Systems',
                                 'description' =>
                                     'Providing on-demand service for supply, installation and maintenance of telephone systems.',
                             ],
                             [
                                 'icon' =>
-                                    '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 text-brand-light-bg"><circle cx="12" cy="12" r="10"></circle><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"></path></svg>',
+                                    '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-6 text-brand-light-bg"><circle cx="12" cy="12" r="10"></circle><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"></path></svg>',
                                 'title' => 'Internet',
                                 'description' =>
                                     'See what we provide in terms of internet services, including BCT, Cel-Fi, Starlink and LTE solutions.',
                             ],
                             [
                                 'icon' =>
-                                    '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 text-brand-light-bg"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path></svg>',
+                                    '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-6 text-brand-light-bg"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path></svg>',
                                 'title' => 'Cloud Services',
                                 'description' =>
                                     'Managed cloud & data solutions, securely managed across hybrid, private or public cloud platforms.',
@@ -782,7 +782,7 @@
                                 <div
                                     class="relative flex items-start space-x-5 p-6 sm:p-8 bg-white rounded-[14px] h-full w-full">
                                     <div
-                                        class="shrink-0 flex items-center justify-center w-12 h-12 rounded-xl ring-1 ring-blue-100 bg-brand-active group-hover:bg-linear-to-br group-hover:shadow-md transition-all duration-300 shadow-sm">
+                                        class="shrink-0 flex items-center justify-center size-12 rounded-xl ring-1 ring-blue-100 bg-brand-active group-hover:bg-linear-to-br group-hover:shadow-md transition-all duration-300 shadow-sm">
                                         <div class="transition-colors duration-300 group-hover:text-white">
                                             {!! $service['icon'] !!}</div>
                                     </div>
@@ -845,10 +845,10 @@
 
     {{-- ======================== OUR APPROACH ======================== --}}
     <section class="bg-dark-deep text-white py-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
-        <div class="absolute top-0 left-1/4 w-96 h-96 rounded-full pointer-events-none"
+        <div class="absolute top-0 left-1/4 size-96 rounded-full pointer-events-none"
             style="background:radial-gradient(circle, rgba(59,130,246,0.08) 0%, transparent 70%);will-change:transform">
         </div>
-        <div class="absolute bottom-0 right-1/4 w-96 h-96 rounded-full pointer-events-none"
+        <div class="absolute bottom-0 right-1/4 size-96 rounded-full pointer-events-none"
             style="background:radial-gradient(circle, rgba(16,185,129,0.04) 0%, transparent 70%);will-change:transform">
         </div>
         <div class="max-w-365 mx-auto relative z-10 px-4 sm:px-6 lg:px-8">
@@ -936,7 +936,7 @@
                                 <ul class="space-y-3 text-sm text-gray-300">
                                     @foreach ($item['points'] as $point)
                                         <li class="flex items-start space-x-3">
-                                            <span class="w-1.5 h-1.5 rounded-full bg-blue-500 mt-2 shrink-0"></span>
+                                            <span class="size-1.5 rounded-full bg-blue-500 mt-2 shrink-0"></span>
                                             <span class="leading-tight font-light">{{ $point }}</span>
                                         </li>
                                     @endforeach
@@ -954,13 +954,13 @@
         <div class="max-w-365 mx-auto px-4 sm:px-6 lg:px-8">
             <div class="reveal fade-up text-center max-w-2xl mx-auto mb-16">
                 <span class="inline-flex items-center gap-3 text-theme-blue text-lg sm:text-xl font-medium tracking-wide">
-                    <span class="relative inline-block h-5 w-5 shrink-0"><span
-                            class="absolute left-0 top-0 h-2.5 w-2.5 bg-theme-border"></span><span
-                            class="absolute bottom-0 right-0 h-2.5 w-2.5 bg-theme-blue"></span></span>
+                    <span class="relative inline-block size-5 shrink-0"><span
+                            class="absolute left-0 top-0 size-2.5 bg-theme-border"></span><span
+                            class="absolute bottom-0 right-0 size-2.5 bg-theme-blue"></span></span>
                     <span class="font-bold uppercase">Our Team</span>
-                    <span class="relative inline-block h-5 w-5 shrink-0"><span
-                            class="absolute left-0 top-0 h-2.5 w-2.5 bg-theme-blue"></span><span
-                            class="absolute bottom-0 right-0 h-2.5 w-2.5 bg-theme-border"></span></span>
+                    <span class="relative inline-block size-5 shrink-0"><span
+                            class="absolute left-0 top-0 size-2.5 bg-theme-blue"></span><span
+                            class="absolute bottom-0 right-0 size-2.5 bg-theme-border"></span></span>
                 </span>
                 <h2
                     class="text-3xl sm:text-4xl md:text-[44px] xl:text-5xl font-bold text-theme-navy tracking-tight leading-tight mt-4">
@@ -1011,7 +1011,7 @@
                                                         <a href="{{ $url }}" target="_blank"
                                                             rel="noopener noreferrer"
                                                             aria-label="{{ ucfirst($key) }}"
-                                                            class="flex items-center justify-center w-8 h-8 rounded-full text-white transition-transform duration-300 hover:scale-110 @if ($key === 'facebook') @elseif ($key === 'instagram') bg-linear-to-tr from-[#f09433] via-[#e6683c] to-[#bc1888] @elseif ($key === 'linkedin') bg-[#0a66c2] @else @endif">
+                                                            class="flex items-center justify-center size-8 rounded-full text-white transition-transform duration-300 hover:scale-110 @if ($key === 'facebook') @elseif ($key === 'instagram') bg-linear-to-tr from-[#f09433] via-[#e6683c] to-[#bc1888] @elseif ($key === 'linkedin') bg-[#0a66c2] @else @endif">
                                                             @if ($key === 'facebook')
                                                                 <svg xmlns="http://www.w3.org/2000/svg" width="14"
                                                                     height="14" viewBox="0 0 24 24" fill="currentColor"
@@ -1071,9 +1071,9 @@
                     {{-- Play Button --}}
                     <div class="absolute inset-0 flex items-center justify-center">
                         <div
-                            class="relative flex items-center justify-center w-20 h-20 sm:w-24 sm:h-24 rounded-full border-2 border-white/60 transition-all duration-300 group-hover:scale-110 group-hover:border-white">
+                            class="relative flex items-center justify-center size-20 sm:size-24 rounded-full border-2 border-white/60 transition-all duration-300 group-hover:scale-110 group-hover:border-white">
                             <div class="absolute inset-0 rounded-full bg-white/10 animate-pulse"></div>
-                            <svg class="w-8 h-8 sm:w-10 sm:h-10 text-white ml-1" viewBox="0 0 24 24" fill="currentColor">
+                            <svg class="size-8 sm:size-10 text-white ml-1" viewBox="0 0 24 24" fill="currentColor">
                                 <path d="M8 5v14l11-7z" />
                             </svg>
                         </div>
@@ -1128,7 +1128,7 @@
                     <div class="flex items-center space-x-1 pt-1 text-brand-secondary">
                         @for ($i = 0; $i < 5; $i++)
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
-                                fill="currentColor" stroke="none" class="w-5 h-5">
+                                fill="currentColor" stroke="none" class="size-5">
                                 <polygon
                                     points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
                                 </polygon>
@@ -1175,7 +1175,7 @@
                                     <div class="flex items-center space-x-4">
                                         <div class="relative">
                                             <div
-                                                class="relative w-14 h-14 rounded-full overflow-hidden border-2 border-white/10 shadow-lg">
+                                                class="relative size-14 rounded-full overflow-hidden border-2 border-white/10 shadow-lg">
                                                 <img src="{{ $item['avatar'] }}" alt="{{ $item['name'] }}"
                                                     class="object-cover w-full h-full" />
                                             </div>
@@ -1209,7 +1209,7 @@
                         class="testimonial-prev p-2 rounded-full text-gray-300 hover:text-white hover:bg-gray-800/80 transition-colors cursor-pointer focus:outline-none">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                            stroke-linejoin="round" class="w-6 h-6">
+                            stroke-linejoin="round" class="size-6">
                             <path d="m15 18-6-6 6-6"></path>
                         </svg>
                     </button>
@@ -1218,7 +1218,7 @@
                         class="testimonial-next p-2 rounded-full text-gray-300 hover:text-white hover:bg-gray-800/80 transition-colors cursor-pointer focus:outline-none">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                            stroke-linejoin="round" class="w-6 h-6">
+                            stroke-linejoin="round" class="size-6">
                             <path d="m9 18 6-6-6-6"></path>
                         </svg>
                     </button>

@@ -379,7 +379,7 @@
                     <div class="flex items-center justify-between gap-3 border-b border-slate-100 px-5 py-3 last:border-0">
                         <div class="min-w-0">
                             <p class="flex items-center gap-2 truncate text-sm font-medium text-slate-900">
-                                <span class="h-1.5 w-1.5 shrink-0 rounded-full ${
+                                <span class="size-1.5 shrink-0 rounded-full ${
                                     q.is_read ? "bg-slate-300" : "bg-red-500"
                                 }"></span>
                                 ${escapeHtml(q.name)}
@@ -472,8 +472,8 @@
                     <td class="px-5 py-3">
                         ${
                             m.is_read
-                                ? '<span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Read</span>'
-                                : '<span class="inline-flex items-center gap-1.5 rounded-full bg-red-50 px-2.5 py-1 text-[11px] font-semibold text-red-600"><span class="h-1.5 w-1.5 animate-pulse rounded-full bg-red-500"></span>Unread</span>'
+                                ? '<span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700"><span class="size-1.5 rounded-full bg-emerald-500"></span>Read</span>'
+                                : '<span class="inline-flex items-center gap-1.5 rounded-full bg-red-50 px-2.5 py-1 text-[11px] font-semibold text-red-600"><span class="size-1.5 animate-pulse rounded-full bg-red-500"></span>Unread</span>'
                         }
                     </td>
                     <td class="px-5 py-3 font-medium text-slate-900">${escapeHtml(m.name)}</td>
@@ -483,17 +483,17 @@
                     <td class="px-5 py-3">
                         <div class="flex items-center justify-end gap-1.5">
                             <button type="button" data-action="view" data-id="${m.id}"
-                                class="flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 hover:bg-brand-blue/10 hover:text-brand-blue"
+                                class="flex size-8 items-center justify-center rounded-lg text-slate-500 hover:bg-brand-blue/10 hover:text-brand-blue"
                                 title="View">
                                 <i class="fa-solid fa-eye text-xs"></i>
                             </button>
                             <button type="button" data-action="toggle" data-id="${m.id}"
-                                class="flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 hover:bg-amber-50 hover:text-amber-600"
+                                class="flex size-8 items-center justify-center rounded-lg text-slate-500 hover:bg-amber-50 hover:text-amber-600"
                                 title="${m.is_read ? "Mark unread" : "Mark read"}">
                                 <i class="fa-solid ${m.is_read ? "fa-envelope-open" : "fa-envelope"} text-xs"></i>
                             </button>
                             <button type="button" data-action="delete" data-id="${m.id}"
-                                class="flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 hover:bg-red-50 hover:text-red-600"
+                                class="flex size-8 items-center justify-center rounded-lg text-slate-500 hover:bg-red-50 hover:text-red-600"
                                 title="Delete">
                                 <i class="fa-solid fa-trash-can text-xs"></i>
                             </button>

@@ -24,7 +24,7 @@
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                             stroke-linejoin="round"
-                            class="w-4 h-4 text-sky-300 group-hover:translate-x-1 transition-transform">
+                            class="size-4 text-sky-300 group-hover:translate-x-1 transition-transform">
                             <path d="m9 18 6-6-6-6"></path>
                         </svg>
                     </a>
@@ -34,7 +34,7 @@
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                             stroke-linejoin="round"
-                            class="w-4 h-4 text-sky-300 group-hover:translate-x-1 transition-transform">
+                            class="size-4 text-sky-300 group-hover:translate-x-1 transition-transform">
                             <path d="m9 18 6-6-6-6"></path>
                         </svg>
                     </a>
@@ -44,7 +44,7 @@
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                             stroke-linejoin="round"
-                            class="w-4 h-4 text-sky-300 group-hover:translate-x-1 transition-transform">
+                            class="size-4 text-sky-300 group-hover:translate-x-1 transition-transform">
                             <path d="m9 18 6-6-6-6"></path>
                         </svg>
                     </a>
@@ -54,7 +54,7 @@
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                             stroke-linejoin="round"
-                            class="w-4 h-4 text-sky-300 group-hover:translate-x-1 transition-transform">
+                            class="size-4 text-sky-300 group-hover:translate-x-1 transition-transform">
                             <path d="m9 18 6-6-6-6"></path>
                         </svg>
                     </a>
@@ -172,7 +172,7 @@
                 <a href="#" class="text-blue-600 font-medium flex items-center hover:text-blue-800">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round" class="w-4 h-4 mr-2">
+                        stroke-linejoin="round" class="size-4 mr-2">
                         <path d="m9 18 6-6-6-6"></path>
                     </svg>
                     Is it connected, now what?
@@ -192,7 +192,7 @@
                 <div class="space-y-8">
                     <div class="flex gap-4">
                         <div
-                            class="mt-1 shrink-0 w-10 h-10 rounded-full bg-sky-100 flex items-center justify-center text-icon-blue">
+                            class="mt-1 shrink-0 size-10 rounded-full bg-sky-100 flex items-center justify-center text-icon-blue">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                 stroke-linejoin="round">
@@ -210,7 +210,7 @@
                     </div>
                     <div class="flex gap-4">
                         <div
-                            class="mt-1 shrink-0 w-10 h-10 rounded-full bg-sky-100 flex items-center justify-center text-icon-blue">
+                            class="mt-1 shrink-0 size-10 rounded-full bg-sky-100 flex items-center justify-center text-icon-blue">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                 stroke-linejoin="round">
@@ -228,7 +228,7 @@
                     </div>
                     <div class="flex gap-4">
                         <div
-                            class="mt-1 shrink-0 w-10 h-10 rounded-full bg-sky-100 flex items-center justify-center text-icon-blue">
+                            class="mt-1 shrink-0 size-10 rounded-full bg-sky-100 flex items-center justify-center text-icon-blue">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                 stroke-linejoin="round">

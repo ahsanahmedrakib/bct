@@ -12,13 +12,13 @@
         <div class="max-w-365 mx-auto px-4 sm:px-6 lg:px-8">
             <div class="reveal fade-up text-center max-w-2xl mx-auto mb-16">
                 <span class="inline-flex items-center gap-3 text-theme-blue text-lg sm:text-xl font-medium tracking-wide">
-                    <span class="relative inline-block h-5 w-5 shrink-0"><span
-                            class="absolute left-0 top-0 h-2.5 w-2.5 bg-theme-border"></span><span
-                            class="absolute bottom-0 right-0 h-2.5 w-2.5 bg-theme-blue"></span></span>
+                    <span class="relative inline-block size-5 shrink-0"><span
+                            class="absolute left-0 top-0 size-2.5 bg-theme-border"></span><span
+                            class="absolute bottom-0 right-0 size-2.5 bg-theme-blue"></span></span>
                     <span class="font-bold uppercase">Our Team</span>
-                    <span class="relative inline-block h-5 w-5 shrink-0"><span
-                            class="absolute left-0 top-0 h-2.5 w-2.5 bg-theme-blue"></span><span
-                            class="absolute bottom-0 right-0 h-2.5 w-2.5 bg-theme-border"></span></span>
+                    <span class="relative inline-block size-5 shrink-0"><span
+                            class="absolute left-0 top-0 size-2.5 bg-theme-blue"></span><span
+                            class="absolute bottom-0 right-0 size-2.5 bg-theme-border"></span></span>
                 </span>
                 <h2
                     class="text-3xl sm:text-4xl md:text-[44px] xl:text-5xl font-bold text-theme-navy tracking-tight leading-tight mt-4">
@@ -65,7 +65,7 @@
                                             @if ($url)
                                                 <a href="{{ $url }}" target="_blank" rel="noopener noreferrer"
                                                     aria-label="{{ ucfirst($key) }}"
-                                                    class="flex items-center justify-center w-8 h-8 rounded-full text-white transition-transform duration-300 hover:scale-110 @if ($key === 'facebook') bg-[#1877f2] @elseif ($key === 'instagram') bg-linear-to-tr from-[#f09433] via-[#e6683c] to-[#bc1888] @elseif ($key === 'linkedin') bg-[#0a66c2] @else bg-black @endif">
+                                                    class="flex items-center justify-center size-8 rounded-full text-white transition-transform duration-300 hover:scale-110 @if ($key === 'facebook') bg-[#1877f2] @elseif ($key === 'instagram') bg-linear-to-tr from-[#f09433] via-[#e6683c] to-[#bc1888] @elseif ($key === 'linkedin') bg-[#0a66c2] @else bg-black @endif">
                                                     @if ($key === 'facebook')
                                                         <svg xmlns="http://www.w3.org/2000/svg" width="14"
                                                             height="14" viewBox="0 0 24 24" fill="currentColor"
@@ -118,7 +118,7 @@
                 <a href="{{ route('contact') }}"
                     class="inline-flex items-center gap-2 bg-brand-blue hover:bg-brand-hover text-white font-semibold rounded-full px-8 py-3.5 transition-all duration-300">
                     Contact With Us
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <svg class="size-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
                     </svg>
                 </a>

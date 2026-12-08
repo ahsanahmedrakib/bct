@@ -22,7 +22,7 @@
                         OVERVIEW
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor"
-                            class="w-4 h-4 text-sky-300 transition-transform group-hover:translate-x-1">
+                            class="size-4 text-sky-300 transition-transform group-hover:translate-x-1">
                             <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
                         </svg>
                     </a>
@@ -31,7 +31,7 @@
                         FEATURES
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor"
-                            class="w-4 h-4 text-sky-300 transition-transform group-hover:translate-x-1">
+                            class="size-4 text-sky-300 transition-transform group-hover:translate-x-1">
                             <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
                         </svg>
                     </a>
@@ -40,7 +40,7 @@
                         ALL FEATURES
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor"
-                            class="w-4 h-4 text-sky-300 transition-transform group-hover:translate-x-1">
+                            class="size-4 text-sky-300 transition-transform group-hover:translate-x-1">
                             <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
                         </svg>
                     </a>
@@ -101,7 +101,7 @@
                     threat detection, Intune provides comprehensive endpoint management that scales with your organisation's
                     needs.</p>
                 <a href="#key-features" class="text-blue-600 font-medium flex items-center hover:text-blue-800">Key Features
-                    <svg class="w-4 h-4 ml-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    <svg class="size-4 ml-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                         stroke-width="2" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                     </svg></a>
@@ -123,7 +123,7 @@
                     class="reveal reveal-fade-up border-2 border-blue-100 hover:border-blue-300 rounded-2xl p-6 relative shadow-[0_8px_30px_rgb(0,0,0,0.04)] bg-white transition-all">
                     <div class="absolute top-0 left-8 w-16 h-1 bg-blue-600 rounded-b-md"></div>
                     <div class="flex justify-center pb-4 text-brand-active">
-                        <svg class="w-11 h-11" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                        <svg class="size-11" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                             stroke-width="1.5" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M11.42 15.17l-5.384 3.18A1.5 1.5 0 014 17.097V5.903a1.5 1.5 0 012.036-1.402l5.384 3.18a1.5 1.5 0 010 2.588z" />
@@ -140,7 +140,7 @@
                     style="animation-delay: 0.1s">
                     <div class="absolute top-0 left-8 w-16 h-1 bg-blue-600 rounded-b-md"></div>
                     <div class="flex justify-center pb-4 text-brand-active">
-                        <svg class="w-11 h-11" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                        <svg class="size-11" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                             stroke-width="1.5" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
@@ -155,7 +155,7 @@
                     style="animation-delay: 0.2s">
                     <div class="absolute top-0 left-8 w-16 h-1 bg-blue-600 rounded-b-md"></div>
                     <div class="flex justify-center pb-4 text-brand-active">
-                        <svg class="w-11 h-11" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                        <svg class="size-11" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                             stroke-width="1.5" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 7.41A2.25 2.25 0 012.25 5.495V5.25" />
@@ -170,7 +170,7 @@
                     class="reveal reveal-fade-up border-2 border-blue-100 hover:border-blue-300 rounded-2xl p-6 relative shadow-[0_8px_30px_rgb(0,0,0,0.04)] bg-white transition-all">
                     <div class="absolute top-0 left-8 w-16 h-1 bg-blue-600 rounded-b-md"></div>
                     <div class="flex justify-center pb-4 text-brand-active">
-                        <svg class="w-11 h-11" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                        <svg class="size-11" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                             stroke-width="1.5" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
@@ -185,7 +185,7 @@
                     style="animation-delay: 0.1s">
                     <div class="absolute top-0 left-8 w-16 h-1 bg-blue-600 rounded-b-md"></div>
                     <div class="flex justify-center pb-4 text-brand-active">
-                        <svg class="w-11 h-11" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                        <svg class="size-11" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                             stroke-width="1.5" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
@@ -199,7 +199,7 @@
                     style="animation-delay: 0.2s">
                     <div class="absolute top-0 left-8 w-16 h-1 bg-blue-600 rounded-b-md"></div>
                     <div class="flex justify-center pb-4 text-brand-active">
-                        <svg class="w-11 h-11" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                        <svg class="size-11" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                             stroke-width="1.5" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3" />
@@ -229,7 +229,7 @@
                         class="w-full flex justify-between items-center px-6 py-5 text-left">
                         <div class="flex items-center gap-3">
                             <span class="text-blue-600 shrink-0">
-                                <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                <svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none"
                                     viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round"
                                         d="M11.42 15.17l-5.384 3.18A1.5 1.5 0 014 17.097V5.903a1.5 1.5 0 012.036-1.402l5.384 3.18a1.5 1.5 0 010 2.588z" />
@@ -239,7 +239,7 @@
                             </span>
                             <span class="font-medium text-slate-900">Device Configuration & Policies</span>
                         </div>
-                        <svg class="w-5 h-5 text-blue-600 shrink-0 transition-transform duration-300"
+                        <svg class="size-5 text-blue-600 shrink-0 transition-transform duration-300"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
@@ -279,7 +279,7 @@
                         class="w-full flex justify-between items-center px-6 py-5 text-left">
                         <div class="flex items-center gap-3">
                             <span class="text-blue-600 shrink-0">
-                                <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                <svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none"
                                     viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round"
                                         d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
@@ -287,7 +287,7 @@
                             </span>
                             <span class="font-medium text-slate-900">Application Management</span>
                         </div>
-                        <svg class="w-5 h-5 text-blue-600 shrink-0 transition-transform duration-300"
+                        <svg class="size-5 text-blue-600 shrink-0 transition-transform duration-300"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
@@ -322,7 +322,7 @@
                         class="w-full flex justify-between items-center px-6 py-5 text-left">
                         <div class="flex items-center gap-3">
                             <span class="text-blue-600 shrink-0">
-                                <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                <svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none"
                                     viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round"
                                         d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 7.41A2.25 2.25 0 012.25 5.495V5.25" />
@@ -330,7 +330,7 @@
                             </span>
                             <span class="font-medium text-slate-900">Windows Autopilot</span>
                         </div>
-                        <svg class="w-5 h-5 text-blue-600 shrink-0 transition-transform duration-300"
+                        <svg class="size-5 text-blue-600 shrink-0 transition-transform duration-300"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
@@ -368,7 +368,7 @@
                         class="w-full flex justify-between items-center px-6 py-5 text-left">
                         <div class="flex items-center gap-3">
                             <span class="text-blue-600 shrink-0">
-                                <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                <svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none"
                                     viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round"
                                         d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
@@ -376,7 +376,7 @@
                             </span>
                             <span class="font-medium text-slate-900">Endpoint Analytics</span>
                         </div>
-                        <svg class="w-5 h-5 text-blue-600 shrink-0 transition-transform duration-300"
+                        <svg class="size-5 text-blue-600 shrink-0 transition-transform duration-300"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
@@ -412,7 +412,7 @@
                         class="w-full flex justify-between items-center px-6 py-5 text-left">
                         <div class="flex items-center gap-3">
                             <span class="text-blue-600 shrink-0">
-                                <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                <svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none"
                                     viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round"
                                         d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
@@ -420,7 +420,7 @@
                             </span>
                             <span class="font-medium text-slate-900">Security & Compliance</span>
                         </div>
-                        <svg class="w-5 h-5 text-blue-600 shrink-0 transition-transform duration-300"
+                        <svg class="size-5 text-blue-600 shrink-0 transition-transform duration-300"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
@@ -457,7 +457,7 @@
                         class="w-full flex justify-between items-center px-6 py-5 text-left">
                         <div class="flex items-center gap-3">
                             <span class="text-blue-600 shrink-0">
-                                <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                <svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none"
                                     viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round"
                                         d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3" />
@@ -465,7 +465,7 @@
                             </span>
                             <span class="font-medium text-slate-900">Mobile Device Management (MDM)</span>
                         </div>
-                        <svg class="w-5 h-5 text-blue-600 shrink-0 transition-transform duration-300"
+                        <svg class="size-5 text-blue-600 shrink-0 transition-transform duration-300"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
@@ -502,7 +502,7 @@
                         class="w-full flex justify-between items-center px-6 py-5 text-left">
                         <div class="flex items-center gap-3">
                             <span class="text-blue-600 shrink-0">
-                                <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                <svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none"
                                     viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round"
                                         d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
@@ -510,7 +510,7 @@
                             </span>
                             <span class="font-medium text-slate-900">Identity & Access Management</span>
                         </div>
-                        <svg class="w-5 h-5 text-blue-600 shrink-0 transition-transform duration-300"
+                        <svg class="size-5 text-blue-600 shrink-0 transition-transform duration-300"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
@@ -540,7 +540,7 @@
                         class="w-full flex justify-between items-center px-6 py-5 text-left">
                         <div class="flex items-center gap-3">
                             <span class="text-blue-600 shrink-0">
-                                <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                <svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none"
                                     viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round"
                                         d="M2.25 15a4.5 4.5 0 004.5 4.5H18a3.75 3.75 0 001.332-7.257 3 3 0 00-3.758-3.848 5.25 5.25 0 00-10.233 2.33A4.502 4.502 0 002.25 15z" />
@@ -548,7 +548,7 @@
                             </span>
                             <span class="font-medium text-slate-900">Cloud Management Gateway</span>
                         </div>
-                        <svg class="w-5 h-5 text-blue-600 shrink-0 transition-transform duration-300"
+                        <svg class="size-5 text-blue-600 shrink-0 transition-transform duration-300"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
@@ -580,7 +580,7 @@
                         class="w-full flex justify-between items-center px-6 py-5 text-left">
                         <div class="flex items-center gap-3">
                             <span class="text-blue-600 shrink-0">
-                                <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                <svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none"
                                     viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round"
                                         d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
@@ -588,7 +588,7 @@
                             </span>
                             <span class="font-medium text-slate-900">Reporting & Monitoring</span>
                         </div>
-                        <svg class="w-5 h-5 text-blue-600 shrink-0 transition-transform duration-300"
+                        <svg class="size-5 text-blue-600 shrink-0 transition-transform duration-300"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
@@ -624,7 +624,7 @@
                         class="w-full flex justify-between items-center px-6 py-5 text-left">
                         <div class="flex items-center gap-3">
                             <span class="text-blue-600 shrink-0">
-                                <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                <svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none"
                                     viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round"
                                         d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 0v3.75m-16.5-3.75v3.75m16.5 0v3.75C20.25 16.153 16.556 18 12 18s-8.25-1.847-8.25-4.125v-3.75m16.5 0c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125" />
@@ -632,7 +632,7 @@
                             </span>
                             <span class="font-medium text-slate-900">Patch Management</span>
                         </div>
-                        <svg class="w-5 h-5 text-blue-600 shrink-0 transition-transform duration-300"
+                        <svg class="size-5 text-blue-600 shrink-0 transition-transform duration-300"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
@@ -781,7 +781,7 @@
                         onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('svg').classList.toggle('rotate-180')"
                         class="w-full flex justify-between items-center px-6 py-5 text-left">
                         <span class="font-medium text-slate-900 pr-4">What is Microsoft Intune?</span>
-                        <svg class="w-5 h-5 text-blue-600 shrink-0 transition-transform duration-300"
+                        <svg class="size-5 text-blue-600 shrink-0 transition-transform duration-300"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
@@ -804,7 +804,7 @@
                         onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('svg').classList.toggle('rotate-180')"
                         class="w-full flex justify-between items-center px-6 py-5 text-left">
                         <span class="font-medium text-slate-900 pr-4">What devices can Intune manage?</span>
-                        <svg class="w-5 h-5 text-blue-600 shrink-0 transition-transform duration-300"
+                        <svg class="size-5 text-blue-600 shrink-0 transition-transform duration-300"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
@@ -825,7 +825,7 @@
                         onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('svg').classList.toggle('rotate-180')"
                         class="w-full flex justify-between items-center px-6 py-5 text-left">
                         <span class="font-medium text-slate-900 pr-4">What is Windows Autopilot?</span>
-                        <svg class="w-5 h-5 text-blue-600 shrink-0 transition-transform duration-300"
+                        <svg class="size-5 text-blue-600 shrink-0 transition-transform duration-300"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
@@ -848,7 +848,7 @@
                         onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('svg').classList.toggle('rotate-180')"
                         class="w-full flex justify-between items-center px-6 py-5 text-left">
                         <span class="font-medium text-slate-900 pr-4">How does Intune handle BYOD scenarios?</span>
-                        <svg class="w-5 h-5 text-blue-600 shrink-0 transition-transform duration-300"
+                        <svg class="size-5 text-blue-600 shrink-0 transition-transform duration-300"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
@@ -871,7 +871,7 @@
                         class="w-full flex justify-between items-center px-6 py-5 text-left">
                         <span class="font-medium text-slate-900 pr-4">Can Intune work alongside Configuration
                             Manager?</span>
-                        <svg class="w-5 h-5 text-blue-600 shrink-0 transition-transform duration-300"
+                        <svg class="size-5 text-blue-600 shrink-0 transition-transform duration-300"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />

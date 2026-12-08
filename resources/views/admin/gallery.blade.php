@@ -18,7 +18,7 @@
             <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
                 <div class="flex items-center justify-between">
                     <p class="text-sm font-medium text-slate-500">Total Images</p>
-                    <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+                    <span class="flex size-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
                         <i class="fa-solid fa-images"></i>
                     </span>
                 </div>
@@ -27,7 +27,7 @@
             <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
                 <div class="flex items-center justify-between">
                     <p class="text-sm font-medium text-slate-500">This Page</p>
-                    <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
+                    <span class="flex size-9 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
                         <i class="fa-solid fa-list-ol"></i>
                     </span>
                 </div>
@@ -36,7 +36,7 @@
             <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
                 <div class="flex items-center justify-between">
                     <p class="text-sm font-medium text-slate-500">Sort Order Filled</p>
-                    <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-purple-50 text-purple-600">
+                    <span class="flex size-9 items-center justify-center rounded-lg bg-purple-50 text-purple-600">
                         <i class="fa-solid fa-arrow-up-wide-short"></i>
                     </span>
                 </div>
@@ -130,7 +130,7 @@
                     <p class="mt-0.5 text-xs text-slate-500">Image will be shown on the public gallery page</p>
                 </div>
                 <button type="button" data-close-modal
-                    class="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600">
+                    class="flex size-8 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>

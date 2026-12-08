@@ -8,7 +8,7 @@
     <div id="dashboard-section" data-admin-page class="space-y-6">
         {{-- Welcome banner --}}
         <div
-            class="rounded-xl border border-slate-200 bg-gradient-to-r from-[#0b1526] to-[#157cc1] p-6 text-white shadow-sm">
+            class="rounded-xl border border-slate-200 bg-linear-to-r from-[#0b1526] to-[#157cc1] p-6 text-white shadow-sm">
             <h2 id="welcomeHeading" class="text-lg font-bold">Welcome back</h2>
             <p class="mt-1 text-sm text-blue-100">Here's what's happening with your site right now.</p>
         </div>
@@ -18,7 +18,7 @@
             <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
                 <div class="flex items-center justify-between">
                     <p class="text-sm font-medium text-slate-500">Total Projects</p>
-                    <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+                    <span class="flex size-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
                         <i class="fa-solid fa-folder-open"></i>
                     </span>
                 </div>
@@ -27,7 +27,7 @@
             <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
                 <div class="flex items-center justify-between">
                     <p class="text-sm font-medium text-slate-500">Categories</p>
-                    <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
+                    <span class="flex size-9 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
                         <i class="fa-solid fa-tags"></i>
                     </span>
                 </div>
@@ -36,7 +36,7 @@
             <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
                 <div class="flex items-center justify-between">
                     <p class="text-sm font-medium text-slate-500">Contact Queries</p>
-                    <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+                    <span class="flex size-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
                         <i class="fa-solid fa-envelope"></i>
                     </span>
                 </div>
@@ -45,7 +45,7 @@
             <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
                 <div class="flex items-center justify-between">
                     <p class="text-sm font-medium text-slate-500">Unread</p>
-                    <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-red-50 text-red-600">
+                    <span class="flex size-9 items-center justify-center rounded-lg bg-red-50 text-red-600">
                         <i class="fa-solid fa-envelope-open-text"></i>
                     </span>
                 </div>

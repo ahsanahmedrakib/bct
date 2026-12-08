@@ -134,55 +134,55 @@
                         staff)</p>
                     <ul class="space-y-3">
                         <li class="flex items-start gap-3"><span
-                                class="w-1.5 h-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span
+                                class="size-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span
                                 class="text-slate-600 text-sm leading-relaxed">Up to 74 users (Handset Capacity – IP 74,
                                 Digital 74, DECT 74, IP DECT 74, plus softphone options)</span></li>
                         <li class="flex items-start gap-3"><span
-                                class="w-1.5 h-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span
+                                class="size-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span
                                 class="text-slate-600 text-sm leading-relaxed">Designed for small business that need growth
                                 and potential multisite networking</span></li>
                         <li class="flex items-start gap-3"><span
-                                class="w-1.5 h-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span
+                                class="size-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span
                                 class="text-slate-600 text-sm leading-relaxed">Rack &amp; wall mountable</span></li>
                         <li class="flex items-start gap-3"><span
-                                class="w-1.5 h-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span
+                                class="size-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span
                                 class="text-slate-600 text-sm leading-relaxed">Supports up to 74 PSTN, 74 ISDN 2, 74 PRI
                                 channels, 74 SIP trunks, 74 H.323 connections</span></li>
                         <li class="flex items-start gap-3"><span
-                                class="w-1.5 h-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span
+                                class="size-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span
                                 class="text-slate-600 text-sm leading-relaxed">Choose from a range of Ericsson-LG IP,
                                 Digital, Wireless, DECT, IP DECT and Softphones</span></li>
                         <li class="flex items-start gap-3"><span
-                                class="w-1.5 h-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span
+                                class="size-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span
                                 class="text-slate-600 text-sm leading-relaxed">Up to 16 port voicemail and auto
                                 attendant</span></li>
                         <li class="flex items-start gap-3"><span
-                                class="w-1.5 h-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span
+                                class="size-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span
                                 class="text-slate-600 text-sm leading-relaxed">Unified communications platform</span></li>
                         <li class="flex items-start gap-3"><span
-                                class="w-1.5 h-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span
+                                class="size-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span
                                 class="text-slate-600 text-sm leading-relaxed">32 party conferencing</span></li>
                         <li class="flex items-start gap-3"><span
-                                class="w-1.5 h-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span
+                                class="size-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span
                                 class="text-slate-600 text-sm leading-relaxed">Call recording</span></li>
                         <li class="flex items-start gap-3"><span
-                                class="w-1.5 h-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span
+                                class="size-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span
                                 class="text-slate-600 text-sm leading-relaxed">Mobile phone connectivity and SIP
                                 applications</span></li>
                         <li class="flex items-start gap-3"><span
-                                class="w-1.5 h-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span
+                                class="size-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span
                                 class="text-slate-600 text-sm leading-relaxed">Range of advanced CTI applications can be
                                 added such as Call centre, Conference bridging, PC softphones, Receptionist console and
                                 more</span></li>
                         <li class="flex items-start gap-3"><span
-                                class="w-1.5 h-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span
+                                class="size-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span
                                 class="text-slate-600 text-sm leading-relaxed">IP networking for remote users or multi-site
                                 deployments</span></li>
                         <li class="flex items-start gap-3"><span
-                                class="w-1.5 h-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span
+                                class="size-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span
                                 class="text-slate-600 text-sm leading-relaxed">Open API</span></li>
                         <li class="flex items-start gap-3"><span
-                                class="w-1.5 h-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span
+                                class="size-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span
                                 class="text-slate-600 text-sm leading-relaxed">Advanced technology</span></li>
                     </ul>
                 </div>
@@ -199,55 +199,55 @@
                         staff)</p>
                     <ul class="space-y-3">
                         <li class="flex items-start gap-3"><span
-                                class="w-1.5 h-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span
+                                class="size-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span
                                 class="text-slate-600 text-sm leading-relaxed">Up to 199 users (Handset Capacity – IP 199,
                                 Digital 199, DECT 199, IP DECT 199, plus softphone options)</span></li>
                         <li class="flex items-start gap-3"><span
-                                class="w-1.5 h-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span
+                                class="size-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span
                                 class="text-slate-600 text-sm leading-relaxed">Designed for small business that need growth
                                 and potential multisite networking</span></li>
                         <li class="flex items-start gap-3"><span
-                                class="w-1.5 h-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span
+                                class="size-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span
                                 class="text-slate-600 text-sm leading-relaxed">Rack &amp; wall mountable</span></li>
                         <li class="flex items-start gap-3"><span
-                                class="w-1.5 h-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span
+                                class="size-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span
                                 class="text-slate-600 text-sm leading-relaxed">Supports up to 199 ISDN 2, 199 PRI channels,
                                 199 SIP trunks, 199 H.323 connections</span></li>
                         <li class="flex items-start gap-3"><span
-                                class="w-1.5 h-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span
+                                class="size-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span
                                 class="text-slate-600 text-sm leading-relaxed">Choose from a range of Ericsson-LG IP,
                                 Digital, Wireless, DECT, IP DECT and Softphones</span></li>
                         <li class="flex items-start gap-3"><span
-                                class="w-1.5 h-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span
+                                class="size-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span
                                 class="text-slate-600 text-sm leading-relaxed">Up to 8 port voicemail and auto
                                 attendant</span></li>
                         <li class="flex items-start gap-3"><span
-                                class="w-1.5 h-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span
+                                class="size-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span
                                 class="text-slate-600 text-sm leading-relaxed">Unified communications platform</span></li>
                         <li class="flex items-start gap-3"><span
-                                class="w-1.5 h-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span
+                                class="size-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span
                                 class="text-slate-600 text-sm leading-relaxed">32 party conferencing</span></li>
                         <li class="flex items-start gap-3"><span
-                                class="w-1.5 h-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span
+                                class="size-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span
                                 class="text-slate-600 text-sm leading-relaxed">Call recording</span></li>
                         <li class="flex items-start gap-3"><span
-                                class="w-1.5 h-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span
+                                class="size-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span
                                 class="text-slate-600 text-sm leading-relaxed">Mobile phone connectivity and SIP
                                 applications</span></li>
                         <li class="flex items-start gap-3"><span
-                                class="w-1.5 h-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span
+                                class="size-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span
                                 class="text-slate-600 text-sm leading-relaxed">Range of advanced CTI applications can be
                                 added such as Call centre, Conference bridging, PC softphones, Receptionist console and
                                 more</span></li>
                         <li class="flex items-start gap-3"><span
-                                class="w-1.5 h-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span
+                                class="size-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span
                                 class="text-slate-600 text-sm leading-relaxed">IP networking for remote users or multi-site
                                 deployments</span></li>
                         <li class="flex items-start gap-3"><span
-                                class="w-1.5 h-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span
+                                class="size-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span
                                 class="text-slate-600 text-sm leading-relaxed">Open API</span></li>
                         <li class="flex items-start gap-3"><span
-                                class="w-1.5 h-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span
+                                class="size-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span
                                 class="text-slate-600 text-sm leading-relaxed">Advanced technology</span></li>
                     </ul>
                 </div>

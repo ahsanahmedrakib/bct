@@ -28,7 +28,7 @@
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                 stroke-linejoin="round"
-                                class="w-4 h-4 text-sky-300 group-hover:translate-x-1 transition-transform">
+                                class="size-4 text-sky-300 group-hover:translate-x-1 transition-transform">
                                 <path d="m9 18 6-6-6-6"></path>
                             </svg>
                         </a>
@@ -38,7 +38,7 @@
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                 stroke-linejoin="round"
-                                class="w-4 h-4 text-sky-300 group-hover:translate-x-1 transition-transform">
+                                class="size-4 text-sky-300 group-hover:translate-x-1 transition-transform">
                                 <path d="m9 18 6-6-6-6"></path>
                             </svg>
                         </a>
@@ -48,7 +48,7 @@
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                 stroke-linejoin="round"
-                                class="w-4 h-4 text-sky-300 group-hover:translate-x-1 transition-transform">
+                                class="size-4 text-sky-300 group-hover:translate-x-1 transition-transform">
                                 <path d="m9 18 6-6-6-6"></path>
                             </svg>
                         </a>
@@ -58,7 +58,7 @@
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                 stroke-linejoin="round"
-                                class="w-4 h-4 text-sky-300 group-hover:translate-x-1 transition-transform">
+                                class="size-4 text-sky-300 group-hover:translate-x-1 transition-transform">
                                 <path d="m9 18 6-6-6-6"></path>
                             </svg>
                         </a>
@@ -247,7 +247,7 @@
                                         onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.faq-chevron').classList.toggle('rotate-45')"
                                         class="w-full flex justify-between items-center px-5 py-3.5 text-left cursor-pointer hover:bg-slate-100/80 transition-colors">
                                         <span class="font-medium text-xs sm:text-sm text-slate-800 flex items-center">
-                                            <span class="w-2 h-2 rounded-full bg-blue-500 mr-3 shrink-0"></span>
+                                            <span class="size-2 rounded-full bg-blue-500 mr-3 shrink-0"></span>
                                             {{ $item['title'] }}
                                         </span>
                                         <span class="text-slate-400 text-xs transition-transform duration-300 faq-chevron">
@@ -293,7 +293,7 @@
                         {{-- Header Icon + Title --}}
                         <div class="flex items-start space-x-3 mb-4">
                             <div
-                                class="w-10 h-10 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-700 shrink-0 mt-1">
+                                class="size-10 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-700 shrink-0 mt-1">
                                 <span class="text-blue-600">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
                                         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -389,7 +389,7 @@
                         {{-- Header Icon + Title --}}
                         <div class="flex items-start space-x-3 mb-4">
                             <div
-                                class="w-10 h-10 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-purple-600 shrink-0 mt-1">
+                                class="size-10 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-purple-600 shrink-0 mt-1">
                                 <span class="text-purple-600">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
                                         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -469,7 +469,7 @@
                         {{-- Header Icon + Title --}}
                         <div class="flex items-start space-x-3 mb-4">
                             <div
-                                class="w-10 h-10 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-red-600 shrink-0 mt-1">
+                                class="size-10 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-red-600 shrink-0 mt-1">
                                 <span class="text-red-600">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
                                         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"

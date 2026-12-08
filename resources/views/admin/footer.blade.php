@@ -160,7 +160,7 @@
             </div>
 
             <div id="linksWrap" class="hidden overflow-x-auto">
-                <table class="w-full min-w-[560px] text-left text-sm">
+                <table class="w-full min-w-140 text-left text-sm">
                     <thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
                         <tr>
                             <th class="px-5 py-3 font-semibold">Label</th>
@@ -182,7 +182,7 @@
             <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4">
                 <h3 id="linkModalTitle" class="text-sm font-bold text-slate-900">Add Footer Link</h3>
                 <button type="button" data-close-modal
-                    class="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600">
+                    class="flex size-8 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
@@ -297,7 +297,7 @@
                         <span class="block truncate text-xs text-slate-400">${escapeHtml(link.url)}</span>
                     </span>
                     <input type="checkbox" data-nav-toggle data-id="${link.id}" ${link.is_visible ? "checked" : ""}
-                        class="h-5 w-5 shrink-0 rounded border-slate-300 text-[#157cc1] focus:ring-[#157cc1]">
+                        class="size-5 shrink-0 rounded border-slate-300 text-[#157cc1] focus:ring-[#157cc1]">
                 </label>`).join("");
         }
 

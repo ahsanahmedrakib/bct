@@ -21,21 +21,21 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 md:w-3/4 w-full">
                     <a href="#overview"
                         class="group flex cursor-pointer items-center justify-between px-6 py-4 text-white text-sm font-semibold rounded-xl shadow-md transition-all bg-navy hover:bg-navy-active hover:-translate-y-0.5 hover:shadow-lg">OVERVIEW
-                        <svg class="w-4 h-4 text-sky-300 transition-transform group-hover:translate-x-1"
+                        <svg class="size-4 text-sky-300 transition-transform group-hover:translate-x-1"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6" />
                         </svg></a>
                     <a href="#core-apps"
                         class="group flex cursor-pointer items-center justify-between px-6 py-4 text-white text-sm font-semibold rounded-xl shadow-md transition-all bg-navy hover:bg-navy-active hover:-translate-y-0.5 hover:shadow-lg">FEATURES
-                        <svg class="w-4 h-4 text-sky-300 transition-transform group-hover:translate-x-1"
+                        <svg class="size-4 text-sky-300 transition-transform group-hover:translate-x-1"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6" />
                         </svg></a>
                     <a href="#approach"
                         class="group flex cursor-pointer items-center justify-between px-6 py-4 text-white text-sm font-semibold rounded-xl shadow-md transition-all bg-navy hover:bg-navy-active hover:-translate-y-0.5 hover:shadow-lg">OUR
-                        APPROACH <svg class="w-4 h-4 text-sky-300 transition-transform group-hover:translate-x-1"
+                        APPROACH <svg class="size-4 text-sky-300 transition-transform group-hover:translate-x-1"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6" />
@@ -90,7 +90,7 @@
                     management through Intune, businesses can protect users, devices, and data without relying on
                     traditional on-premises infrastructure.</p>
                 <a href="#core-apps" class="text-blue-600 font-medium flex items-center hover:text-blue-800">Core
-                    Applications <svg class="w-4 h-4 ml-2" xmlns="http://www.w3.org/2000/svg" fill="none"
+                    Applications <svg class="size-4 ml-2" xmlns="http://www.w3.org/2000/svg" fill="none"
                         viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                     </svg></a>
@@ -155,8 +155,8 @@
                         class="reveal reveal-fade-up border-2 border-blue-100 hover:border-blue-300 rounded-2xl p-6 shadow-sm bg-white transition-all relative">
                         <div class="absolute top-0 left-8 w-16 h-1 bg-blue-600 rounded-b-md"></div>
                         <div class="flex items-center gap-3 mb-3">
-                            <div class="w-10 h-10 bg-blue-50 rounded-full flex items-center justify-center text-blue-600">
-                                <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            <div class="size-10 bg-blue-50 rounded-full flex items-center justify-center text-blue-600">
+                                <svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                     stroke-width="1.5" stroke="currentColor">{!! $app['icon'] !!}</svg>
                             </div>
                             <h3 class="text-lg font-bold text-slate-900">{{ $app['title'] }}</h3>
@@ -257,8 +257,8 @@
                         class="reveal reveal-fade-up border-2 border-blue-100 hover:border-blue-300 rounded-2xl p-6 shadow-sm bg-white transition-all relative">
                         <div class="absolute top-0 left-8 w-16 h-1 bg-blue-600 rounded-b-md"></div>
                         <div class="flex items-center gap-3 mb-3">
-                            <div class="w-10 h-10 bg-blue-50 rounded-full flex items-center justify-center text-blue-600">
-                                <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none"
+                            <div class="size-10 bg-blue-50 rounded-full flex items-center justify-center text-blue-600">
+                                <svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none"
                                     viewBox="0 0 24 24" stroke-width="1.5"
                                     stroke="currentColor">{!! $feature['icon'] !!}</svg>
                             </div>
@@ -329,8 +329,8 @@
                         class="reveal reveal-fade-up border-2 border-blue-100 hover:border-blue-300 rounded-2xl p-6 shadow-sm bg-white transition-all relative">
                         <div class="absolute top-0 left-8 w-16 h-1 bg-blue-600 rounded-b-md"></div>
                         <div class="flex items-center gap-3 mb-4">
-                            <div class="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center text-blue-600">
-                                <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none"
+                            <div class="size-12 bg-blue-50 rounded-full flex items-center justify-center text-blue-600">
+                                <svg class="size-6" xmlns="http://www.w3.org/2000/svg" fill="none"
                                     viewBox="0 0 24 24" stroke-width="1.5"
                                     stroke="currentColor">{!! $benefit['icon'] !!}</svg>
                             </div>
@@ -378,8 +378,8 @@
                         class="reveal reveal-fade-up border-2 border-blue-100 hover:border-blue-300 rounded-2xl p-6 shadow-sm bg-white transition-all relative">
                         <div class="absolute top-0 left-8 w-16 h-1 bg-blue-600 rounded-b-md"></div>
                         <div class="flex items-center gap-3 mb-3">
-                            <div class="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center text-blue-600">
-                                <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none"
+                            <div class="size-12 bg-blue-50 rounded-full flex items-center justify-center text-blue-600">
+                                <svg class="size-6" xmlns="http://www.w3.org/2000/svg" fill="none"
                                     viewBox="0 0 24 24" stroke-width="1.5"
                                     stroke="currentColor">{!! $service['icon'] !!}</svg>
                             </div>
@@ -423,7 +423,7 @@
                     @endphp
                     @foreach ($teamsFeatures as $feature)
                         <div class="flex items-start gap-3">
-                            <svg class="w-4 h-4 text-blue-600 shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg"
+                            <svg class="size-4 text-blue-600 shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg"
                                 fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                             </svg>
@@ -432,7 +432,7 @@
                     @endforeach
                 </div>
                 <a href="#help" class="text-blue-600 font-medium flex items-center hover:text-blue-800">Get Started
-                    <svg class="w-4 h-4 ml-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    <svg class="size-4 ml-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                         stroke-width="1.5" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                     </svg></a>
@@ -473,7 +473,7 @@
                     @endphp
                     @foreach ($services as $service)
                         <div class="flex items-start gap-3">
-                            <svg class="w-4 h-4 text-blue-200 shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg"
+                            <svg class="size-4 text-blue-200 shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg"
                                 fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                             </svg>
@@ -487,7 +487,7 @@
                     environments.</p>
                 <a href="/contact"
                     class="inline-flex items-center gap-2 bg-white text-blue-700 font-semibold px-6 py-3 rounded-xl hover:bg-blue-50 transition-colors text-sm">Get
-                    in Touch <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    in Touch <svg class="size-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                         stroke-width="1.5" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                     </svg></a>
@@ -581,7 +581,7 @@
                         <button onclick="toggleFaq(this)"
                             class="w-full flex justify-between items-center px-6 py-5 text-left cursor-pointer hover:bg-slate-50 transition-colors">
                             <span class="font-medium text-slate-900 pr-4">{{ $faq['question'] }}</span>
-                            <svg class="faq-chevron w-5 h-5 text-blue-600 shrink-0 transition-transform duration-300"
+                            <svg class="faq-chevron size-5 text-blue-600 shrink-0 transition-transform duration-300"
                                 xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                                 stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />

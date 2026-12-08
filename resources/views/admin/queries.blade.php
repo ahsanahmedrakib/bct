@@ -11,7 +11,7 @@
             <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
                 <div class="flex items-center justify-between">
                     <p class="text-sm font-medium text-slate-500">Total Queries</p>
-                    <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+                    <span class="flex size-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
                         <i class="fa-solid fa-envelope"></i>
                     </span>
                 </div>
@@ -20,7 +20,7 @@
             <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
                 <div class="flex items-center justify-between">
                     <p class="text-sm font-medium text-slate-500">Unread</p>
-                    <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-red-50 text-red-600">
+                    <span class="flex size-9 items-center justify-center rounded-lg bg-red-50 text-red-600">
                         <i class="fa-solid fa-envelope-open-text"></i>
                     </span>
                 </div>
@@ -29,7 +29,7 @@
             <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
                 <div class="flex items-center justify-between">
                     <p class="text-sm font-medium text-slate-500">Read</p>
-                    <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
+                    <span class="flex size-9 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
                         <i class="fa-solid fa-circle-check"></i>
                     </span>
                 </div>
@@ -135,7 +135,7 @@
                     <p id="modalReceived" class="mt-0.5 text-xs text-slate-500"></p>
                 </div>
                 <button type="button" data-close-modal
-                    class="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600">
+                    class="flex size-8 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>

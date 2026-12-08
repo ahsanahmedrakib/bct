@@ -36,7 +36,7 @@
                                 {{ strtoupper($anchor['label']) }}
                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                     stroke-width="2" stroke="currentColor"
-                                    class="w-4 h-4 text-sky-300 transition-transform group-hover:translate-x-1">
+                                    class="size-4 text-sky-300 transition-transform group-hover:translate-x-1">
                                     <path stroke-linecap="round" stroke-linejoin="round"
                                         d="m8.25 4.5 7.5 7.5-7.5 7.5" />
                                 </svg>
@@ -147,7 +147,7 @@
                                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                                                 viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                                                class="w-4 h-4 ml-2">
+                                                class="size-4 ml-2">
                                                 <path d="M5 12h14"></path>
                                                 <path d="m12 5 7 7-7 7"></path>
                                             </svg>
@@ -225,7 +225,7 @@
                                     {{ $section['link']['label'] }}
                                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                                         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 ml-2">
+                                        stroke-linecap="round" stroke-linejoin="round" class="size-4 ml-2">
                                         <path d="M5 12h14"></path>
                                         <path d="m12 5 7 7-7 7"></path>
                                     </svg>
@@ -267,7 +267,7 @@
                                 <div class="space-y-3">
                                     <div class="flex items-center gap-2 border-b border-blue-100 pb-2">
                                         <span
-                                            class="w-7 h-7 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center shrink-0">
+                                            class="size-7 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center shrink-0">
                                             {{ $index + 1 }}
                                         </span>
                                         <h3 class="text-sm sm:text-base font-bold text-slate-800">{{ $item['title'] }}
@@ -388,7 +388,7 @@
                             {{ strtoupper($section['label'] ?? 'Contact Us') }}
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                 stroke-width="2" stroke="currentColor"
-                                class="w-4 h-4 text-sky-300 transition-transform group-hover:translate-x-1">
+                                class="size-4 text-sky-300 transition-transform group-hover:translate-x-1">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
                             </svg>
                         </a>

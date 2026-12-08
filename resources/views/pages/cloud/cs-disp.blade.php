@@ -25,7 +25,7 @@
                         OVERVIEW
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor"
-                            class="w-4 h-4 text-sky-300 transition-transform group-hover:translate-x-1">
+                            class="size-4 text-sky-300 transition-transform group-hover:translate-x-1">
                             <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
                         </svg>
                     </a>
@@ -34,7 +34,7 @@
                         SECURITY DOMAINS
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor"
-                            class="w-4 h-4 text-sky-300 transition-transform group-hover:translate-x-1">
+                            class="size-4 text-sky-300 transition-transform group-hover:translate-x-1">
                             <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
                         </svg>
                     </a>
@@ -43,7 +43,7 @@
                         HOW TO PREPARE
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor"
-                            class="w-4 h-4 text-sky-300 transition-transform group-hover:translate-x-1">
+                            class="size-4 text-sky-300 transition-transform group-hover:translate-x-1">
                             <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
                         </svg>
                     </a>
@@ -105,7 +105,7 @@
                     ensuring a strong cyber security posture. Achieving DISP strengthens your organisation's credibility,
                     resilience, and eligibility for Defence contracts.</p>
                 <a href="#domains" class="text-blue-600 font-medium flex items-center hover:text-blue-800">Security Domains
-                    <svg class="w-4 h-4 ml-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    <svg class="size-4 ml-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                         stroke-width="1.5" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                     </svg></a>
@@ -168,8 +168,8 @@
                         <div class="p-6">
                             <div class="flex items-center gap-3 mb-4">
                                 <div
-                                    class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 shrink-0">
-                                    <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                    class="size-10 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 shrink-0">
+                                    <svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none"
                                         viewBox="0 0 24 24" stroke-width="1.5"
                                         stroke="currentColor">{!! $domain['icon'] !!}</svg>
                                 </div>
@@ -212,7 +212,7 @@
                     of security measures. This ensures organisations remain resilient against evolving cyber threats while
                     maintaining compliance.</p>
                 <a href="#prepare" class="text-blue-600 font-medium flex items-center hover:text-blue-800">How to Prepare
-                    <svg class="w-4 h-4 ml-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    <svg class="size-4 ml-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                         stroke-width="1.5" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                     </svg></a>
@@ -274,8 +274,8 @@
                             <div class="absolute top-0 left-8 w-16 h-1 bg-blue-600 rounded-b-md"></div>
                             <div class="flex items-center gap-3 mb-3">
                                 <div
-                                    class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 shrink-0">
-                                    <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                    class="size-10 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 shrink-0">
+                                    <svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none"
                                         viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                                     </svg>
@@ -317,8 +317,8 @@
                         <div class="absolute top-0 left-8 w-16 h-1 bg-blue-600 rounded-b-md"></div>
                         <div class="flex items-center gap-3 mb-3">
                             <div
-                                class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 shrink-0">
-                                <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                class="size-10 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 shrink-0">
+                                <svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none"
                                     viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round"
                                         d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
@@ -336,8 +336,8 @@
                         <div class="absolute top-0 left-8 w-16 h-1 bg-blue-600 rounded-b-md"></div>
                         <div class="flex items-center gap-3 mb-3">
                             <div
-                                class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 shrink-0">
-                                <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                class="size-10 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 shrink-0">
+                                <svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none"
                                     viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round"
                                         d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
@@ -406,8 +406,8 @@
                             <div class="absolute top-0 left-8 w-16 h-1 bg-blue-600 rounded-b-md"></div>
                             <div class="flex items-center gap-3 mb-3">
                                 <div
-                                    class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 shrink-0">
-                                    <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                    class="size-10 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 shrink-0">
+                                    <svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none"
                                         viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                                     </svg>
@@ -484,8 +484,8 @@
                             <div class="absolute top-0 left-8 w-16 h-1 bg-blue-600 rounded-b-md"></div>
                             <div class="flex items-center gap-3 mb-3">
                                 <div
-                                    class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 shrink-0">
-                                    <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                    class="size-10 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 shrink-0">
+                                    <svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none"
                                         viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                                     </svg>
@@ -534,7 +534,7 @@
                     @endphp
                     @foreach ($services as $service)
                         <div class="flex items-start gap-3">
-                            <svg class="w-4 h-4 text-blue-200 shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg"
+                            <svg class="size-4 text-blue-200 shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg"
                                 fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                             </svg>
@@ -547,7 +547,7 @@
                     optimise your systems for long-term success and resilience.</p>
                 <a href="/contact"
                     class="inline-flex items-center gap-2 bg-white text-blue-700 font-semibold px-6 py-3 rounded-xl hover:bg-blue-50 transition-colors text-sm">Get
-                    in Touch <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    in Touch <svg class="size-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                         stroke-width="1.5" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                     </svg></a>
@@ -613,7 +613,7 @@
                         <button onclick="toggleFaq(this)"
                             class="w-full flex justify-between items-center px-6 py-5 text-left cursor-pointer hover:bg-slate-50 transition-colors">
                             <span class="font-medium text-slate-900 pr-4">{{ $faq['q'] }}</span>
-                            <svg class="faq-chevron w-5 h-5 text-blue-600 shrink-0 transition-transform duration-300"
+                            <svg class="faq-chevron size-5 text-blue-600 shrink-0 transition-transform duration-300"
                                 xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                                 stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />

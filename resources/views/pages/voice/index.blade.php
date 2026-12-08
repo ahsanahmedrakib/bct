@@ -32,7 +32,7 @@
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                             stroke-linejoin="round"
-                            class="w-4 h-4 text-sky-300 group-hover:translate-x-1 transition-transform">
+                            class="size-4 text-sky-300 group-hover:translate-x-1 transition-transform">
                             <path d="m9 18 6-6-6-6"></path>
                         </svg>
                     </a>
@@ -42,7 +42,7 @@
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                             stroke-linejoin="round"
-                            class="w-4 h-4 text-sky-300 group-hover:translate-x-1 transition-transform">
+                            class="size-4 text-sky-300 group-hover:translate-x-1 transition-transform">
                             <path d="m9 18 6-6-6-6"></path>
                         </svg>
                     </a>
@@ -52,7 +52,7 @@
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                             stroke-linejoin="round"
-                            class="w-4 h-4 text-sky-300 group-hover:translate-x-1 transition-transform">
+                            class="size-4 text-sky-300 group-hover:translate-x-1 transition-transform">
                             <path d="m9 18 6-6-6-6"></path>
                         </svg>
                     </a>
@@ -62,7 +62,7 @@
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                             stroke-linejoin="round"
-                            class="w-4 h-4 text-sky-300 group-hover:translate-x-1 transition-transform">
+                            class="size-4 text-sky-300 group-hover:translate-x-1 transition-transform">
                             <path d="m9 18 6-6-6-6"></path>
                         </svg>
                     </a>
@@ -72,7 +72,7 @@
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                             stroke-linejoin="round"
-                            class="w-4 h-4 text-sky-300 group-hover:translate-x-1 transition-transform">
+                            class="size-4 text-sky-300 group-hover:translate-x-1 transition-transform">
                             <path d="m9 18 6-6-6-6"></path>
                         </svg>
                     </a>
@@ -123,7 +123,7 @@
                             <a href="{{ route('voice.brand-vodia') }}"
                                 class="mt-auto inline-flex items-center text-blue-600 font-semibold text-sm hover:underline">Learn
                                 More
-                                <svg class="w-4 h-4 ml-1" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                <svg class="size-4 ml-1" fill="none" viewBox="0 0 24 24" stroke-width="2"
                                     stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
                                 </svg>
@@ -147,7 +147,7 @@
                             <a href="{{ route('voice.brand-grandstream') }}"
                                 class="mt-auto inline-flex items-center text-blue-600 font-semibold text-sm hover:underline">Learn
                                 More
-                                <svg class="w-4 h-4 ml-1" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                <svg class="size-4 ml-1" fill="none" viewBox="0 0 24 24" stroke-width="2"
                                     stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
                                 </svg>
@@ -171,7 +171,7 @@
                             <a href="{{ route('voice.brand-avaya') }}"
                                 class="mt-auto inline-flex items-center text-blue-600 font-semibold text-sm hover:underline">Learn
                                 More
-                                <svg class="w-4 h-4 ml-1" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                <svg class="size-4 ml-1" fill="none" viewBox="0 0 24 24" stroke-width="2"
                                     stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
                                 </svg>
@@ -196,7 +196,7 @@
                             <a href="{{ route('voice.brand-lg-ipecs') }}"
                                 class="mt-auto inline-flex items-center text-blue-600 font-semibold text-sm hover:underline">Learn
                                 More
-                                <svg class="w-4 h-4 ml-1" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                <svg class="size-4 ml-1" fill="none" viewBox="0 0 24 24" stroke-width="2"
                                     stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
                                 </svg>
@@ -220,7 +220,7 @@
                             <a href="{{ route('voice.hardware-celfi') }}"
                                 class="mt-auto inline-flex items-center text-blue-600 font-semibold text-sm hover:underline">Learn
                                 More
-                                <svg class="w-4 h-4 ml-1" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                <svg class="size-4 ml-1" fill="none" viewBox="0 0 24 24" stroke-width="2"
                                     stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
                                 </svg>
@@ -295,7 +295,7 @@
                         team, keeping your business communications running around the clock.</p>
                     <a href="{{ route('contact') }}"
                         class="text-blue-600 font-medium flex items-center hover:text-blue-800">
-                        <svg class="w-4 h-4 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                        <svg class="size-4 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                             stroke-width="2" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
                         </svg>
@@ -594,7 +594,7 @@
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                 stroke-linejoin="round"
-                                class="w-5 h-5 text-blue-600 shrink-0 transition-transform duration-300">
+                                class="size-5 text-blue-600 shrink-0 transition-transform duration-300">
                                 <path d="m6 9 6 6 6-6"></path>
                             </svg>
                         </button>

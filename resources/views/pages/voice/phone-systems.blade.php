@@ -59,19 +59,19 @@
                     <p class="text-slate-600 text-sm leading-relaxed mb-6">Simple, affordable phone systems for growing
                         businesses. Easy setup, essential features, and room to scale.</p>
                     <ul class="space-y-3 mb-8 text-sm text-slate-600">
-                        <li class="flex items-center"><svg class="w-5 h-5 text-blue-600 mr-3 flex-shrink-0" fill="none"
+                        <li class="flex items-center"><svg class="size-5 text-blue-600 mr-3 shrink-0" fill="none"
                                 viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                             </svg>Up to 20 extensions</li>
-                        <li class="flex items-center"><svg class="w-5 h-5 text-blue-600 mr-3 flex-shrink-0" fill="none"
+                        <li class="flex items-center"><svg class="size-5 text-blue-600 mr-3 shrink-0" fill="none"
                                 viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                             </svg>Auto attendant</li>
-                        <li class="flex items-center"><svg class="w-5 h-5 text-blue-600 mr-3 flex-shrink-0" fill="none"
+                        <li class="flex items-center"><svg class="size-5 text-blue-600 mr-3 shrink-0" fill="none"
                                 viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                             </svg>Voicemail to email</li>
-                        <li class="flex items-center"><svg class="w-5 h-5 text-blue-600 mr-3 flex-shrink-0" fill="none"
+                        <li class="flex items-center"><svg class="size-5 text-blue-600 mr-3 shrink-0" fill="none"
                                 viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                             </svg>Mobile app integration</li>
@@ -91,19 +91,19 @@
                     <p class="text-slate-600 text-sm leading-relaxed mb-6">Feature-rich platforms for growing teams and
                         multiple locations, with queues, integration, and advanced features.</p>
                     <ul class="space-y-3 mb-8 text-sm text-slate-600">
-                        <li class="flex items-center"><svg class="w-5 h-5 text-blue-600 mr-3 flex-shrink-0" fill="none"
+                        <li class="flex items-center"><svg class="size-5 text-blue-600 mr-3 shrink-0" fill="none"
                                 viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                             </svg>Up to 100 extensions</li>
-                        <li class="flex items-center"><svg class="w-5 h-5 text-blue-600 mr-3 flex-shrink-0" fill="none"
+                        <li class="flex items-center"><svg class="size-5 text-blue-600 mr-3 shrink-0" fill="none"
                                 viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                             </svg>Call queues &amp; routing</li>
-                        <li class="flex items-center"><svg class="w-5 h-5 text-blue-600 mr-3 flex-shrink-0" fill="none"
+                        <li class="flex items-center"><svg class="size-5 text-blue-600 mr-3 shrink-0" fill="none"
                                 viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                             </svg>CRM integration</li>
-                        <li class="flex items-center"><svg class="w-5 h-5 text-blue-600 mr-3 flex-shrink-0" fill="none"
+                        <li class="flex items-center"><svg class="size-5 text-blue-600 mr-3 shrink-0" fill="none"
                                 viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                             </svg>Call recording</li>
@@ -122,19 +122,19 @@
                         large
                         organisations with mission-critical and multi-site requirements.</p>
                     <ul class="space-y-3 mb-8 text-sm text-slate-600">
-                        <li class="flex items-center"><svg class="w-5 h-5 text-blue-600 mr-3 flex-shrink-0"
+                        <li class="flex items-center"><svg class="size-5 text-blue-600 mr-3 shrink-0"
                                 fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                             </svg>Unlimited extensions</li>
-                        <li class="flex items-center"><svg class="w-5 h-5 text-blue-600 mr-3 flex-shrink-0"
+                        <li class="flex items-center"><svg class="size-5 text-blue-600 mr-3 shrink-0"
                                 fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                             </svg>Multi-site support</li>
-                        <li class="flex items-center"><svg class="w-5 h-5 text-blue-600 mr-3 flex-shrink-0"
+                        <li class="flex items-center"><svg class="size-5 text-blue-600 mr-3 shrink-0"
                                 fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                             </svg>Advanced analytics</li>
-                        <li class="flex items-center"><svg class="w-5 h-5 text-blue-600 mr-3 flex-shrink-0"
+                        <li class="flex items-center"><svg class="size-5 text-blue-600 mr-3 shrink-0"
                                 fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                             </svg>Dedicated support</li>
@@ -222,7 +222,7 @@
                     number
                     porting, device configuration, and staff training so your business stays connected with confidence.</p>
                 <a href="{{ route('contact') }}" class="text-blue-600 font-medium flex items-center hover:text-blue-800">
-                    <svg class="w-4 h-4 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    <svg class="size-4 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                         stroke-width="2" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
                     </svg>
@@ -272,7 +272,7 @@
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                 stroke-linejoin="round"
-                                class="w-5 h-5 text-blue-600 shrink-0 transition-transform duration-300">
+                                class="size-5 text-blue-600 shrink-0 transition-transform duration-300">
                                 <path d="m6 9 6 6 6-6"></path>
                             </svg>
                         </button>

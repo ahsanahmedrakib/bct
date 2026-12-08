@@ -21,7 +21,7 @@
                         OVERVIEW
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor"
-                            class="w-4 h-4 text-sky-300 transition-transform group-hover:translate-x-1">
+                            class="size-4 text-sky-300 transition-transform group-hover:translate-x-1">
                             <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
                         </svg>
                     </a>
@@ -30,7 +30,7 @@
                         FEATURES
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor"
-                            class="w-4 h-4 text-sky-300 transition-transform group-hover:translate-x-1">
+                            class="size-4 text-sky-300 transition-transform group-hover:translate-x-1">
                             <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
                         </svg>
                     </a>
@@ -39,7 +39,7 @@
                         POLICIES
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor"
-                            class="w-4 h-4 text-sky-300 transition-transform group-hover:translate-x-1">
+                            class="size-4 text-sky-300 transition-transform group-hover:translate-x-1">
                             <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
                         </svg>
                     </a>
@@ -94,7 +94,7 @@
                     Entra ID (formerly Azure AD) and requires an Azure AD Premium license, which is also bundled in the
                     Enterprise Mobility and Security Suite.</p>
                 <a href="#features" class="text-blue-600 font-medium flex items-center hover:text-blue-800">Key Features
-                    <svg class="w-4 h-4 ml-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    <svg class="size-4 ml-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                         stroke-width="2" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                     </svg></a>
@@ -114,7 +114,7 @@
                     class="reveal reveal-fade-up border-2 border-blue-100 hover:border-blue-300 rounded-2xl p-6 relative shadow-[0_8px_30px_rgb(0,0,0,0.04)] bg-white transition-all">
                     <div class="absolute top-0 left-8 w-16 h-1 bg-blue-600 rounded-b-md"></div>
                     <div class="flex justify-center pb-4 text-brand-active">
-                        <svg class="w-11 h-11" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                        <svg class="size-11" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                             stroke-width="1.5" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" />
@@ -129,7 +129,7 @@
                     style="animation-delay: 0.1s">
                     <div class="absolute top-0 left-8 w-16 h-1 bg-blue-600 rounded-b-md"></div>
                     <div class="flex justify-center pb-4 text-brand-active">
-                        <svg class="w-11 h-11" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                        <svg class="size-11" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                             stroke-width="1.5" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418" />
@@ -144,7 +144,7 @@
                     style="animation-delay: 0.2s">
                     <div class="absolute top-0 left-8 w-16 h-1 bg-blue-600 rounded-b-md"></div>
                     <div class="flex justify-center pb-4 text-brand-active">
-                        <svg class="w-11 h-11" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                        <svg class="size-11" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                             stroke-width="1.5" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 7.41A2.25 2.25 0 012.25 5.495V5.25" />
@@ -159,7 +159,7 @@
                     class="reveal reveal-fade-up border-2 border-blue-100 hover:border-blue-300 rounded-2xl p-6 relative shadow-[0_8px_30px_rgb(0,0,0,0.04)] bg-white transition-all">
                     <div class="absolute top-0 left-8 w-16 h-1 bg-blue-600 rounded-b-md"></div>
                     <div class="flex justify-center pb-4 text-brand-active">
-                        <svg class="w-11 h-11" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                        <svg class="size-11" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                             stroke-width="1.5" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
@@ -174,7 +174,7 @@
                     style="animation-delay: 0.1s">
                     <div class="absolute top-0 left-8 w-16 h-1 bg-blue-600 rounded-b-md"></div>
                     <div class="flex justify-center pb-4 text-brand-active">
-                        <svg class="w-11 h-11" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                        <svg class="size-11" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                             stroke-width="1.5" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3" />
@@ -189,7 +189,7 @@
                     style="animation-delay: 0.2s">
                     <div class="absolute top-0 left-8 w-16 h-1 bg-blue-600 rounded-b-md"></div>
                     <div class="flex justify-center pb-4 text-brand-active">
-                        <svg class="w-11 h-11" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                        <svg class="size-11" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                             stroke-width="1.5" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
@@ -204,7 +204,7 @@
                     class="reveal reveal-fade-up border-2 border-blue-100 hover:border-blue-300 rounded-2xl p-6 relative shadow-[0_8px_30px_rgb(0,0,0,0.04)] bg-white transition-all">
                     <div class="absolute top-0 left-8 w-16 h-1 bg-blue-600 rounded-b-md"></div>
                     <div class="flex justify-center pb-4 text-brand-active">
-                        <svg class="w-11 h-11" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                        <svg class="size-11" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                             stroke-width="1.5" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
@@ -219,7 +219,7 @@
                     style="animation-delay: 0.1s">
                     <div class="absolute top-0 left-8 w-16 h-1 bg-blue-600 rounded-b-md"></div>
                     <div class="flex justify-center pb-4 text-brand-active">
-                        <svg class="w-11 h-11" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                        <svg class="size-11" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                             stroke-width="1.5" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -233,7 +233,7 @@
                     style="animation-delay: 0.2s">
                     <div class="absolute top-0 left-8 w-16 h-1 bg-blue-600 rounded-b-md"></div>
                     <div class="flex justify-center pb-4 text-brand-active">
-                        <svg class="w-11 h-11" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                        <svg class="size-11" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                             stroke-width="1.5" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
@@ -260,7 +260,7 @@
                     <h3 class="text-lg font-bold text-slate-900 mb-3">Security Concerns with Out-of-the-Box Settings:</h3>
                     <ul class="space-y-3 mb-6">
                         <li class="flex items-start gap-3">
-                            <svg class="text-amber-500 shrink-0 mt-0.5 w-[18px] h-[18px]"
+                            <svg class="text-amber-500 shrink-0 mt-0.5 size-4.5"
                                 xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                                 stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round"
@@ -270,7 +270,7 @@
                                 office, anywhere there is internet access.</span>
                         </li>
                         <li class="flex items-start gap-3">
-                            <svg class="text-amber-500 shrink-0 mt-0.5 w-[18px] h-[18px]"
+                            <svg class="text-amber-500 shrink-0 mt-0.5 size-4.5"
                                 xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                                 stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round"
@@ -282,7 +282,7 @@
                                 a browser or Outlook client installed).</span>
                         </li>
                         <li class="flex items-start gap-3">
-                            <svg class="text-amber-500 shrink-0 mt-0.5 w-[18px] h-[18px]"
+                            <svg class="text-amber-500 shrink-0 mt-0.5 size-4.5"
                                 xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                                 stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round"
@@ -295,7 +295,7 @@
                     <h3 class="text-lg font-bold text-slate-900 mb-3">Data Loss Prevention Issues:</h3>
                     <ul class="space-y-3">
                         <li class="flex items-start gap-3">
-                            <svg class="text-amber-500 shrink-0 mt-0.5 w-[18px] h-[18px]"
+                            <svg class="text-amber-500 shrink-0 mt-0.5 size-4.5"
                                 xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                                 stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round"
@@ -306,7 +306,7 @@
                                 PC with Outlook.</span>
                         </li>
                         <li class="flex items-start gap-3">
-                            <svg class="text-amber-500 shrink-0 mt-0.5 w-[18px] h-[18px]"
+                            <svg class="text-amber-500 shrink-0 mt-0.5 size-4.5"
                                 xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                                 stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round"
@@ -316,7 +316,7 @@
                                 other locations.</span>
                         </li>
                         <li class="flex items-start gap-3">
-                            <svg class="text-amber-500 shrink-0 mt-0.5 w-[18px] h-[18px]"
+                            <svg class="text-amber-500 shrink-0 mt-0.5 size-4.5"
                                 xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                                 stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round"
@@ -326,7 +326,7 @@
                                 and all data copied elsewhere/shared.</span>
                         </li>
                         <li class="flex items-start gap-3">
-                            <svg class="text-amber-500 shrink-0 mt-0.5 w-[18px] h-[18px]"
+                            <svg class="text-amber-500 shrink-0 mt-0.5 size-4.5"
                                 xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                                 stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round"
@@ -336,7 +336,7 @@
                                 all data copied elsewhere/shared.</span>
                         </li>
                         <li class="flex items-start gap-3">
-                            <svg class="text-amber-500 shrink-0 mt-0.5 w-[18px] h-[18px]"
+                            <svg class="text-amber-500 shrink-0 mt-0.5 size-4.5"
                                 xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                                 stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round"
@@ -486,7 +486,7 @@
                             <span class="text-blue-600 font-bold text-sm mr-2">CA01</span>
                             <span class="font-medium text-slate-900">Enforce Multi-Factor Authentication for Users</span>
                         </div>
-                        <svg class="w-5 h-5 text-blue-600 shrink-0 transition-transform duration-300"
+                        <svg class="size-5 text-blue-600 shrink-0 transition-transform duration-300"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
@@ -544,7 +544,7 @@
                             <span class="text-blue-600 font-bold text-sm mr-2">CA02</span>
                             <span class="font-medium text-slate-900">Restrict Access to Specific Countries</span>
                         </div>
-                        <svg class="w-5 h-5 text-blue-600 shrink-0 transition-transform duration-300"
+                        <svg class="size-5 text-blue-600 shrink-0 transition-transform duration-300"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
@@ -635,7 +635,7 @@
                             <span class="text-blue-600 font-bold text-sm mr-2">CA03</span>
                             <span class="font-medium text-slate-900">Restrict Access to Types of Devices</span>
                         </div>
-                        <svg class="w-5 h-5 text-blue-600 shrink-0 transition-transform duration-300"
+                        <svg class="size-5 text-blue-600 shrink-0 transition-transform duration-300"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
@@ -701,7 +701,7 @@
                             <span class="text-blue-600 font-bold text-sm mr-2">CA04</span>
                             <span class="font-medium text-slate-900">Disable Persistent Browser Sessions</span>
                         </div>
-                        <svg class="w-5 h-5 text-blue-600 shrink-0 transition-transform duration-300"
+                        <svg class="size-5 text-blue-600 shrink-0 transition-transform duration-300"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
@@ -762,7 +762,7 @@
                             <span class="text-blue-600 font-bold text-sm mr-2">CA05</span>
                             <span class="font-medium text-slate-900">Enforce App Protection Policies</span>
                         </div>
-                        <svg class="w-5 h-5 text-blue-600 shrink-0 transition-transform duration-300"
+                        <svg class="size-5 text-blue-600 shrink-0 transition-transform duration-300"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
@@ -833,7 +833,7 @@
                             <span class="text-blue-600 font-bold text-sm mr-2">CA06</span>
                             <span class="font-medium text-slate-900">Block Legacy Authentication</span>
                         </div>
-                        <svg class="w-5 h-5 text-blue-600 shrink-0 transition-transform duration-300"
+                        <svg class="size-5 text-blue-600 shrink-0 transition-transform duration-300"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
@@ -874,7 +874,7 @@
                             <span class="text-blue-600 font-bold text-sm mr-2">CA07</span>
                             <span class="font-medium text-slate-900">Require MFA for Entra Join</span>
                         </div>
-                        <svg class="w-5 h-5 text-blue-600 shrink-0 transition-transform duration-300"
+                        <svg class="size-5 text-blue-600 shrink-0 transition-transform duration-300"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
@@ -926,7 +926,7 @@
                             <span class="text-blue-600 font-bold text-sm mr-2">CA08</span>
                             <span class="font-medium text-slate-900">Block Personal Computers</span>
                         </div>
-                        <svg class="w-5 h-5 text-blue-600 shrink-0 transition-transform duration-300"
+                        <svg class="size-5 text-blue-600 shrink-0 transition-transform duration-300"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
@@ -1002,7 +1002,7 @@
                             <span class="text-blue-600 font-bold text-sm mr-2">CA09</span>
                             <span class="font-medium text-slate-900">Lock Down Access to Company Offices</span>
                         </div>
-                        <svg class="w-5 h-5 text-blue-600 shrink-0 transition-transform duration-300"
+                        <svg class="size-5 text-blue-600 shrink-0 transition-transform duration-300"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
@@ -1219,7 +1219,7 @@
                         onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('svg').classList.toggle('rotate-180')"
                         class="w-full flex justify-between items-center px-6 py-5 text-left">
                         <span class="font-medium text-slate-900 pr-4">What is Conditional Access in Microsoft 365?</span>
-                        <svg class="w-5 h-5 text-blue-600 shrink-0 transition-transform duration-300"
+                        <svg class="size-5 text-blue-600 shrink-0 transition-transform duration-300"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
@@ -1242,7 +1242,7 @@
                         class="w-full flex justify-between items-center px-6 py-5 text-left">
                         <span class="font-medium text-slate-900 pr-4">Do I need a special license for Conditional
                             Access?</span>
-                        <svg class="w-5 h-5 text-blue-600 shrink-0 transition-transform duration-300"
+                        <svg class="size-5 text-blue-600 shrink-0 transition-transform duration-300"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
@@ -1265,7 +1265,7 @@
                         <span class="font-medium text-slate-900 pr-4">Can I exclude specific users from a Conditional
                             Access
                             policy?</span>
-                        <svg class="w-5 h-5 text-blue-600 shrink-0 transition-transform duration-300"
+                        <svg class="size-5 text-blue-600 shrink-0 transition-transform duration-300"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
@@ -1286,7 +1286,7 @@
                         class="w-full flex justify-between items-center px-6 py-5 text-left">
                         <span class="font-medium text-slate-900 pr-4">What happens if a user doesn't meet the Conditional
                             Access requirements?</span>
-                        <svg class="w-5 h-5 text-blue-600 shrink-0 transition-transform duration-300"
+                        <svg class="size-5 text-blue-600 shrink-0 transition-transform duration-300"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
@@ -1308,7 +1308,7 @@
                         class="w-full flex justify-between items-center px-6 py-5 text-left">
                         <span class="font-medium text-slate-900 pr-4">Can I test a Conditional Access policy before
                             enforcing it?</span>
-                        <svg class="w-5 h-5 text-blue-600 shrink-0 transition-transform duration-300"
+                        <svg class="size-5 text-blue-600 shrink-0 transition-transform duration-300"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />

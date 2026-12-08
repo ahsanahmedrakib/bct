@@ -26,7 +26,7 @@
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                             stroke-linejoin="round"
-                            class="w-4 h-4 text-sky-300 group-hover:translate-x-1 transition-transform">
+                            class="size-4 text-sky-300 group-hover:translate-x-1 transition-transform">
                             <path d="m9 18 6-6-6-6"></path>
                         </svg>
                     </a>
@@ -36,7 +36,7 @@
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                             stroke-linejoin="round"
-                            class="w-4 h-4 text-sky-300 group-hover:translate-x-1 transition-transform">
+                            class="size-4 text-sky-300 group-hover:translate-x-1 transition-transform">
                             <path d="m9 18 6-6-6-6"></path>
                         </svg>
                     </a>
@@ -85,24 +85,24 @@
                     provide the tools businesses need to stay connected while keeping costs predictable and manageable.</p>
                 <h3 class="text-xl font-bold text-slate-900 mb-4">Cloud phone systems help businesses save money by:</h3>
                 <ul class="space-y-3 text-slate-600">
-                    <li class="flex items-start"><svg class="w-5 h-5 text-blue-600 mr-3 shrink-0 mt-0.5" fill="none"
+                    <li class="flex items-start"><svg class="size-5 text-blue-600 mr-3 shrink-0 mt-0.5" fill="none"
                             viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                         </svg><span><strong>Reducing upfront hardware costs</strong> – no expensive phone servers
                             required</span></li>
-                    <li class="flex items-start"><svg class="w-5 h-5 text-blue-600 mr-3 shrink-0 mt-0.5" fill="none"
+                    <li class="flex items-start"><svg class="size-5 text-blue-600 mr-3 shrink-0 mt-0.5" fill="none"
                             viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                         </svg><span><strong>Lowering call charges</strong> with modern VoIP technology</span></li>
-                    <li class="flex items-start"><svg class="w-5 h-5 text-blue-600 mr-3 shrink-0 mt-0.5" fill="none"
+                    <li class="flex items-start"><svg class="size-5 text-blue-600 mr-3 shrink-0 mt-0.5" fill="none"
                             viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                         </svg><span><strong>Providing predictable monthly pricing</strong> for easier budgeting</span></li>
-                    <li class="flex items-start"><svg class="w-5 h-5 text-blue-600 mr-3 shrink-0 mt-0.5" fill="none"
+                    <li class="flex items-start"><svg class="size-5 text-blue-600 mr-3 shrink-0 mt-0.5" fill="none"
                             viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                         </svg><span><strong>Allowing easy scalability</strong> as staff are added or removed</span></li>
-                    <li class="flex items-start"><svg class="w-5 h-5 text-blue-600 mr-3 shrink-0 mt-0.5" fill="none"
+                    <li class="flex items-start"><svg class="size-5 text-blue-600 mr-3 shrink-0 mt-0.5" fill="none"
                             viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                         </svg><span><strong>Reducing maintenance costs</strong> through cloud-hosted infrastructure</span>
@@ -139,32 +139,32 @@
                     <div class="absolute top-0 left-8 w-16 h-1 bg-blue-600 rounded-b-md"></div>
                     <h3 class="text-xl font-bold text-slate-900 mb-4">Key benefits include:</h3>
                     <ul class="space-y-3 text-sm text-slate-600">
-                        <li class="flex items-start"><svg class="w-5 h-5 text-blue-600 mr-3 shrink-0 mt-0.5"
+                        <li class="flex items-start"><svg class="size-5 text-blue-600 mr-3 shrink-0 mt-0.5"
                                 fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                             </svg><span><strong>Lower upfront costs</strong> – No expensive phone system hardware or
                                 maintenance contracts</span></li>
-                        <li class="flex items-start"><svg class="w-5 h-5 text-blue-600 mr-3 shrink-0 mt-0.5"
+                        <li class="flex items-start"><svg class="size-5 text-blue-600 mr-3 shrink-0 mt-0.5"
                                 fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                             </svg><span><strong>Work from anywhere</strong> – Staff can make and receive calls from laptops,
                                 desk phones, or mobile apps</span></li>
-                        <li class="flex items-start"><svg class="w-5 h-5 text-blue-600 mr-3 shrink-0 mt-0.5"
+                        <li class="flex items-start"><svg class="size-5 text-blue-600 mr-3 shrink-0 mt-0.5"
                                 fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                             </svg><span><strong>Professional call handling</strong> – Features like <strong>auto attendants,
                                     call routing, and voicemail to email</strong></span></li>
-                        <li class="flex items-start"><svg class="w-5 h-5 text-blue-600 mr-3 shrink-0 mt-0.5"
+                        <li class="flex items-start"><svg class="size-5 text-blue-600 mr-3 shrink-0 mt-0.5"
                                 fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                             </svg><span><strong>Easy scalability</strong> – Quickly add or remove users as your business
                                 grows</span></li>
-                        <li class="flex items-start"><svg class="w-5 h-5 text-blue-600 mr-3 shrink-0 mt-0.5"
+                        <li class="flex items-start"><svg class="size-5 text-blue-600 mr-3 shrink-0 mt-0.5"
                                 fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                             </svg><span><strong>Business continuity</strong> – Calls can be redirected during outages or
                                 remote work situations</span></li>
-                        <li class="flex items-start"><svg class="w-5 h-5 text-blue-600 mr-3 shrink-0 mt-0.5"
+                        <li class="flex items-start"><svg class="size-5 text-blue-600 mr-3 shrink-0 mt-0.5"
                                 fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                             </svg><span><strong>Advanced features</strong> – Integration with <strong>CRM systems, Microsoft
@@ -276,23 +276,23 @@
                         phone systems</strong>, helping them adapt as their teams grow and communication needs evolve.</p>
                 <h3 class="text-xl font-bold text-slate-900 mb-4">Our phone system support services include:</h3>
                 <ul class="space-y-3 text-sm text-slate-600">
-                    <li class="flex items-start"><svg class="w-5 h-5 text-blue-600 mr-3 shrink-0 mt-0.5" fill="none"
+                    <li class="flex items-start"><svg class="size-5 text-blue-600 mr-3 shrink-0 mt-0.5" fill="none"
                             viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                         </svg><span>Technical support and troubleshooting</span></li>
-                    <li class="flex items-start"><svg class="w-5 h-5 text-blue-600 mr-3 shrink-0 mt-0.5" fill="none"
+                    <li class="flex items-start"><svg class="size-5 text-blue-600 mr-3 shrink-0 mt-0.5" fill="none"
                             viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                         </svg><span>User and extension management</span></li>
-                    <li class="flex items-start"><svg class="w-5 h-5 text-blue-600 mr-3 shrink-0 mt-0.5" fill="none"
+                    <li class="flex items-start"><svg class="size-5 text-blue-600 mr-3 shrink-0 mt-0.5" fill="none"
                             viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                         </svg><span>Call routing and configuration updates</span></li>
-                    <li class="flex items-start"><svg class="w-5 h-5 text-blue-600 mr-3 shrink-0 mt-0.5" fill="none"
+                    <li class="flex items-start"><svg class="size-5 text-blue-600 mr-3 shrink-0 mt-0.5" fill="none"
                             viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                         </svg><span>System monitoring and maintenance</span></li>
-                    <li class="flex items-start"><svg class="w-5 h-5 text-blue-600 mr-3 shrink-0 mt-0.5" fill="none"
+                    <li class="flex items-start"><svg class="size-5 text-blue-600 mr-3 shrink-0 mt-0.5" fill="none"
                             viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                         </svg><span>Advice on improving communication systems</span></li>
@@ -425,7 +425,7 @@
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                 stroke-linejoin="round"
-                                class="w-5 h-5 text-blue-600 shrink-0 transition-transform duration-300">
+                                class="size-5 text-blue-600 shrink-0 transition-transform duration-300">
                                 <path d="m6 9 6 6 6-6"></path>
                             </svg>
                         </button>

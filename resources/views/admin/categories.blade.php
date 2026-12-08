@@ -11,7 +11,7 @@
             <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
                 <div class="flex items-center justify-between">
                     <p class="text-sm font-medium text-slate-500">Total Categories</p>
-                    <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-purple-50 text-purple-600">
+                    <span class="flex size-9 items-center justify-center rounded-lg bg-purple-50 text-purple-600">
                         <i class="fa-solid fa-tags"></i>
                     </span>
                 </div>
@@ -20,7 +20,7 @@
             <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
                 <div class="flex items-center justify-between">
                     <p class="text-sm font-medium text-slate-500">Shown on This Page</p>
-                    <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+                    <span class="flex size-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
                         <i class="fa-solid fa-list-ol"></i>
                     </span>
                 </div>
@@ -127,7 +127,7 @@
                     <p class="mt-0.5 text-xs text-slate-500">Categories group your portfolio projects</p>
                 </div>
                 <button type="button" data-close-modal
-                    class="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600">
+                    class="flex size-8 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
@@ -259,12 +259,12 @@
                     <td class="px-5 py-3">
                         <div class="flex items-center justify-end gap-1.5">
                             <button type="button" data-action="edit" data-id="${c.id}"
-                                class="flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 hover:bg-brand-blue/10 hover:text-brand-blue"
+                                class="flex size-8 items-center justify-center rounded-lg text-slate-500 hover:bg-brand-blue/10 hover:text-brand-blue"
                                 title="Edit">
                                 <i class="fa-solid fa-pen-to-square text-xs"></i>
                             </button>
                             <button type="button" data-action="delete" data-id="${c.id}"
-                                class="flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 hover:bg-red-50 hover:text-red-600"
+                                class="flex size-8 items-center justify-center rounded-lg text-slate-500 hover:bg-red-50 hover:text-red-600"
                                 title="Delete">
                                 <i class="fa-solid fa-trash-can text-xs"></i>
                             </button>

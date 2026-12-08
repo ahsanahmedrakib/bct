@@ -18,7 +18,7 @@
             <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
                 <div class="flex items-center justify-between">
                     <p class="text-sm font-medium text-slate-500">Total Plans</p>
-                    <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+                    <span class="flex size-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
                         <i class="fa-solid fa-tags"></i>
                     </span>
                 </div>
@@ -27,7 +27,7 @@
             <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
                 <div class="flex items-center justify-between">
                     <p class="text-sm font-medium text-slate-500">Featured</p>
-                    <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-50 text-amber-600">
+                    <span class="flex size-9 items-center justify-center rounded-lg bg-amber-50 text-amber-600">
                         <i class="fa-solid fa-star"></i>
                     </span>
                 </div>
@@ -36,7 +36,7 @@
             <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
                 <div class="flex items-center justify-between">
                     <p class="text-sm font-medium text-slate-500">Total Features</p>
-                    <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-purple-50 text-purple-600">
+                    <span class="flex size-9 items-center justify-center rounded-lg bg-purple-50 text-purple-600">
                         <i class="fa-solid fa-list-check"></i>
                     </span>
                 </div>
@@ -103,7 +103,7 @@
                     <p class="mt-0.5 text-xs text-slate-500">List one feature per line</p>
                 </div>
                 <button type="button" data-close-modal
-                    class="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600">
+                    class="flex size-8 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
@@ -143,7 +143,7 @@
                     </div>
                     <div class="flex items-center gap-3 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3">
                         <input type="checkbox" id="formFeatured"
-                            class="h-4 w-4 rounded border-slate-300 text-[#157cc1] focus:ring-[#157cc1]">
+                            class="size-4 rounded border-slate-300 text-[#157cc1] focus:ring-[#157cc1]">
                         <label for="formFeatured" class="text-sm font-semibold text-slate-700">Featured plan (highlighted)</label>
                     </div>
                     <div>

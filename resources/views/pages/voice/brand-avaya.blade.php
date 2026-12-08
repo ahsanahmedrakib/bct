@@ -215,77 +215,77 @@
                 System</h3>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
                 <div class="flex items-start gap-3 bg-white border border-blue-100 rounded-xl p-4">
-                    <svg class="w-5 h-5 text-blue-600 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none"
+                    <svg class="size-5 text-blue-600 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none"
                         viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                     </svg>
                     <span class="text-slate-700 text-sm font-medium">Proven reliability</span>
                 </div>
                 <div class="flex items-start gap-3 bg-white border border-blue-100 rounded-xl p-4">
-                    <svg class="w-5 h-5 text-blue-600 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none"
+                    <svg class="size-5 text-blue-600 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none"
                         viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                     </svg>
                     <span class="text-slate-700 text-sm font-medium">Feature rich and incredibly affordable</span>
                 </div>
                 <div class="flex items-start gap-3 bg-white border border-blue-100 rounded-xl p-4">
-                    <svg class="w-5 h-5 text-blue-600 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none"
+                    <svg class="size-5 text-blue-600 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none"
                         viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                     </svg>
                     <span class="text-slate-700 text-sm font-medium">Networking – multisite or remote users</span>
                 </div>
                 <div class="flex items-start gap-3 bg-white border border-blue-100 rounded-xl p-4">
-                    <svg class="w-5 h-5 text-blue-600 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none"
+                    <svg class="size-5 text-blue-600 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none"
                         viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                     </svg>
                     <span class="text-slate-700 text-sm font-medium">Unified Messaging</span>
                 </div>
                 <div class="flex items-start gap-3 bg-white border border-blue-100 rounded-xl p-4">
-                    <svg class="w-5 h-5 text-blue-600 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none"
+                    <svg class="size-5 text-blue-600 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none"
                         viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                     </svg>
                     <span class="text-slate-700 text-sm font-medium">Unified Communications</span>
                 </div>
                 <div class="flex items-start gap-3 bg-white border border-blue-100 rounded-xl p-4">
-                    <svg class="w-5 h-5 text-blue-600 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none"
+                    <svg class="size-5 text-blue-600 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none"
                         viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                     </svg>
                     <span class="text-slate-700 text-sm font-medium">Call Centre Applications</span>
                 </div>
                 <div class="flex items-start gap-3 bg-white border border-blue-100 rounded-xl p-4">
-                    <svg class="w-5 h-5 text-blue-600 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none"
+                    <svg class="size-5 text-blue-600 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none"
                         viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                     </svg>
                     <span class="text-slate-700 text-sm font-medium">Multimedia Applications</span>
                 </div>
                 <div class="flex items-start gap-3 bg-white border border-blue-100 rounded-xl p-4">
-                    <svg class="w-5 h-5 text-blue-600 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none"
+                    <svg class="size-5 text-blue-600 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none"
                         viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                     </svg>
                     <span class="text-slate-700 text-sm font-medium">Soft Phone (Avaya One-X portal)</span>
                 </div>
                 <div class="flex items-start gap-3 bg-white border border-blue-100 rounded-xl p-4">
-                    <svg class="w-5 h-5 text-blue-600 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none"
+                    <svg class="size-5 text-blue-600 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none"
                         viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                     </svg>
                     <span class="text-slate-700 text-sm font-medium">PC Attendant (Avaya soft console)</span>
                 </div>
                 <div class="flex items-start gap-3 bg-white border border-blue-100 rounded-xl p-4">
-                    <svg class="w-5 h-5 text-blue-600 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none"
+                    <svg class="size-5 text-blue-600 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none"
                         viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                     </svg>
                     <span class="text-slate-700 text-sm font-medium">Mobility (DECT handsets and mobile phone apps)</span>
                 </div>
                 <div class="flex items-start gap-3 bg-white border border-blue-100 rounded-xl p-4">
-                    <svg class="w-5 h-5 text-blue-600 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none"
+                    <svg class="size-5 text-blue-600 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none"
                         viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                     </svg>

@@ -21,21 +21,21 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 md:w-3/4 w-full">
                     <a href="#overview"
                         class="group flex cursor-pointer items-center justify-between px-6 py-4 text-white text-sm font-semibold rounded-xl shadow-md transition-all bg-navy hover:bg-navy-active hover:-translate-y-0.5 hover:shadow-lg">OVERVIEW
-                        <svg class="w-4 h-4 text-sky-300 transition-transform group-hover:translate-x-1"
+                        <svg class="size-4 text-sky-300 transition-transform group-hover:translate-x-1"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6" />
                         </svg></a>
                     <a href="#solutions"
                         class="group flex cursor-pointer items-center justify-between px-6 py-4 text-white text-sm font-semibold rounded-xl shadow-md transition-all bg-navy hover:bg-navy-active hover:-translate-y-0.5 hover:shadow-lg">SOLUTIONS
-                        <svg class="w-4 h-4 text-sky-300 transition-transform group-hover:translate-x-1"
+                        <svg class="size-4 text-sky-300 transition-transform group-hover:translate-x-1"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6" />
                         </svg></a>
                     <a href="#approach"
                         class="group flex cursor-pointer items-center justify-between px-6 py-4 text-white text-sm font-semibold rounded-xl shadow-md transition-all bg-navy hover:bg-navy-active hover:-translate-y-0.5 hover:shadow-lg">OUR
-                        APPROACH <svg class="w-4 h-4 text-sky-300 transition-transform group-hover:translate-x-1"
+                        APPROACH <svg class="size-4 text-sky-300 transition-transform group-hover:translate-x-1"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6" />
@@ -95,7 +95,7 @@
                         protect valuable business information.</p>
                     <a href="#solutions" class="text-blue-600 font-medium flex items-center hover:text-blue-800">Our
                         Solutions
-                        <svg class="w-4 h-4 ml-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                        <svg class="size-4 ml-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                             stroke-width="1.5" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                         </svg></a>
@@ -165,8 +165,8 @@
                         <div class="absolute top-0 left-8 w-16 h-1 bg-blue-600 rounded-b-md"></div>
                         <div class="flex items-center gap-3 mb-3">
                             <div
-                                class="w-10 h-10 bg-blue-50 rounded-full flex items-center justify-center text-blue-600 shrink-0">
-                                <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                class="size-10 bg-blue-50 rounded-full flex items-center justify-center text-blue-600 shrink-0">
+                                <svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                     stroke-width="1.5" stroke="currentColor">{!! $benefit['icon'] !!}</svg>
                             </div>
                             <h3 class="text-lg font-bold text-slate-900">{{ $benefit['title'] }}</h3>
@@ -244,7 +244,7 @@
                         <div class="space-y-2">
                             @foreach ($solution['features'] as $feature)
                                 <div class="flex items-start gap-2">
-                                    <svg class="w-4 h-4 text-blue-600 shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg"
+                                    <svg class="size-4 text-blue-600 shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg"
                                         fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                                     </svg>
@@ -272,7 +272,7 @@
                         system, applications, configuration settings, and files.</p>
                     <div class="space-y-3 mb-8">
                         <div class="flex items-start gap-3">
-                            <svg class="w-4 h-4 text-blue-600 shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg"
+                            <svg class="size-4 text-blue-600 shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg"
                                 fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                             </svg>
@@ -280,7 +280,7 @@
                                 system</span>
                         </div>
                         <div class="flex items-start gap-3">
-                            <svg class="w-4 h-4 text-blue-600 shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg"
+                            <svg class="size-4 text-blue-600 shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg"
                                 fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                             </svg>
@@ -288,7 +288,7 @@
                                 backup</span>
                         </div>
                         <div class="flex items-start gap-3">
-                            <svg class="w-4 h-4 text-blue-600 shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg"
+                            <svg class="size-4 text-blue-600 shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg"
                                 fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                             </svg>
@@ -296,7 +296,7 @@
                                 type</span>
                         </div>
                         <div class="flex items-start gap-3">
-                            <svg class="w-4 h-4 text-blue-600 shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg"
+                            <svg class="size-4 text-blue-600 shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg"
                                 fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                             </svg>
@@ -339,21 +339,21 @@
                         restored.</p>
                     <div class="space-y-3 mb-8">
                         <div class="flex items-start gap-3">
-                            <svg class="w-4 h-4 text-blue-600 shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg"
+                            <svg class="size-4 text-blue-600 shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg"
                                 fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                             </svg>
                             <span class="text-slate-600 text-sm">Desktop and server backup solutions</span>
                         </div>
                         <div class="flex items-start gap-3">
-                            <svg class="w-4 h-4 text-blue-600 shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg"
+                            <svg class="size-4 text-blue-600 shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg"
                                 fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                             </svg>
                             <span class="text-slate-600 text-sm">Cloud-based storage and archiving</span>
                         </div>
                         <div class="flex items-start gap-3">
-                            <svg class="w-4 h-4 text-blue-600 shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg"
+                            <svg class="size-4 text-blue-600 shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg"
                                 fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                             </svg>
@@ -361,7 +361,7 @@
                                 ShadowProtect</span>
                         </div>
                         <div class="flex items-start gap-3">
-                            <svg class="w-4 h-4 text-blue-600 shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg"
+                            <svg class="size-4 text-blue-600 shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg"
                                 fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                             </svg>
@@ -415,8 +415,8 @@
                     <div
                         class="reveal reveal-fade-up border-2 border-blue-100 hover:border-blue-300 rounded-2xl p-6 shadow-[0_8px_30px_rgb(0,0,0,0.04)] bg-white transition-all relative">
                         <div class="absolute top-0 left-8 w-16 h-1 bg-blue-600 rounded-b-md"></div>
-                        <div class="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center text-blue-600 mb-4">
-                            <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                        <div class="size-12 bg-blue-50 rounded-full flex items-center justify-center text-blue-600 mb-4">
+                            <svg class="size-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                 stroke-width="1.5" stroke="currentColor">{!! $type['icon'] !!}</svg>
                         </div>
                         <h3 class="text-lg font-bold text-slate-900 mb-3">{{ $type['title'] }}</h3>
@@ -469,7 +469,7 @@
                         <div class="absolute top-0 left-8 w-16 h-1 bg-blue-600 rounded-b-md"></div>
                         <div class="flex items-center gap-3 mb-3">
                             <div
-                                class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center text-white shrink-0">
+                                class="size-10 bg-blue-600 rounded-full flex items-center justify-center text-white shrink-0">
                                 <span class="font-bold">{{ $step['step'] }}</span>
                             </div>
                             <h3 class="text-lg font-bold text-slate-900">{{ $step['title'] }}</h3>
@@ -492,42 +492,42 @@
                     ensure your data is always protected and recoverable.</p>
                 <div class="space-y-3 mb-6">
                     <div class="flex items-start gap-3">
-                        <svg class="w-4 h-4 text-blue-200 shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg"
+                        <svg class="size-4 text-blue-200 shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg"
                             fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                         </svg>
                         <span class="text-blue-50 text-sm">Comprehensive backup assessments and strategy planning</span>
                     </div>
                     <div class="flex items-start gap-3">
-                        <svg class="w-4 h-4 text-blue-200 shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg"
+                        <svg class="size-4 text-blue-200 shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg"
                             fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                         </svg>
                         <span class="text-blue-50 text-sm">Cloud-first and hybrid backup solutions</span>
                     </div>
                     <div class="flex items-start gap-3">
-                        <svg class="w-4 h-4 text-blue-200 shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg"
+                        <svg class="size-4 text-blue-200 shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg"
                             fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                         </svg>
                         <span class="text-blue-50 text-sm">Disaster recovery planning and implementation</span>
                     </div>
                     <div class="flex items-start gap-3">
-                        <svg class="w-4 h-4 text-blue-200 shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg"
+                        <svg class="size-4 text-blue-200 shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg"
                             fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                         </svg>
                         <span class="text-blue-50 text-sm">24/7 monitoring and management of backup systems</span>
                     </div>
                     <div class="flex items-start gap-3">
-                        <svg class="w-4 h-4 text-blue-200 shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg"
+                        <svg class="size-4 text-blue-200 shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg"
                             fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                         </svg>
                         <span class="text-blue-50 text-sm">Regular testing and validation of backup integrity</span>
                     </div>
                     <div class="flex items-start gap-3">
-                        <svg class="w-4 h-4 text-blue-200 shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg"
+                        <svg class="size-4 text-blue-200 shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg"
                             fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                         </svg>
@@ -539,7 +539,7 @@
                     support needed to keep your business-critical data safe and recoverable.</p>
                 <a href="/contact"
                     class="inline-flex items-center gap-2 bg-white text-blue-700 font-semibold px-6 py-3 rounded-xl hover:bg-blue-50 transition-colors text-sm">Get
-                    in Touch <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    in Touch <svg class="size-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                         stroke-width="1.5" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                     </svg></a>
@@ -611,7 +611,7 @@
                         class="w-full flex justify-between items-center px-6 py-5 text-left">
                         <span class="font-medium text-slate-900 pr-4">What is the difference between backup and disaster
                             recovery?</span>
-                        <svg class="faq-chevron w-5 h-5 text-blue-600 shrink-0 transition-transform duration-300"
+                        <svg class="faq-chevron size-5 text-blue-600 shrink-0 transition-transform duration-300"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
@@ -631,7 +631,7 @@
                     <button onclick="toggleFaq(this)"
                         class="w-full flex justify-between items-center px-6 py-5 text-left">
                         <span class="font-medium text-slate-900 pr-4">How often should we backup our business data?</span>
-                        <svg class="faq-chevron w-5 h-5 text-blue-600 shrink-0 transition-transform duration-300"
+                        <svg class="faq-chevron size-5 text-blue-600 shrink-0 transition-transform duration-300"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
@@ -651,7 +651,7 @@
                     <button onclick="toggleFaq(this)"
                         class="w-full flex justify-between items-center px-6 py-5 text-left">
                         <span class="font-medium text-slate-900 pr-4">What types of data should be backed up?</span>
-                        <svg class="faq-chevron w-5 h-5 text-blue-600 shrink-0 transition-transform duration-300"
+                        <svg class="faq-chevron size-5 text-blue-600 shrink-0 transition-transform duration-300"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
@@ -671,7 +671,7 @@
                     <button onclick="toggleFaq(this)"
                         class="w-full flex justify-between items-center px-6 py-5 text-left">
                         <span class="font-medium text-slate-900 pr-4">How long does it take to restore from backup?</span>
-                        <svg class="faq-chevron w-5 h-5 text-blue-600 shrink-0 transition-transform duration-300"
+                        <svg class="faq-chevron size-5 text-blue-600 shrink-0 transition-transform duration-300"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
@@ -691,7 +691,7 @@
                     <button onclick="toggleFaq(this)"
                         class="w-full flex justify-between items-center px-6 py-5 text-left">
                         <span class="font-medium text-slate-900 pr-4">Is cloud backup secure?</span>
-                        <svg class="faq-chevron w-5 h-5 text-blue-600 shrink-0 transition-transform duration-300"
+                        <svg class="faq-chevron size-5 text-blue-600 shrink-0 transition-transform duration-300"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
@@ -711,7 +711,7 @@
                     <button onclick="toggleFaq(this)"
                         class="w-full flex justify-between items-center px-6 py-5 text-left">
                         <span class="font-medium text-slate-900 pr-4">What happens if we lose our local backup?</span>
-                        <svg class="faq-chevron w-5 h-5 text-blue-600 shrink-0 transition-transform duration-300"
+                        <svg class="faq-chevron size-5 text-blue-600 shrink-0 transition-transform duration-300"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />

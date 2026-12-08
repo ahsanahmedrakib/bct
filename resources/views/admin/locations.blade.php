@@ -18,7 +18,7 @@
             <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
                 <div class="flex items-center justify-between">
                     <p class="text-sm font-medium text-slate-500">Total Locations</p>
-                    <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+                    <span class="flex size-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
                         <i class="fa-solid fa-location-dot"></i>
                     </span>
                 </div>
@@ -27,7 +27,7 @@
             <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
                 <div class="flex items-center justify-between">
                     <p class="text-sm font-medium text-slate-500">With Phone</p>
-                    <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
+                    <span class="flex size-9 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
                         <i class="fa-solid fa-phone"></i>
                     </span>
                 </div>
@@ -36,7 +36,7 @@
             <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
                 <div class="flex items-center justify-between">
                     <p class="text-sm font-medium text-slate-500">With Email</p>
-                    <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-purple-50 text-purple-600">
+                    <span class="flex size-9 items-center justify-center rounded-lg bg-purple-50 text-purple-600">
                         <i class="fa-solid fa-envelope"></i>
                     </span>
                 </div>
@@ -103,7 +103,7 @@
                     <p class="mt-0.5 text-xs text-slate-500">Office details shown to visitors</p>
                 </div>
                 <button type="button" data-close-modal
-                    class="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600">
+                    class="flex size-8 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
@@ -271,7 +271,7 @@
                 <div data-sort-id="${loc.id}" class="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm hover:shadow-md transition-shadow">
                     <div class="flex flex-1 flex-col p-4">
                         <div class="flex items-center gap-3">
-                            <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-[#157cc1]/10 text-[#157cc1]">
+                            <span class="flex size-9 items-center justify-center rounded-lg bg-[#157cc1]/10 text-[#157cc1]">
                                 <i class="fa-solid fa-location-dot"></i>
                             </span>
                             <div>

@@ -50,7 +50,7 @@
                             <img src="{{ $b['image'] }}" alt="{{ $b['title'] }}" loading="lazy"
                                 class="object-cover transition-transform duration-500 group-hover:scale-105 w-full h-full" />
                             <div
-                                class="absolute bottom-4 left-4 z-20 flex flex-col items-center justify-center bg-brand-secondary text-white w-16 h-16 rounded-xl shadow-lg">
+                                class="absolute bottom-4 left-4 z-20 flex flex-col items-center justify-center bg-brand-secondary text-white size-16 rounded-xl shadow-lg">
                                 <span class="text-lg font-black tracking-tight leading-none">{{ $b['day'] }}</span>
                                 <span
                                     class="text-[10px] font-bold tracking-wider uppercase mt-0.5">{{ $b['month'] }}</span>

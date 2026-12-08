@@ -97,7 +97,7 @@
                                     loading="lazy" />
                             @else
                                 <div class="w-full h-full flex items-center justify-center">
-                                    <svg class="w-14 h-14 text-brand-blue/40" fill="none" stroke="currentColor"
+                                    <svg class="size-14 text-brand-blue/40" fill="none" stroke="currentColor"
                                         stroke-width="1.5" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="{{ $service['icon'] }}" />
                                     </svg>
@@ -125,7 +125,7 @@
                 <a href="{{ route('contact') }}"
                     class="inline-flex items-center gap-2 bg-brand-blue hover:bg-brand-hover text-white font-semibold rounded-full px-8 py-3.5 transition-all duration-300">
                     Contact With Us
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <svg class="size-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
                     </svg>
                 </a>

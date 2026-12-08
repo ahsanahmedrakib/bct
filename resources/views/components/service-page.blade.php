@@ -25,7 +25,7 @@
                                 class="inline-flex items-center gap-2 {{ $btn['primary'] ?? false ? 'bg-brand-blue text-white hover:bg-brand-hover' : 'bg-white text-brand-blue border-2 border-brand-blue hover:bg-brand-blue hover:text-white' }} font-semibold px-6 py-3 rounded-xl transition-colors text-sm">
                                 {{ $btn['label'] }}
                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
-                                    stroke="currentColor" class="w-4 h-4">
+                                    stroke="currentColor" class="size-4">
                                     <path stroke-linecap="round" stroke-linejoin="round"
                                         d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                                 </svg>
@@ -69,8 +69,8 @@
                                     style="animation-delay: {{ $i * 0.05 }}s">
                                     @if (!empty($item['icon']))
                                         <div
-                                            class="w-14 h-14 bg-brand-blue/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-brand-blue/20 transition-colors">
-                                            <svg class="w-7 h-7 text-brand-blue" xmlns="http://www.w3.org/2000/svg"
+                                            class="size-14 bg-brand-blue/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-brand-blue/20 transition-colors">
+                                            <svg class="size-7 text-brand-blue" xmlns="http://www.w3.org/2000/svg"
                                                 fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round"
                                                     d="{{ $item['icon'] }}" />
@@ -83,7 +83,7 @@
                                         <ul class="mt-4 space-y-2">
                                             @foreach ($item['links'] as $link)
                                                 <li class="flex items-start gap-2 text-sm text-slate-600">
-                                                    <svg class="w-4 h-4 text-brand-blue shrink-0 mt-0.5"
+                                                    <svg class="size-4 text-brand-blue shrink-0 mt-0.5"
                                                         xmlns="http://www.w3.org/2000/svg" fill="none"
                                                         viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                                         <path stroke-linecap="round" stroke-linejoin="round"
@@ -98,7 +98,7 @@
                                         <a href="{{ $item['href'] }}"
                                             class="inline-flex items-center text-brand-blue font-semibold mt-4 hover:text-brand-hover transition-colors text-sm">
                                             {{ $item['linkText'] ?? 'Learn More' }}
-                                            <svg class="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform"
+                                            <svg class="size-4 ml-1 group-hover:translate-x-1 transition-transform"
                                                 xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                                 stroke-width="2" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round"
@@ -124,8 +124,8 @@
                                 <div class="reveal reveal-fade-up flex gap-4"
                                     style="animation-delay: {{ $i * 0.1 }}s">
                                     <div
-                                        class="w-12 h-12 bg-brand-blue/10 rounded-xl flex items-center justify-center shrink-0">
-                                        <svg class="w-6 h-6 text-brand-blue" xmlns="http://www.w3.org/2000/svg"
+                                        class="size-12 bg-brand-blue/10 rounded-xl flex items-center justify-center shrink-0">
+                                        <svg class="size-6 text-brand-blue" xmlns="http://www.w3.org/2000/svg"
                                             fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                             <path stroke-linecap="round" stroke-linejoin="round"
                                                 d="M4.5 12.75l6 6 9-13.5" />
@@ -175,7 +175,7 @@
                             @foreach ($section['items'] ?? [] as $i => $item)
                                 <div class="reveal reveal-fade-up flex items-start gap-3 bg-white rounded-xl p-4 shadow-sm border border-slate-100"
                                     style="animation-delay: {{ $i * 0.05 }}s">
-                                    <svg class="w-5 h-5 text-brand-blue shrink-0 mt-0.5"
+                                    <svg class="size-5 text-brand-blue shrink-0 mt-0.5"
                                         xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                         stroke-width="2" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />

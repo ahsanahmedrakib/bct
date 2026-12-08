@@ -26,7 +26,7 @@
                     <a href="#overview"
                         class="group flex items-center justify-between px-6 py-4 bg-navy text-white text-sm font-semibold rounded-xl shadow-md hover:bg-navy-active hover:-translate-y-0.5 hover:shadow-lg transition-all">
                         OVERVIEW
-                        <svg class="w-4 h-4 text-sky-300 group-hover:translate-x-1 transition-transform"
+                        <svg class="size-4 text-sky-300 group-hover:translate-x-1 transition-transform"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
@@ -35,7 +35,7 @@
                     <a href="#how-it-works"
                         class="group flex items-center justify-between px-6 py-4 bg-navy text-white text-sm font-semibold rounded-xl shadow-md hover:bg-navy-active hover:-translate-y-0.5 hover:shadow-lg transition-all">
                         HOW IT WORKS
-                        <svg class="w-4 h-4 text-sky-300 group-hover:translate-x-1 transition-transform"
+                        <svg class="size-4 text-sky-300 group-hover:translate-x-1 transition-transform"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
@@ -44,7 +44,7 @@
                     <a href="#improve"
                         class="group flex items-center justify-between px-6 py-4 bg-navy text-white text-sm font-semibold rounded-xl shadow-md hover:bg-navy-active hover:-translate-y-0.5 hover:shadow-lg transition-all">
                         IMPROVE YOUR SCORE
-                        <svg class="w-4 h-4 text-sky-300 group-hover:translate-x-1 transition-transform"
+                        <svg class="size-4 text-sky-300 group-hover:translate-x-1 transition-transform"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
@@ -111,7 +111,7 @@
                         highlights areas where improvements can significantly reduce cybersecurity risks.</p>
                     <a href="#how-it-works" class="text-blue-600 font-medium flex items-center hover:text-blue-800">How It
                         Works
-                        <svg class="w-4 h-4 ml-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                        <svg class="size-4 ml-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                             stroke-width="1.5" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                         </svg></a>
@@ -174,8 +174,8 @@
                         <div class="absolute top-0 left-8 w-16 h-1 bg-blue-600 rounded-b-md"></div>
                         <div class="flex items-center gap-3 mb-3">
                             <div
-                                class="w-10 h-10 bg-blue-50 rounded-full flex items-center justify-center text-blue-600 shrink-0">
-                                <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                class="size-10 bg-blue-50 rounded-full flex items-center justify-center text-blue-600 shrink-0">
+                                <svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                     stroke-width="1.5" stroke="currentColor">{!! $benefit['icon'] !!}</svg>
                             </div>
                             <h3 class="text-lg font-bold text-slate-900">{{ $benefit['title'] }}</h3>
@@ -218,7 +218,7 @@
                         giving businesses a clear way to track improvements and identify areas that require attention.</p>
                     <a href="#improve" class="text-blue-600 font-medium flex items-center hover:text-blue-800">Improve
                         Your Score
-                        <svg class="w-4 h-4 ml-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                        <svg class="size-4 ml-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                             stroke-width="1.5" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
@@ -292,8 +292,8 @@
                         <div class="p-6">
                             <div class="flex items-center gap-3 mb-4">
                                 <div
-                                    class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 shrink-0">
-                                    <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                    class="size-10 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 shrink-0">
+                                    <svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none"
                                         viewBox="0 0 24 24" stroke-width="1.5"
                                         stroke="currentColor">{!! $category['icon'] !!}</svg>
                                 </div>
@@ -389,8 +389,8 @@
                                     <span
                                         class="text-blue-600 font-bold text-sm shrink-0">{{ str_pad($loop->index + 1, 2, '0', STR_PAD_LEFT) }}</span>
                                     <div
-                                        class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 shrink-0">
-                                        <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                        class="size-10 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 shrink-0">
+                                        <svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none"
                                             viewBox="0 0 24 24" stroke-width="1.5"
                                             stroke="currentColor">{!! $item['icon'] !!}</svg>
                                     </div>
@@ -434,7 +434,7 @@
                         @endphp
                         @foreach ($monthlyItems as $item)
                             <li class="flex items-start gap-3">
-                                <svg class="w-4 h-4 text-blue-600 shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg"
+                                <svg class="size-4 text-blue-600 shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg"
                                     fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                                 </svg>
@@ -457,7 +457,7 @@
                         @endphp
                         @foreach ($bestPractices as $item)
                             <li class="flex items-start gap-3">
-                                <svg class="w-4 h-4 text-blue-600 shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg"
+                                <svg class="size-4 text-blue-600 shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg"
                                     fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                                 </svg>
@@ -475,7 +475,7 @@
         <div class="max-w-365 mx-auto px-4 sm:px-6 lg:px-8">
             <div class="reveal reveal-fade-up bg-blue-50 border-2 border-blue-100 rounded-2xl p-8">
                 <div class="flex items-center gap-3 mb-4">
-                    <svg class="w-6 h-6 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none"
+                    <svg class="size-6 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none"
                         viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round"
                             d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
@@ -531,7 +531,7 @@
                     @endphp
                     @foreach ($services as $service)
                         <div class="flex items-start gap-3">
-                            <svg class="w-4 h-4 text-blue-200 shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg"
+                            <svg class="size-4 text-blue-200 shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg"
                                 fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                             </svg>
@@ -541,7 +541,7 @@
                 </div>
                 <a href="/contact"
                     class="inline-flex items-center gap-2 bg-white text-blue-700 font-semibold px-6 py-3 rounded-xl hover:bg-blue-50 transition-colors text-sm">Get
-                    in Touch <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    in Touch <svg class="size-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                         stroke-width="1.5" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                     </svg></a>
@@ -650,7 +650,7 @@
                             onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('svg').classList.toggle('rotate-180')"
                             class="w-full flex justify-between items-center px-6 py-5 text-left">
                             <span class="font-medium text-slate-900 pr-4">{{ $faq['question'] }}</span>
-                            <svg class="w-5 h-5 text-blue-600 shrink-0 transition-transform duration-300"
+                            <svg class="size-5 text-blue-600 shrink-0 transition-transform duration-300"
                                 xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                                 stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />

@@ -60,7 +60,7 @@
                     great
                     experience across devices, locations, media, and connections.</p>
                 <a href="#features" class="text-blue-600 font-medium flex items-center hover:text-blue-800">
-                    Key Features <svg class="w-4 h-4 ml-2" xmlns="http://www.w3.org/2000/svg" fill="none"
+                    Key Features <svg class="size-4 ml-2" xmlns="http://www.w3.org/2000/svg" fill="none"
                         viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                     </svg>
@@ -149,7 +149,7 @@
                         class="reveal reveal-fade-up border-2 border-blue-100 hover:border-blue-300 rounded-2xl p-6 shadow-[0_8px_30px_rgb(0,0,0,0.04)] bg-white transition-all relative">
                         <div class="absolute top-0 left-8 w-16 h-1 bg-blue-600 rounded-b-md"></div>
                         <div class="flex justify-center pb-4 text-blue-600">
-                            <svg class="w-11 h-11" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            <svg class="size-11" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                 stroke-width="1.5" stroke="currentColor">{!! $feature['icon'] !!}</svg>
                         </div>
                         <h3 class="text-lg font-bold text-slate-900 text-center mb-3">{{ $feature['title'] }}</h3>
@@ -236,7 +236,7 @@
                 @foreach ($questions as $question)
                     <div
                         class="reveal reveal-fade-up flex items-start gap-3 border-2 border-blue-100 hover:border-blue-300 rounded-xl p-5 bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-all">
-                        <svg class="text-blue-600 shrink-0 mt-0.5 w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none"
+                        <svg class="text-blue-600 shrink-0 mt-0.5 size-5" xmlns="http://www.w3.org/2000/svg" fill="none"
                             viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -277,7 +277,7 @@
                     @endphp
                     @foreach ($partnerBenefits as $benefit)
                         <li class="flex items-start gap-3">
-                            <svg class="text-blue-600 shrink-0 mt-0.5 w-5 h-5" xmlns="http://www.w3.org/2000/svg"
+                            <svg class="text-blue-600 shrink-0 mt-0.5 size-5" xmlns="http://www.w3.org/2000/svg"
                                 fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round"
                                     d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -440,7 +440,7 @@
                             <span class="font-medium text-slate-900 pr-4">{{ $faq['question'] }}</span>
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                                 stroke="currentColor"
-                                class="w-5 h-5 text-blue-600 shrink-0 transition-transform duration-300"
+                                class="size-5 text-blue-600 shrink-0 transition-transform duration-300"
                                 :class="{ 'rotate-180': open }">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
                             </svg>

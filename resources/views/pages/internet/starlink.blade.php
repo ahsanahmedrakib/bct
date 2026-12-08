@@ -58,7 +58,7 @@
                     satellites launched and plans for further expansion, with the goal of creating a robust network that
                     could eventually serve millions of users worldwide.</p>
                 <a href="{{ route('contact') }}" class="text-blue-600 font-medium flex items-center hover:text-blue-800">
-                    <svg class="w-4 h-4 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    <svg class="size-4 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                         stroke-width="2" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
                     </svg>
@@ -84,7 +84,7 @@
                     <div class="absolute top-0 left-8 w-16 h-1 bg-blue-600 rounded-b-md"></div>
                     <div class="flex items-start gap-4 mb-4">
                         <span
-                            class="shrink-0 w-11 h-11 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center">1</span>
+                            class="shrink-0 size-11 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center">1</span>
                         <h3 class="text-xl font-bold text-slate-900 pt-2">Site Survey / Assessment</h3>
                     </div>
                     <p class="text-slate-600 text-sm text-justify leading-relaxed">A BCT technician will come
@@ -103,7 +103,7 @@
                     <div class="absolute top-0 left-8 w-16 h-1 bg-blue-600 rounded-b-md"></div>
                     <div class="flex items-start gap-4 mb-4">
                         <span
-                            class="shrink-0 w-11 h-11 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center">2</span>
+                            class="shrink-0 size-11 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center">2</span>
                         <h3 class="text-xl font-bold text-slate-900 pt-2">Installation</h3>
                     </div>
                     <p class="text-slate-600 text-sm text-justify leading-relaxed">We securely mount the Starlink satellite
@@ -121,7 +121,7 @@
                     <div class="absolute top-0 left-8 w-16 h-1 bg-blue-600 rounded-b-md"></div>
                     <div class="flex items-start gap-4 mb-4">
                         <span
-                            class="shrink-0 w-11 h-11 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center">3</span>
+                            class="shrink-0 size-11 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center">3</span>
                         <h3 class="text-xl font-bold text-slate-900 pt-2">Assessment of Efficiency</h3>
                     </div>
                     <p class="text-slate-600 text-sm text-justify leading-relaxed">Once complete, your technician will run
@@ -149,40 +149,40 @@
                     <p class="text-slate-600 text-sm leading-relaxed mb-4">There are a few factors to consider when
                         determining the price of professional Starlink Installation:</p>
                     <ul class="space-y-3">
-                        <li class="flex items-start"><svg class="w-5 h-5 mr-2 mt-0.5 text-blue-500 shrink-0"
+                        <li class="flex items-start"><svg class="size-5 mr-2 mt-0.5 text-blue-500 shrink-0"
                                 xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                                 stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                             </svg><span class="text-slate-600 text-sm">Where the Starlink satellite is going to be located —
                                 how difficult it is to access and how far it is from where you require internet
                                 access.</span></li>
-                        <li class="flex items-start"><svg class="w-5 h-5 mr-2 mt-0.5 text-blue-500 shrink-0"
+                        <li class="flex items-start"><svg class="size-5 mr-2 mt-0.5 text-blue-500 shrink-0"
                                 xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                                 stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                             </svg><span class="text-slate-600 text-sm">What obstructions exist that may interfere with
                                 signal reception and what height is required to avoid them — such as tall trees, structures
                                 or buildings.</span></li>
-                        <li class="flex items-start"><svg class="w-5 h-5 mr-2 mt-0.5 text-blue-500 shrink-0"
+                        <li class="flex items-start"><svg class="size-5 mr-2 mt-0.5 text-blue-500 shrink-0"
                                 xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                                 stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                             </svg><span class="text-slate-600 text-sm">The construction of your house — flat or pitched
                                 roof, crawl space or wall cavities, single or double story, tile or metal roof, and
                                 more.</span></li>
-                        <li class="flex items-start"><svg class="w-5 h-5 mr-2 mt-0.5 text-blue-500 shrink-0"
+                        <li class="flex items-start"><svg class="size-5 mr-2 mt-0.5 text-blue-500 shrink-0"
                                 xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                                 stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                             </svg><span class="text-slate-600 text-sm">Where the Starlink Router will be located within the
                                 house and whether the Starlink-supplied cable will be long enough.</span></li>
-                        <li class="flex items-start"><svg class="w-5 h-5 mr-2 mt-0.5 text-blue-500 shrink-0"
+                        <li class="flex items-start"><svg class="size-5 mr-2 mt-0.5 text-blue-500 shrink-0"
                                 xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                                 stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                             </svg><span class="text-slate-600 text-sm">Whether you need to boost your WiFi signal inside
                                 the house, or to other buildings, once Starlink is installed.</span></li>
-                        <li class="flex items-start"><svg class="w-5 h-5 mr-2 mt-0.5 text-blue-500 shrink-0"
+                        <li class="flex items-start"><svg class="size-5 mr-2 mt-0.5 text-blue-500 shrink-0"
                                 xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                                 stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />

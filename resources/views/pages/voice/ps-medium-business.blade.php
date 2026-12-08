@@ -26,7 +26,7 @@
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                             stroke-linejoin="round"
-                            class="w-4 h-4 text-sky-300 group-hover:translate-x-1 transition-transform">
+                            class="size-4 text-sky-300 group-hover:translate-x-1 transition-transform">
                             <path d="m9 18 6-6-6-6"></path>
                         </svg>
                     </a>
@@ -36,7 +36,7 @@
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                             stroke-linejoin="round"
-                            class="w-4 h-4 text-sky-300 group-hover:translate-x-1 transition-transform">
+                            class="size-4 text-sky-300 group-hover:translate-x-1 transition-transform">
                             <path d="m9 18 6-6-6-6"></path>
                         </svg>
                     </a>
@@ -46,7 +46,7 @@
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                             stroke-linejoin="round"
-                            class="w-4 h-4 text-sky-300 group-hover:translate-x-1 transition-transform">
+                            class="size-4 text-sky-300 group-hover:translate-x-1 transition-transform">
                             <path d="m9 18 6-6-6-6"></path>
                         </svg>
                     </a>
@@ -56,7 +56,7 @@
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                             stroke-linejoin="round"
-                            class="w-4 h-4 text-sky-300 group-hover:translate-x-1 transition-transform">
+                            class="size-4 text-sky-300 group-hover:translate-x-1 transition-transform">
                             <path d="m9 18 6-6-6-6"></path>
                         </svg>
                     </a>
@@ -66,7 +66,7 @@
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                             stroke-linejoin="round"
-                            class="w-4 h-4 text-sky-300 group-hover:translate-x-1 transition-transform">
+                            class="size-4 text-sky-300 group-hover:translate-x-1 transition-transform">
                             <path d="m9 18 6-6-6-6"></path>
                         </svg>
                     </a>
@@ -366,7 +366,7 @@
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                 stroke-linejoin="round"
-                                class="w-5 h-5 text-blue-600 shrink-0 transition-transform duration-300">
+                                class="size-5 text-blue-600 shrink-0 transition-transform duration-300">
                                 <path d="m6 9 6 6 6-6"></path>
                             </svg>
                         </button>

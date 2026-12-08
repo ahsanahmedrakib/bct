@@ -77,7 +77,7 @@
                         and instantaneous.</p>
                     <a href="{{ route('contact') }}"
                         class="text-blue-600 font-medium flex items-center hover:text-blue-800 justify-center mt-4">
-                        <svg class="w-4 h-4 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                        <svg class="size-4 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                             stroke-width="2" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
                         </svg>
@@ -134,7 +134,7 @@
                         environments.</p>
                     <a href="{{ route('contact') }}"
                         class="text-blue-600 font-medium flex items-center hover:text-blue-800 mt-6">
-                        <svg class="w-4 h-4 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                        <svg class="size-4 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                             stroke-width="2" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
                         </svg>
@@ -159,19 +159,19 @@
                     <p class="text-slate-600 text-sm text-justify leading-relaxed mb-4">The Cel-Fi GO series are a type of
                         inline repeater that picks up weak signal from an external antenna and rebroadcasts it at full
                         strength from its service antenna.</p>
-                    <div class="flex items-start mb-3"><svg class="w-5 h-5 mr-2 mt-0.5 text-blue-500 shrink-0"
+                    <div class="flex items-start mb-3"><svg class="size-5 mr-2 mt-0.5 text-blue-500 shrink-0"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                         </svg><span class="text-slate-600 text-sm">Dual band — boost 3G and 4G simultaneously, or two 4G
                             channels through carrier aggregation.</span></div>
-                    <div class="flex items-start mb-3"><svg class="w-5 h-5 mr-2 mt-0.5 text-blue-500 shrink-0"
+                    <div class="flex items-start mb-3"><svg class="size-5 mr-2 mt-0.5 text-blue-500 shrink-0"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                         </svg><span class="text-slate-600 text-sm">Carrier switching — change instantly between networks,
                             making it the first 'unlocked' repeater of its kind.</span></div>
-                    <div class="flex items-start"><svg class="w-5 h-5 mr-2 mt-0.5 text-blue-500 shrink-0"
+                    <div class="flex items-start"><svg class="size-5 mr-2 mt-0.5 text-blue-500 shrink-0"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
@@ -187,19 +187,19 @@
                         with
                         the GO G51 stationary repeater, boosting both 4G and 5G signals indoors with up to 100 dB signal
                         gain.</p>
-                    <div class="flex items-start mb-3"><svg class="w-5 h-5 mr-2 mt-0.5 text-blue-500 shrink-0"
+                    <div class="flex items-start mb-3"><svg class="size-5 mr-2 mt-0.5 text-blue-500 shrink-0"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                         </svg><span class="text-slate-600 text-sm">Incredible coverage — covers up to 3000 m2 with carrier
                             switching.</span></div>
-                    <div class="flex items-start mb-3"><svg class="w-5 h-5 mr-2 mt-0.5 text-blue-500 shrink-0"
+                    <div class="flex items-start mb-3"><svg class="size-5 mr-2 mt-0.5 text-blue-500 shrink-0"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                         </svg><span class="text-slate-600 text-sm">Ideal for large homes, commercial buildings, and retail
                             spaces.</span></div>
-                    <div class="flex items-start"><svg class="w-5 h-5 mr-2 mt-0.5 text-blue-500 shrink-0"
+                    <div class="flex items-start"><svg class="size-5 mr-2 mt-0.5 text-blue-500 shrink-0"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
@@ -215,19 +215,19 @@
                         plug-and-play solution guarantees uninterrupted voice and data transmission, whether you're on a
                         road
                         trip, boat adventure, or managing a fleet.</p>
-                    <div class="flex items-start mb-3"><svg class="w-5 h-5 mr-2 mt-0.5 text-blue-500 shrink-0"
+                    <div class="flex items-start mb-3"><svg class="size-5 mr-2 mt-0.5 text-blue-500 shrink-0"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                         </svg><span class="text-slate-600 text-sm">Extend your coverage — improve 3G, 4G, and 5G in your
                             vehicle, boat, or fleet.</span></div>
-                    <div class="flex items-start mb-3"><svg class="w-5 h-5 mr-2 mt-0.5 text-blue-500 shrink-0"
+                    <div class="flex items-start mb-3"><svg class="size-5 mr-2 mt-0.5 text-blue-500 shrink-0"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                         </svg><span class="text-slate-600 text-sm">Carrier switching — select which operator signal to
                             boost and change anytime.</span></div>
-                    <div class="flex items-start"><svg class="w-5 h-5 mr-2 mt-0.5 text-blue-500 shrink-0"
+                    <div class="flex items-start"><svg class="size-5 mr-2 mt-0.5 text-blue-500 shrink-0"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />

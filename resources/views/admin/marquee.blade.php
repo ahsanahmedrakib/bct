@@ -21,7 +21,7 @@
             <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
                 <div class="flex items-center justify-between">
                     <p class="text-sm font-medium text-slate-500">Total Items</p>
-                    <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+                    <span class="flex size-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
                         <i class="fa-solid fa-star"></i>
                     </span>
                 </div>
@@ -30,7 +30,7 @@
             <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
                 <div class="flex items-center justify-between">
                     <p class="text-sm font-medium text-slate-500">On This Page</p>
-                    <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-purple-50 text-purple-600">
+                    <span class="flex size-9 items-center justify-center rounded-lg bg-purple-50 text-purple-600">
                         <i class="fa-solid fa-list-ol"></i>
                     </span>
                 </div>
@@ -129,7 +129,7 @@
             <div class="mb-4 flex items-center justify-between">
                 <h3 id="modalTitle" class="text-sm font-bold text-slate-900">Add Marquee Item</h3>
                 <button type="button" data-close-modal
-                    class="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600">
+                    class="flex size-8 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
@@ -221,7 +221,7 @@
                 show(el.listWrap); hide(el.empty);
                 el.body.innerHTML = state.data.map((f) => `
                     <tr data-sort-id="${f.id}">
-                        <td class="max-w-[380px] px-4 py-3 font-semibold text-slate-900">${escapeHtml(f.text)}</td>
+                        <td class="max-w-95 px-4 py-3 font-semibold text-slate-900">${escapeHtml(f.text)}</td>
                         <td class="px-4 py-3 text-slate-500">${f.sort_order || '—'}</td>
                         <td class="px-4 py-3 text-right whitespace-nowrap">
                             <button type="button" data-action="edit" data-id="${f.id}"
@@ -256,7 +256,7 @@
                         continue;
                     }
                     html += `<button type="button" data-page="${i}"
-                        class="h-8 w-8 rounded-lg text-xs font-semibold ${i === current_page ? 'bg-[#157cc1] text-white' : 'text-slate-600 hover:bg-slate-100'}">${i}</button>`;
+                        class="size-8 rounded-lg text-xs font-semibold ${i === current_page ? 'bg-[#157cc1] text-white' : 'text-slate-600 hover:bg-slate-100'}">${i}</button>`;
                 }
                 el.pageNumbers.innerHTML = html;
             }

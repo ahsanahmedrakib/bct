@@ -22,7 +22,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 md:w-3/4 w-full">
                     <a href="#contact-form"
                         class="group flex cursor-pointer items-center justify-between px-6 py-4 text-white text-sm font-semibold rounded-xl shadow-md transition-all bg-navy hover:bg-navy-active hover:-translate-y-0.5 hover:shadow-lg">SEND
-                        MESSAGE <svg class="w-4 h-4 text-sky-300 transition-transform group-hover:translate-x-1"
+                        MESSAGE <svg class="size-4 text-sky-300 transition-transform group-hover:translate-x-1"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6" />
@@ -60,7 +60,7 @@
                 <div class="space-y-6 mb-10">
                     <div class="flex items-start gap-4">
                         <div
-                            class="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 shrink-0">
+                            class="size-12 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 shrink-0">
                             <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                 stroke-linejoin="round">
@@ -76,7 +76,7 @@
                     </div>
                     <div class="flex items-start gap-4">
                         <div
-                            class="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 shrink-0">
+                            class="size-12 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 shrink-0">
                             <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                 stroke-linejoin="round">
@@ -93,7 +93,7 @@
                     </div>
                     <div class="flex items-start gap-4">
                         <div
-                            class="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 shrink-0">
+                            class="size-12 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 shrink-0">
                             <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                 stroke-linejoin="round">
@@ -109,7 +109,7 @@
                     </div>
                     <div class="flex items-start gap-4">
                         <div
-                            class="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 shrink-0">
+                            class="size-12 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 shrink-0">
                             <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                 stroke-linejoin="round">
@@ -273,13 +273,13 @@
                             class="group flex cursor-pointer items-center justify-between px-8 py-4 text-white text-sm font-semibold rounded-xl shadow-md transition-all bg-navy hover:bg-navy-active hover:-translate-y-0.5 hover:shadow-lg w-full sm:w-auto">
                             <span id="submitText">SEND MESSAGE</span>
                             <svg id="submitIcon"
-                                class="w-4 h-4 text-sky-300 transition-transform group-hover:translate-x-1 ml-3"
+                                class="size-4 text-sky-300 transition-transform group-hover:translate-x-1 ml-3"
                                 xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                                 stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round"
                                     d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5" />
                             </svg>
-                            <svg id="submitSpinner" class="hidden animate-spin w-5 h-5 text-white ml-3"
+                            <svg id="submitSpinner" class="hidden animate-spin size-5 text-white ml-3"
                                 xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor"
                                     stroke-width="4"></circle>

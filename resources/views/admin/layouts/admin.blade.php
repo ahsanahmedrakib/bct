@@ -36,14 +36,14 @@
         }
     </style>
     <div id="adminAuthSkeleton" aria-hidden="true"
-        class="fixed inset-0 z-[100] flex bg-slate-100 transition-opacity duration-200">
+        class="fixed inset-0 z-100 flex bg-slate-100 transition-opacity duration-200">
         <div class="flex min-w-0 flex-1 flex-col">
             <div class="flex h-16 items-center justify-between border-b border-slate-200 bg-white px-4 sm:px-6">
                 <div class="space-y-2">
                     <div class="h-5 w-36 animate-pulse rounded bg-slate-200"></div>
                     <div class="hidden h-3 w-48 animate-pulse rounded bg-slate-100 sm:block"></div>
                 </div>
-                <div class="h-9 w-9 animate-pulse rounded-full bg-slate-200"></div>
+                <div class="size-9 animate-pulse rounded-full bg-slate-200"></div>
             </div>
             <div class="space-y-6 p-4 sm:p-6">
                 <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -194,7 +194,7 @@
                             <span id="adminName"
                                 class="hidden text-sm font-medium text-slate-600 sm:inline">Admin</span>
                             <span
-                                class="flex h-9 w-9 items-center justify-center rounded-full bg-brand-blue text-sm font-bold text-white">
+                                class="flex size-9 items-center justify-center rounded-full bg-brand-blue text-sm font-bold text-white">
                                 A
                             </span>
                             <i class="fa-solid fa-chevron-down text-[10px] text-slate-400"></i>

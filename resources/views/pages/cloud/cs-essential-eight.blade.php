@@ -22,7 +22,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 md:w-3/4 w-full">
                     <a href="#overview"
                         class="group flex cursor-pointer items-center justify-between px-6 py-4 bg-navy text-white text-sm font-semibold rounded-xl shadow-md hover:bg-navy-active hover:-translate-y-0.5 hover:shadow-lg transition-all">OVERVIEW
-                        <svg class="w-4 h-4 text-sky-300 group-hover:translate-x-1 transition-transform"
+                        <svg class="size-4 text-sky-300 group-hover:translate-x-1 transition-transform"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
@@ -31,7 +31,7 @@
                     <a href="#strategies"
                         class="group flex cursor-pointer items-center justify-between px-6 py-4 bg-navy text-white text-sm font-semibold rounded-xl shadow-md hover:bg-navy-active hover:-translate-y-0.5 hover:shadow-lg transition-all">THE
                         EIGHT STRATEGIES
-                        <svg class="w-4 h-4 text-sky-300 group-hover:translate-x-1 transition-transform"
+                        <svg class="size-4 text-sky-300 group-hover:translate-x-1 transition-transform"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
@@ -40,7 +40,7 @@
                     <a href="#features"
                         class="group flex cursor-pointer items-center justify-between px-6 py-4 bg-navy text-white text-sm font-semibold rounded-xl shadow-md hover:bg-navy-active hover:-translate-y-0.5 hover:shadow-lg transition-all">MICROSOFT
                         365 FEATURES
-                        <svg class="w-4 h-4 text-sky-300 group-hover:translate-x-1 transition-transform"
+                        <svg class="size-4 text-sky-300 group-hover:translate-x-1 transition-transform"
                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
@@ -99,7 +99,7 @@
                     provides a structured, measurable approach to improving cyber security posture, supporting compliance,
                     and safeguarding critical systems in today's evolving threat landscape.</p>
                 <a href="#strategies" class="text-blue-600 font-medium flex items-center hover:text-blue-800">The Eight
-                    Strategies <svg class="w-4 h-4 ml-2" xmlns="http://www.w3.org/2000/svg" fill="none"
+                    Strategies <svg class="size-4 ml-2" xmlns="http://www.w3.org/2000/svg" fill="none"
                         viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                     </svg></a>
@@ -193,8 +193,8 @@
                         <div class="p-6">
                             <div class="flex items-center gap-3 mb-4">
                                 <div
-                                    class="w-10 h-10 bg-blue-50 rounded-full flex items-center justify-center text-blue-600 shrink-0">
-                                    <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                    class="size-10 bg-blue-50 rounded-full flex items-center justify-center text-blue-600 shrink-0">
+                                    <svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none"
                                         viewBox="0 0 24 24" stroke-width="1.5"
                                         stroke="currentColor">{!! $strategy['icon'] !!}</svg>
                                 </div>
@@ -325,8 +325,8 @@
                         <div class="px-6 py-5">
                             <div class="flex items-center gap-3">
                                 <div
-                                    class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 shrink-0">
-                                    <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                    class="size-10 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 shrink-0">
+                                    <svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none"
                                         viewBox="0 0 24 24" stroke-width="1.5"
                                         stroke="currentColor">{!! $feature['icon'] !!}</svg>
                                 </div>
@@ -442,7 +442,7 @@
                         <button onclick="toggleFaq(this)"
                             class="w-full flex justify-between items-center px-6 py-5 text-left cursor-pointer hover:bg-slate-50 transition-colors">
                             <span class="font-medium text-slate-900 pr-4">{{ $faq['q'] }}</span>
-                            <svg class="faq-chevron w-5 h-5 text-blue-600 shrink-0 transition-transform duration-300"
+                            <svg class="faq-chevron size-5 text-blue-600 shrink-0 transition-transform duration-300"
                                 xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                                 stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />

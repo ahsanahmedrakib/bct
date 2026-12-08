@@ -33,7 +33,7 @@
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                             stroke-linejoin="round"
-                            class="w-4 h-4 text-sky-300 group-hover:translate-x-1 transition-transform">
+                            class="size-4 text-sky-300 group-hover:translate-x-1 transition-transform">
                             <path d="m9 18 6-6-6-6"></path>
                         </svg>
                     </a>
@@ -43,7 +43,7 @@
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                             stroke-linejoin="round"
-                            class="w-4 h-4 text-sky-300 group-hover:translate-x-1 transition-transform">
+                            class="size-4 text-sky-300 group-hover:translate-x-1 transition-transform">
                             <path d="m9 18 6-6-6-6"></path>
                         </svg>
                     </a>
@@ -121,7 +121,7 @@
                         @foreach ($reasons as $reason)
                             <div class="flex gap-4">
                                 <div
-                                    class="mt-1 shrink-0 w-10 h-10 rounded-full bg-sky-100 flex items-center justify-center text-icon-blue">
+                                    class="mt-1 shrink-0 size-10 rounded-full bg-sky-100 flex items-center justify-center text-icon-blue">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
                                         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                         stroke-linecap="round" stroke-linejoin="round">
@@ -274,9 +274,9 @@
                             <span
                                 class="absolute inset-x-0 top-0 h-1 bg-linear-to-r from-transparent via-brand-blue/60 to-transparent">
                             </span>
-                            <span class="absolute -top-20 -right-20 h-52 w-52 rounded-full bg-brand-blue/10 blur-2xl">
+                            <span class="absolute -top-20 -right-20 size-52 rounded-full bg-brand-blue/10 blur-2xl">
                             </span>
-                            <span class="absolute -bottom-24 -left-20 h-44 w-44 rounded-full bg-sky-300/10 blur-2xl">
+                            <span class="absolute -bottom-24 -left-20 size-44 rounded-full bg-sky-300/10 blur-2xl">
                             </span>
                         </span>
 
@@ -288,8 +288,8 @@
                         <div class="relative flex items-start justify-between gap-3 mb-5">
                             <h3 class="text-xl font-bold text-heading">{{ $plan->name }}</h3>
                             <span
-                                class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-brand-blue/10 text-brand-blue transition-all duration-300 group-hover:bg-brand-blue group-hover:text-white group-hover:shadow-md">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"
+                                class="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-brand-blue/10 text-brand-blue transition-all duration-300 group-hover:bg-brand-blue group-hover:text-white group-hover:shadow-md">
+                                <svg class="size-5" fill="none" stroke="currentColor" stroke-width="2"
                                     viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 20h.01"></path>
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M2 8.82a15 15 0 0 1 20 0">
@@ -318,8 +318,8 @@
                                 @foreach ($plan->features as $feature)
                                     <li class="flex items-start gap-3">
                                         <span
-                                            class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-blue/10">
-                                            <svg class="w-3 h-3 text-brand-blue" fill="none" stroke="currentColor"
+                                            class="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-brand-blue/10">
+                                            <svg class="size-3 text-brand-blue" fill="none" stroke="currentColor"
                                                 stroke-width="3" viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round"
                                                     d="M4.5 12.75l6 6 9-13.5" />
@@ -344,7 +344,7 @@
                             class="rounded-2xl border-2 border-dashed border-blue-200 bg-blue-50/40 px-8 py-16 flex flex-col items-center gap-3">
                             <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                                stroke-linejoin="round" class="w-10 h-10 text-blue-300">
+                                stroke-linejoin="round" class="size-10 text-blue-300">
                                 <path d="M12 20h.01"></path>
                                 <path d="M2 8.82a15 15 0 0 1 20 0"></path>
                                 <path d="M5 12.859a10 10 0 0 1 14 0"></path>
@@ -365,7 +365,7 @@
                     target="_blank" rel="noopener"
                     class="inline-flex items-center px-5 py-2.5 text-sm font-semibold rounded-xl shadow-sm transition-all border border-blue-700 bg-blue-50 text-blue-700 hover:bg-navy hover:text-white">
                     BTRC Approved Tariff
-                    <svg class="w-4 h-4 ml-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    <svg class="size-4 ml-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                         stroke-width="2" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round"
                             d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
@@ -374,7 +374,7 @@
                 <a href="https://user.bct-bd.com/" target="_blank" rel="noopener"
                     class="inline-flex items-center px-5 py-2.5 text-sm font-semibold rounded-xl shadow-sm transition-all border border-blue-700 bg-blue-50 text-blue-700 hover:bg-navy hover:text-white">
                     Selfcare Portal
-                    <svg class="w-4 h-4 ml-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    <svg class="size-4 ml-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                         stroke-width="2" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round"
                             d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
@@ -428,7 +428,7 @@
                 <a href="{{ route('contact') }}"
                     class="inline-flex items-center gap-2 bg-brand-blue hover:bg-brand-hover text-white font-semibold rounded-full px-8 py-3.5 transition-all duration-300">
                     Contact Us
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <svg class="size-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
                     </svg>
                 </a>

@@ -43,7 +43,7 @@
                             class="w-full {{ $index % 5 === 0 ? 'h-64 md:h-full' : 'h-48 md:h-56' }} object-cover group-hover:scale-110 transition-transform duration-500" />
                         <div
                             class="absolute inset-0 bg-brand-blue/0 group-hover:bg-brand-blue/20 transition-colors duration-300 flex items-center justify-center">
-                            <svg class="w-10 h-10 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                            <svg class="size-10 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                                 fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round"
                                     d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607zM10.5 7.5v6m3-3h-6" />
@@ -56,17 +56,17 @@
 
         {{-- Full View Modal --}}
         <div x-show="open" x-cloak x-transition.opacity.duration.200ms
-            class="fixed inset-0 z-[100] bg-black/90 flex items-center justify-center p-4 sm:p-8"
+            class="fixed inset-0 z-100 bg-black/90 flex items-center justify-center p-4 sm:p-8"
             @click.self="open = false">
             <button type="button" @click="open = false"
-                class="absolute top-5 right-5 w-11 h-11 text-[16px] text-white bg-white/10 hover:bg-white/25 rounded-full transition-colors"
+                class="absolute top-5 right-5 size-11 text-[16px] text-white bg-white/10 hover:bg-white/25 rounded-full transition-colors"
                 aria-label="Close">
                 <i class="fa-solid fa-xmark"></i>
             </button>
 
             <button type="button"
                 @click="current = (current - 1 + {{ count($galleryImages) }}) % {{ count($galleryImages) }}"
-                class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 text-[16px] text-white bg-white/10 hover:bg-white/25 rounded-full transition-colors"
+                class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 size-11 text-[16px] text-white bg-white/10 hover:bg-white/25 rounded-full transition-colors"
                 aria-label="Previous image">
                 <i class="fa-solid fa-chevron-left"></i>
             </button>
@@ -78,7 +78,7 @@
 
             <button type="button"
                 @click="current = (current + 1) % {{ count($galleryImages) }}"
-                class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 text-[16px] text-white bg-white/10 hover:bg-white/25 rounded-full transition-colors"
+                class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 size-11 text-[16px] text-white bg-white/10 hover:bg-white/25 rounded-full transition-colors"
                 aria-label="Next image">
                 <i class="fa-solid fa-chevron-right"></i>
             </button>

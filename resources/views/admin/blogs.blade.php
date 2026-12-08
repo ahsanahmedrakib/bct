@@ -24,7 +24,7 @@
             <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
                 <div class="flex items-center justify-between">
                     <p class="text-sm font-medium text-slate-500">Total Posts</p>
-                    <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+                    <span class="flex size-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
                         <i class="fa-solid fa-newspaper"></i>
                     </span>
                 </div>
@@ -33,7 +33,7 @@
             <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
                 <div class="flex items-center justify-between">
                     <p class="text-sm font-medium text-slate-500">With Image</p>
-                    <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
+                    <span class="flex size-9 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
                         <i class="fa-solid fa-image"></i>
                     </span>
                 </div>
@@ -42,7 +42,7 @@
             <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
                 <div class="flex items-center justify-between">
                     <p class="text-sm font-medium text-slate-500">This Page</p>
-                    <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-purple-50 text-purple-600">
+                    <span class="flex size-9 items-center justify-center rounded-lg bg-purple-50 text-purple-600">
                         <i class="fa-solid fa-list-ol"></i>
                     </span>
                 </div>
@@ -60,7 +60,7 @@
                         <i class="fa-solid fa-rotate"></i> Refresh
                     </button>
                     <button id="addPostBtn" type="button"
-                        class="flex items-center gap-2 rounded-lg bg-[#157cc1] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#1066a1]">
+                        class="flex items-center gap-2 rounded-lg bg-brand-blue px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-hover">
                         <i class="fa-solid fa-plus"></i> Add Post
                     </button>
                 </div>
@@ -68,16 +68,16 @@
 
             {{-- Loading state --}}
             <div id="loadingState" class="flex flex-col items-center justify-center py-16">
-                <i class="fa-solid fa-circle-notch animate-spin text-3xl text-[#157cc1]"></i>
+                <i class="fa-solid fa-circle-notch animate-spin text-3xl text-brand-blue"></i>
                 <p class="mt-3 text-sm text-slate-500">Loading blog posts...</p>
             </div>
 
             {{-- Empty state --}}
-            <div id="emptyState" class="hidden flex flex-col items-center justify-center py-16">
+            <div id="emptyState" class="hidden flex-col items-center justify-center py-16">
                 <i class="fa-solid fa-newspaper text-4xl text-slate-300"></i>
                 <p class="mt-3 text-sm font-medium text-slate-500">No blog posts added yet</p>
                 <button id="emptyAddBtn" type="button"
-                    class="mt-4 rounded-lg bg-[#157cc1] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1066a1]">
+                    class="mt-4 rounded-lg bg-brand-blue px-4 py-2 text-xs font-semibold text-white hover:bg-brand-hover">
                     <i class="fa-solid fa-plus mr-1"></i> Add Your First Post
                 </button>
             </div>
@@ -87,7 +87,7 @@
                 <i class="fa-solid fa-triangle-exclamation text-4xl text-red-300"></i>
                 <p id="errorMsg" class="mt-3 text-sm text-red-600"></p>
                 <button id="retryBtn" type="button"
-                    class="mt-4 rounded-lg bg-[#157cc1] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1066a1]">
+                    class="mt-4 rounded-lg bg-brand-blue px-4 py-2 text-xs font-semibold text-white hover:bg-brand-hover">
                     Try Again
                 </button>
             </div>
@@ -136,7 +136,7 @@
                     <p class="mt-0.5 text-xs text-slate-500">Use the rich text editor for the description</p>
                 </div>
                 <button type="button" data-close-modal
-                    class="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600">
+                    class="flex size-8 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
@@ -146,21 +146,21 @@
                     <div>
                         <label for="formTitle" class="mb-1 block text-sm font-semibold text-slate-700">Title <span class="text-red-500">*</span></label>
                         <input type="text" id="formTitle"
-                            class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-[#157cc1] focus:outline-none focus:ring-1 focus:ring-[#157cc1]"
+                            class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
                             placeholder="e.g. Cloud solutions for scalable IT infrastructure.">
                         <p id="errorTitle" class="mt-1 hidden text-xs text-red-500"></p>
                     </div>
                     <div>
                         <label for="formCategory" class="mb-1 block text-sm font-semibold text-slate-700">Category <span class="text-red-500">*</span></label>
                         <input type="text" id="formCategory"
-                            class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-[#157cc1] focus:outline-none focus:ring-1 focus:ring-[#157cc1]"
+                            class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
                             placeholder="e.g. CLOUD">
                         <p id="errorCategory" class="mt-1 hidden text-xs text-red-500"></p>
                     </div>
                     <div>
                         <label for="formImage" class="mb-1 block text-sm font-semibold text-slate-700">Image <span id="imageRequired" class="text-red-500">*</span></label>
                         <input type="file" id="formImage" accept="image/png,image/jpeg,image/jpg,image/webp"
-                            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-[#157cc1] file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-[#1066a1]">
+                            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-brand-blue file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-brand-hover">
                         <p id="errorImage" class="mt-1 hidden text-xs text-red-500"></p>
                         <div id="imagePreview" class="mt-3 hidden">
                             <img id="previewImg" src="" alt="Preview"
@@ -170,26 +170,26 @@
                     <div>
                         <label for="formAuthor" class="mb-1 block text-sm font-semibold text-slate-700">Author</label>
                         <input type="text" id="formAuthor"
-                            class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-[#157cc1] focus:outline-none focus:ring-1 focus:ring-[#157cc1]"
+                            class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
                             placeholder="e.g. Admin">
                         <p id="errorAuthor" class="mt-1 hidden text-xs text-red-500"></p>
                     </div>
                     <div>
                         <label for="formPublishedDate" class="mb-1 block text-sm font-semibold text-slate-700">Published Date</label>
                         <input type="date" id="formPublishedDate"
-                            class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-[#157cc1] focus:outline-none focus:ring-1 focus:ring-[#157cc1]">
+                            class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue">
                         <p id="errorPublishedDate" class="mt-1 hidden text-xs text-red-500"></p>
                     </div>
                     <div>
                         <label for="quillEditor" class="mb-1 block text-sm font-semibold text-slate-700">Description</label>
                         <div id="quillEditor"
-                            class="rounded-lg border border-slate-300 focus:border-[#157cc1] focus:outline-none" style="min-height: 160px;"></div>
+                            class="rounded-lg border border-slate-300 focus:border-brand-blue focus:outline-none" style="min-height: 160px;"></div>
                         <p id="errorDescription" class="mt-1 hidden text-xs text-red-500"></p>
                     </div>
                     <div>
                         <label for="formSortOrder" class="mb-1 block text-sm font-semibold text-slate-700">Sort Order</label>
                         <input type="number" id="formSortOrder" min="1"
-                            class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-[#157cc1] focus:outline-none focus:ring-1 focus:ring-[#157cc1]"
+                            class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
                             placeholder="e.g. 1">
                         <p id="errorSortOrder" class="mt-1 hidden text-xs text-red-500"></p>
                     </div>
@@ -200,7 +200,7 @@
                         Cancel
                     </button>
                     <button type="submit" id="formSubmitBtn"
-                        class="flex items-center gap-2 rounded-lg bg-[#157cc1] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1066a1]">
+                        class="flex items-center gap-2 rounded-lg bg-brand-blue px-4 py-2 text-xs font-semibold text-white hover:bg-brand-hover">
                         <i id="formSpinner" hidden class="fa-solid fa-circle-notch"></i>
                         <span id="formBtnText">Save Post</span>
                     </button>
@@ -271,16 +271,21 @@
         const show = (el) => el.classList.remove("hidden");
         const hide = (el) => el.classList.add("hidden");
 
+        // The empty state is a flex container only while visible, so
+        // `hidden` and `flex` never sit on the element together.
+        const showEmpty = () => { emptyState.classList.remove("hidden"); emptyState.classList.add("flex"); };
+        const hideEmpty = () => { emptyState.classList.add("hidden"); emptyState.classList.remove("flex"); };
+
         function setLoading(loading) {
-            if (loading) { show(loadingState); hide(emptyState); hide(errorState); hide(gridWrap); return; }
+            if (loading) { show(loadingState); hideEmpty(); hide(errorState); hide(gridWrap); return; }
             hide(loadingState);
         }
 
         function renderGrid() {
             show(gridWrap);
-            hide(emptyState);
+            hideEmpty();
             hide(errorState);
-            if (!state.data.length) { hide(gridWrap); show(emptyState); return; }
+            if (!state.data.length) { hide(gridWrap); showEmpty(); return; }
 
             postsGrid.innerHTML = state.data.map((p) => `
                 <div data-sort-id="${p.id}" class="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm hover:shadow-md transition-shadow">

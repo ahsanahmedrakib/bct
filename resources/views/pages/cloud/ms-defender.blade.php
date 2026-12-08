@@ -65,7 +65,7 @@
                 </p>
                 <a href="#features" class="text-blue-600 font-medium flex items-center hover:text-blue-800">
                     Key Features
-                    <svg class="w-4 h-4 ml-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    <svg class="size-4 ml-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                         stroke-width="1.5" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                     </svg>
@@ -194,7 +194,7 @@
                         class="reveal reveal-fade-up border-2 border-blue-100 hover:border-blue-300 rounded-2xl p-6 relative shadow-[0_8px_30px_rgb(0,0,0,0.04)] bg-white transition-all">
                         <div class="absolute top-0 left-8 w-16 h-1 bg-blue-600 rounded-b-md"></div>
                         <div class="flex justify-center pb-4 text-brand-active">
-                            <svg class="w-11 h-11" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            <svg class="size-11" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                 stroke-width="1.5" stroke="currentColor">{!! $feature['icon'] !!}</svg>
                         </div>
                         <h3 class="text-lg font-bold text-slate-900 text-center mb-3">{{ $feature['title'] }}</h3>
@@ -314,8 +314,8 @@
                         <div class="absolute top-0 left-8 w-16 h-1 bg-blue-600 rounded-b-md"></div>
                         <div class="flex items-center gap-3 mb-4">
                             <div
-                                class="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 shrink-0">
-                                <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                class="size-12 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 shrink-0">
+                                <svg class="size-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                     stroke-width="1.5" stroke="currentColor">{!! $item['icon'] !!}</svg>
                             </div>
                             <h3 class="text-lg font-bold text-slate-900">{{ $item['title'] }}</h3>
@@ -371,12 +371,12 @@
                         <div class="px-6 py-3 text-sm text-slate-700">{{ $item['feature'] }}</div>
                         <div class="px-6 py-3 flex items-center justify-center">
                             @if ($item['included'] === true)
-                                <svg class="w-5 h-5 text-green-500" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                <svg class="size-5 text-green-500" xmlns="http://www.w3.org/2000/svg" fill="none"
                                     viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                                 </svg>
                             @elseif ($item['included'] === false)
-                                <svg class="w-5 h-5 text-red-400" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                <svg class="size-5 text-red-400" xmlns="http://www.w3.org/2000/svg" fill="none"
                                     viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                                 </svg>
@@ -430,7 +430,7 @@
             @endphp
             <div
                 class="reveal reveal-fade-up bg-white border-2 border-blue-100 rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.04)] overflow-x-auto">
-                <table class="w-full min-w-[800px]">
+                <table class="w-full min-w-200">
                     <thead>
                         <tr class="bg-brand-blue text-white">
                             <th class="text-left text-sm font-bold px-6 py-3">Feature</th>
@@ -445,13 +445,13 @@
                                 <td class="px-6 py-3 text-sm text-slate-700">{{ $row['feature'] }}</td>
                                 <td class="px-4 py-3 text-center">
                                     @if ($row['db'] === true)
-                                        <svg class="w-5 h-5 text-green-500 mx-auto" xmlns="http://www.w3.org/2000/svg"
+                                        <svg class="size-5 text-green-500 mx-auto" xmlns="http://www.w3.org/2000/svg"
                                             fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                             <path stroke-linecap="round" stroke-linejoin="round"
                                                 d="M4.5 12.75l6 6 9-13.5" />
                                         </svg>
                                     @elseif ($row['db'] === false)
-                                        <svg class="w-5 h-5 text-red-400 mx-auto" xmlns="http://www.w3.org/2000/svg"
+                                        <svg class="size-5 text-red-400 mx-auto" xmlns="http://www.w3.org/2000/svg"
                                             fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                             <path stroke-linecap="round" stroke-linejoin="round"
                                                 d="M6 18L18 6M6 6l12 12" />
@@ -462,13 +462,13 @@
                                 </td>
                                 <td class="px-4 py-3 text-center">
                                     @if ($row['p1'] === true)
-                                        <svg class="w-5 h-5 text-green-500 mx-auto" xmlns="http://www.w3.org/2000/svg"
+                                        <svg class="size-5 text-green-500 mx-auto" xmlns="http://www.w3.org/2000/svg"
                                             fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                             <path stroke-linecap="round" stroke-linejoin="round"
                                                 d="M4.5 12.75l6 6 9-13.5" />
                                         </svg>
                                     @elseif ($row['p1'] === false)
-                                        <svg class="w-5 h-5 text-red-400 mx-auto" xmlns="http://www.w3.org/2000/svg"
+                                        <svg class="size-5 text-red-400 mx-auto" xmlns="http://www.w3.org/2000/svg"
                                             fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                             <path stroke-linecap="round" stroke-linejoin="round"
                                                 d="M6 18L18 6M6 6l12 12" />
@@ -479,13 +479,13 @@
                                 </td>
                                 <td class="px-4 py-3 text-center">
                                     @if ($row['p2'] === true)
-                                        <svg class="w-5 h-5 text-green-500 mx-auto" xmlns="http://www.w3.org/2000/svg"
+                                        <svg class="size-5 text-green-500 mx-auto" xmlns="http://www.w3.org/2000/svg"
                                             fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                             <path stroke-linecap="round" stroke-linejoin="round"
                                                 d="M4.5 12.75l6 6 9-13.5" />
                                         </svg>
                                     @elseif ($row['p2'] === false)
-                                        <svg class="w-5 h-5 text-red-400 mx-auto" xmlns="http://www.w3.org/2000/svg"
+                                        <svg class="size-5 text-red-400 mx-auto" xmlns="http://www.w3.org/2000/svg"
                                             fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                             <path stroke-linecap="round" stroke-linejoin="round"
                                                 d="M6 18L18 6M6 6l12 12" />
@@ -633,7 +633,7 @@
                 <ul class="space-y-3">
                     @foreach ($limitations as $limitation)
                         <li class="flex items-start gap-3">
-                            <svg class="w-5 h-5 text-red-400 shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg"
+                            <svg class="size-5 text-red-400 shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg"
                                 fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                             </svg>
@@ -706,7 +706,7 @@
                             onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('svg').classList.toggle('rotate-180')"
                             class="w-full flex justify-between items-center px-6 py-5 text-left">
                             <span class="font-medium text-slate-900 pr-4">{{ $faq['question'] }}</span>
-                            <svg class="w-5 h-5 text-blue-600 shrink-0 transition-transform duration-300"
+                            <svg class="size-5 text-blue-600 shrink-0 transition-transform duration-300"
                                 xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                                 stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
