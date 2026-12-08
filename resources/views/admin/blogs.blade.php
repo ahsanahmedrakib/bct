@@ -283,7 +283,7 @@
             if (!state.data.length) { hide(gridWrap); show(emptyState); return; }
 
             postsGrid.innerHTML = state.data.map((p) => `
-                <div class="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm hover:shadow-md transition-shadow">
+                <div data-sort-id="${p.id}" class="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm hover:shadow-md transition-shadow">
                     <div class="relative h-48 overflow-hidden bg-slate-100">
                         <img src="${escapeHtml(p.image || '')}" alt="${escapeHtml(p.title)}"
                             class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -621,6 +621,13 @@
         });
 
         // ── Init ────────────────────────────────────────────────
+        document.addEventListener("DOMContentLoaded", () => {
+            window.BctAdminSortable?.(postsGrid, {
+                resource: "blogs",
+                reload: loadPosts,
+                getOffset: () => (state.page - 1) * state.size,
+            });
+        });
         loadPosts();
     })();
     </script>

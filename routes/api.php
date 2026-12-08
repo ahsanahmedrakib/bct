@@ -27,6 +27,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('logout', [AdminAuthController::class, 'logout'])->name('logout');
 
         Route::get('dashboard', [AdminController::class, 'dashboard'])->name('dashboard');
+        Route::post('reorder', [AdminController::class, 'reorder'])->name('reorder');
         Route::get('messages', [AdminController::class, 'index'])->name('messages');
         Route::get('messages/{message}', [AdminController::class, 'show'])->name('messages.show');
         Route::patch('messages/{message}/read', [AdminController::class, 'markRead'])->name('messages.read');

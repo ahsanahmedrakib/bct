@@ -46,7 +46,7 @@ class WebController extends Controller
     {
         // If admin (non-seed) projects exist, only admin projects are shown
         // on the public portfolio page. Otherwise the seed projects are shown.
-        $projectQuery = Project::with('category')->latest();
+        $projectQuery = Project::with('category')->orderBy('sort_order')->orderBy('id');
         if (Project::where('seed', false)->exists()) {
             $projectQuery->where('seed', false);
         }
@@ -55,7 +55,7 @@ class WebController extends Controller
 
         // Only show categories that belong to the projects actually displayed.
         $categoryIds = $projects->pluck('category_id')->filter()->unique();
-        $categories = Category::whereIn('id', $categoryIds)->orderBy('name')->get();
+        $categories = Category::whereIn('id', $categoryIds)->orderBy('sort_order')->orderBy('name')->get();
 
         return view('pages.web.portfolio', compact('projects', 'categories'));
     }

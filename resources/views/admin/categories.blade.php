@@ -77,6 +77,7 @@
                         <thead>
                             <tr class="border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wider text-slate-500">
                                 <th class="px-5 py-3 font-semibold">Category</th>
+                                <th class="px-5 py-3 font-semibold">Order</th>
                                 <th class="px-5 py-3 font-semibold">Projects</th>
                                 <th class="px-5 py-3 font-semibold">Created</th>
                                 <th class="px-5 py-3 text-right font-semibold">Actions</th>
@@ -138,6 +139,13 @@
                         class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
                         placeholder="e.g. IT & Engineering">
                     <p id="errorName" class="mt-1 hidden text-xs text-red-500"></p>
+                </div>
+                <div class="mt-4">
+                    <label for="formSortOrder" class="mb-1 block text-xs font-semibold text-slate-700">Sort Order</label>
+                    <input type="number" id="formSortOrder" min="1"
+                        class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
+                        placeholder="e.g. 1">
+                    <p id="errorSortOrder" class="mt-1 hidden text-xs text-red-500"></p>
                 </div>
                 <div class="mt-5 flex items-center justify-end gap-2 border-t border-slate-200 pt-4">
                     <button type="button" data-close-modal
@@ -234,13 +242,14 @@
             if (!state.data.length) { hide(tableWrap); show(emptyState); return; }
 
             categoriesBody.innerHTML = state.data.map(c => `
-                <tr class="hover:bg-slate-50">
+                <tr data-sort-id="${c.id}" class="hover:bg-slate-50">
                     <td class="px-5 py-3 font-medium text-slate-900">
                         <span class="inline-flex items-center gap-2">
                             <i class="fa-solid fa-tag text-xs text-[#157cc1]"></i>
                             ${escapeHtml(c.name)}
                         </span>
                     </td>
+                    <td class="px-5 py-3 text-slate-500">#${c.sort_order || "—"}</td>
                     <td class="px-5 py-3">
                         <span class="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-2.5 py-1 text-[11px] font-semibold text-blue-700">
                             ${c.projects_count ?? 0} project${(c.projects_count ?? 0) === 1 ? "" : "s"}
@@ -325,6 +334,7 @@
         const form = document.getElementById("categoryForm");
         const formId = document.getElementById("formId");
         const formName = document.getElementById("formName");
+        const formSortOrder = document.getElementById("formSortOrder");
         const formSubmitBtn = document.getElementById("formSubmitBtn");
         const formBtnText = document.getElementById("formBtnText");
         const formSpinner = document.getElementById("formSpinner");
@@ -339,6 +349,8 @@
             form.reset();
             document.getElementById("errorName").textContent = "";
             hide(document.getElementById("errorName"));
+            document.getElementById("errorSortOrder").textContent = "";
+            hide(document.getElementById("errorSortOrder"));
             formName.classList.remove("border-red-400", "focus:border-red-400", "focus:ring-red-400");
             formName.classList.add("border-slate-300", "focus:border-[#157cc1]", "focus:ring-[#157cc1]");
             formSubmitBtn.disabled = false;
@@ -349,6 +361,7 @@
             if (editMode && category) {
                 formId.value = category.id;
                 formName.value = category.name || "";
+                formSortOrder.value = category.sort_order || "";
             }
             modal.classList.remove("hidden");
             modal.classList.add("flex");
@@ -390,6 +403,7 @@
 
             const id = formId.value;
             const payload = { name };
+            if (formSortOrder.value) payload.sort_order = Number(formSortOrder.value);
 
             const controller = new AbortController();
             const timeoutId = setTimeout(() => controller.abort(), 15000);
@@ -409,6 +423,11 @@
                         show(errorEl);
                         formName.classList.add("border-red-400", "focus:border-red-400", "focus:ring-red-400");
                         formName.classList.remove("border-slate-300", "focus:border-[#157cc1]", "focus:ring-[#157cc1]");
+                    }
+                    if (data.errors && data.errors.sort_order) {
+                        const sortErr = document.getElementById("errorSortOrder");
+                        sortErr.textContent = data.errors.sort_order[0];
+                        show(sortErr);
                     }
                     return;
                 }
@@ -484,6 +503,13 @@
         });
 
         // ── Init ────────────────────────────────────────────────
+        document.addEventListener("DOMContentLoaded", () => {
+            window.BctAdminSortable?.(categoriesBody, {
+                resource: "categories",
+                reload: loadCategories,
+                getOffset: () => (state.page - 1) * state.size,
+            });
+        });
         loadCategories();
     })();
     </script>

@@ -28,20 +28,15 @@
 </head>
 
 <body class="h-full bg-slate-100 text-slate-900">
-    {{-- Full-page skeleton shown until the admin session is verified --}}
+    {{-- Full-page skeleton shown until the admin session is verified.
+         The sidebar is static, so the skeleton only covers the content area. --}}
+    <style>
+        @media (min-width: 1024px) {
+            #adminAuthSkeleton { left: 16rem; }
+        }
+    </style>
     <div id="adminAuthSkeleton" aria-hidden="true"
         class="fixed inset-0 z-[100] flex bg-slate-100 transition-opacity duration-200">
-        <div class="hidden w-64 shrink-0 bg-[#0b1526] p-4 lg:block">
-            <div class="mx-auto h-8 w-32 animate-pulse rounded bg-white/10"></div>
-            <div class="mt-8 space-y-3">
-                <div class="h-10 animate-pulse rounded-lg bg-white/10"></div>
-                <div class="h-10 animate-pulse rounded-lg bg-white/10"></div>
-                <div class="h-10 animate-pulse rounded-lg bg-white/10"></div>
-                <div class="h-10 animate-pulse rounded-lg bg-white/10"></div>
-                <div class="h-10 animate-pulse rounded-lg bg-white/10"></div>
-                <div class="h-10 animate-pulse rounded-lg bg-white/10"></div>
-            </div>
-        </div>
         <div class="flex min-w-0 flex-1 flex-col">
             <div class="flex h-16 items-center justify-between border-b border-slate-200 bg-white px-4 sm:px-6">
                 <div class="space-y-2">

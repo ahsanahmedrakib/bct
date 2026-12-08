@@ -244,7 +244,7 @@
             if (!state.data.length) { hide(gridWrap); show(emptyState); return; }
 
             imagesGrid.innerHTML = state.data.map((img) => `
-                <div class="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm hover:shadow-md transition-shadow">
+                <div data-sort-id="${img.id}" class="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm hover:shadow-md transition-shadow">
                     <div class="relative h-48 overflow-hidden bg-slate-100">
                         <img src="${escapeHtml(img.image || '')}" alt="Gallery image"
                             class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -532,6 +532,13 @@
         });
 
         // ── Init ────────────────────────────────────────────────
+        document.addEventListener("DOMContentLoaded", () => {
+            window.BctAdminSortable?.(imagesGrid, {
+                resource: "gallery",
+                reload: loadImages,
+                getOffset: () => (state.page - 1) * state.size,
+            });
+        });
         loadImages();
     })();
     </script>

@@ -268,7 +268,7 @@
             if (!state.data.length) { hide(gridWrap); show(emptyState); return; }
 
             locationsGrid.innerHTML = state.data.map((loc) => `
-                <div class="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm hover:shadow-md transition-shadow">
+                <div data-sort-id="${loc.id}" class="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm hover:shadow-md transition-shadow">
                     <div class="flex flex-1 flex-col p-4">
                         <div class="flex items-center gap-3">
                             <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-[#157cc1]/10 text-[#157cc1]">
@@ -529,6 +529,12 @@
         });
 
         // ── Init ────────────────────────────────────────────────
+        document.addEventListener("DOMContentLoaded", () => {
+            window.BctAdminSortable?.(locationsGrid, {
+                resource: "locations",
+                reload: loadLocations,
+            });
+        });
         loadLocations();
     })();
     </script>

@@ -9,7 +9,7 @@ class Project extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['title', 'url', 'category_id', 'image', 'seed'];
+    protected $fillable = ['title', 'url', 'category_id', 'image', 'seed', 'sort_order'];
 
     protected $casts = [
         'seed' => 'boolean',

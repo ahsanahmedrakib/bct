@@ -238,7 +238,7 @@
             if (!state.data.length) { hide(gridWrap); show(emptyState); return; }
 
             plansGrid.innerHTML = state.data.map((plan) => `
-                <div class="group flex flex-col overflow-hidden rounded-xl border ${plan.featured ? 'border-amber-300 bg-amber-50/50' : 'border-slate-200 bg-white'} shadow-sm hover:shadow-md transition-shadow">
+                <div data-sort-id="${plan.id}" class="group flex flex-col overflow-hidden rounded-xl border ${plan.featured ? 'border-amber-300 bg-amber-50/50' : 'border-slate-200 bg-white'} shadow-sm hover:shadow-md transition-shadow">
                     <div class="flex flex-1 flex-col p-4">
                         <div class="flex items-center justify-between gap-2">
                             <h3 class="text-sm font-bold text-slate-900 truncate">${escapeHtml(plan.name)}</h3>
@@ -498,6 +498,12 @@
         });
 
         // ── Init ────────────────────────────────────────────────
+        document.addEventListener("DOMContentLoaded", () => {
+            window.BctAdminSortable?.(plansGrid, {
+                resource: "pricing-plans",
+                reload: loadPlans,
+            });
+        });
         loadPlans();
     })();
     </script>

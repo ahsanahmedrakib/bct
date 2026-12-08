@@ -29,7 +29,7 @@ class ProjectSeeder extends Seeder
             ['title' => 'Lenient Fashion', 'url' => 'https://lenientfashion.com', 'category' => 'Fashion & Retail', 'image' => '/images/web/portfolio/lenientfashion.png'],
         ];
 
-        foreach ($projects as $project) {
+        foreach ($projects as $index => $project) {
             $category = Category::firstOrCreate(['name' => $project['category']], ['seed' => true]);
             Project::firstOrCreate(
                 ['title' => $project['title']],
@@ -38,6 +38,7 @@ class ProjectSeeder extends Seeder
                     'category_id' => $category->id,
                     'image' => $project['image'],
                     'seed' => true,
+                    'sort_order' => $index + 1,
                 ]
             );
         }

@@ -114,6 +114,98 @@
         });
     };
 
+    // ── Drag & drop ordering ────────────────────────────────────
+    // Wires any rendered list (grid or table) so its items can be
+    // reordered by dragging. Items must expose `data-sort-id`; the
+    // new order is persisted through /api/admin/reorder.
+    const initSortable = (container, options = {}) => {
+        if (!container || container.dataset.sortableReady) return;
+        container.dataset.sortableReady = "1";
+
+        const resource = options.resource;
+        const reload = options.reload || (() => window.location.reload());
+        const getOffset = options.getOffset || (() => 0);
+
+        let dragEl = null;
+        let startOrder = [];
+        let pressOnInteractive = false;
+
+        const markItems = () => {
+            container.querySelectorAll("[data-sort-id]").forEach((el) => {
+                if (!el.draggable) {
+                    el.draggable = true;
+                    el.style.cursor = "grab";
+                    el.title = "Drag to reorder";
+                }
+            });
+            container.querySelectorAll("img").forEach((img) => {
+                img.draggable = false;
+            });
+        };
+
+        const observer = new MutationObserver(markItems);
+        observer.observe(container, { childList: true, subtree: true });
+        markItems();
+
+        container.addEventListener("mousedown", (e) => {
+            pressOnInteractive = !!e.target.closest("button, a, input, select, textarea, label");
+        });
+
+        container.addEventListener("dragstart", (e) => {
+            const item = e.target.closest("[data-sort-id]");
+            if (!item || !container.contains(item) || pressOnInteractive) {
+                e.preventDefault();
+                return;
+            }
+            dragEl = item;
+            startOrder = [...container.querySelectorAll("[data-sort-id]")].map((el) => el.dataset.sortId);
+            item.style.opacity = "0.4";
+            e.dataTransfer.effectAllowed = "move";
+            try {
+                e.dataTransfer.setData("text/plain", item.dataset.sortId);
+            } catch (err) {
+                /* older browsers */
+            }
+        });
+
+        container.addEventListener("dragover", (e) => {
+            if (!dragEl) return;
+            e.preventDefault();
+            e.dataTransfer.dropEffect = "move";
+            const over = e.target.closest("[data-sort-id]");
+            if (!over || over === dragEl || !container.contains(over)) return;
+            const rect = over.getBoundingClientRect();
+            const dragRect = dragEl.getBoundingClientRect();
+            const sameRow =
+                Math.abs(rect.top - dragRect.top) < Math.min(rect.height, dragRect.height) / 2;
+            const after = sameRow
+                ? e.clientX > rect.left + rect.width / 2
+                : e.clientY > rect.top + rect.height / 2;
+            over.parentNode.insertBefore(dragEl, after ? over.nextSibling : over);
+        });
+
+        container.addEventListener("drop", (e) => e.preventDefault());
+
+        container.addEventListener("dragend", async () => {
+            if (!dragEl) return;
+            dragEl.style.opacity = "";
+            dragEl = null;
+            const ids = [...container.querySelectorAll("[data-sort-id]")].map((el) => el.dataset.sortId);
+            if (ids.join(",") === startOrder.join(",")) return;
+
+            const res = await api("/reorder", {
+                method: "POST",
+                body: JSON.stringify({ resource, ids, offset: getOffset() }),
+            });
+            if (res && res.success) {
+                showToast(res.message || "Order updated.");
+            }
+            reload();
+        });
+    };
+
+    window.BctAdminSortable = initSortable;
+
     // ── Login page ────────────────────────────────────────────────
     const loginForm = document.getElementById("loginForm");
     if (loginForm) {

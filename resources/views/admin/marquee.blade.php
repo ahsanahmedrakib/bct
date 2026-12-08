@@ -5,7 +5,7 @@
 @section('pageSubtitle', 'Manage the scrolling text shown on the public homepage')
 
 @section('content')
-    <div class="space-y-6">
+    <div data-admin-page class="space-y-6">
 
         {{-- Info banner --}}
         <div class="flex items-start gap-3 rounded-xl border border-blue-100 bg-blue-50 px-5 py-4 text-sm text-blue-800">
@@ -220,7 +220,7 @@
                 }
                 show(el.listWrap); hide(el.empty);
                 el.body.innerHTML = state.data.map((f) => `
-                    <tr>
+                    <tr data-sort-id="${f.id}">
                         <td class="max-w-[380px] px-4 py-3 font-semibold text-slate-900">${escapeHtml(f.text)}</td>
                         <td class="px-4 py-3 text-slate-500">${f.sort_order || '—'}</td>
                         <td class="px-4 py-3 text-right whitespace-nowrap">
@@ -353,7 +353,15 @@
                         const res = await api(`/marquee/${id}`, { method: 'DELETE' });
                         if (res && res.success) {
                             if (state.data.length === 1 && state.page > 1) state.page--;
-                            load();
+            document.addEventListener('DOMContentLoaded', () => {
+                window.BctAdminSortable?.(el.body, {
+                    resource: 'marquee',
+                    reload: load,
+                    getOffset: () => (state.page - 1) * state.size,
+                });
+            });
+
+            load();
                         }
                     } catch (err) { /* ignore */ }
                 }

@@ -318,7 +318,7 @@
             empty.classList.remove("flex");
 
             body.innerHTML = bottomLinks.map((link) => `
-                <tr class="hover:bg-slate-50">
+                <tr data-sort-id="${link.id}" class="hover:bg-slate-50">
                     <td class="px-5 py-3 font-semibold text-slate-800">${escapeHtml(link.label)}</td>
                     <td class="px-5 py-3 text-slate-500"><span class="break-all">${escapeHtml(link.url)}</span></td>
                     <td class="px-5 py-3 text-slate-500">${escapeHtml(link.sort_order)}</td>
@@ -546,7 +546,14 @@
                 const res = await request(`/footer/links/${id}`, { method: "DELETE" });
                 if (res && res.ok) {
                     showToast(res.message || "Footer link deleted.");
-                    loadFooter();
+        document.addEventListener("DOMContentLoaded", () => {
+            window.BctAdminSortable?.(document.getElementById("linksTableBody"), {
+                resource: "footer-links",
+                reload: loadFooter,
+            });
+        });
+
+        loadFooter();
                 }
             }
         });

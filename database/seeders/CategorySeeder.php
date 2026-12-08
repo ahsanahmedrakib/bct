@@ -17,8 +17,8 @@ class CategorySeeder extends Seeder
             'Healthcare & Hospitality',
         ];
 
-        foreach ($categories as $name) {
-            Category::firstOrCreate(['name' => $name], ['seed' => true]);
+        foreach ($categories as $index => $name) {
+            Category::firstOrCreate(['name' => $name], ['seed' => true, 'sort_order' => $index + 1]);
         }
     }
 }

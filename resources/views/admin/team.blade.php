@@ -152,6 +152,13 @@
                             <p id="errorLabel" class="mt-1 hidden text-xs text-red-500"></p>
                         </div>
                         <div>
+                            <label for="formSortOrder" class="mb-1 block text-sm font-semibold text-slate-700">Sort Order</label>
+                            <input type="number" id="formSortOrder" min="1"
+                                class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-[#157cc1] focus:outline-none focus:ring-1 focus:ring-[#157cc1]"
+                                placeholder="e.g. 1">
+                            <p id="errorSortOrder" class="mt-1 hidden text-xs text-red-500"></p>
+                        </div>
+                        <div>
                             <label for="formImage" class="mb-1 block text-sm font-semibold text-slate-700">Photo <span id="imageRequired" class="text-red-500">*</span></label>
                             <input type="file" id="formImage" accept="image/png,image/jpeg,image/jpg,image/webp,image/jfif"
                                 class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-[#157cc1] file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-[#1066a1]">
@@ -302,8 +309,9 @@
                             class="flex h-6 w-6 items-center justify-center rounded-full text-[11px] text-white hover:scale-110 transition-transform ${icons[k].bg}">${icons[k].html}</a>`;
                     }).join("");
                 return `
-                <div class="group rounded-xl border border-slate-200 bg-white overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                <div data-sort-id="${m.id}" class="group rounded-xl border border-slate-200 bg-white overflow-hidden shadow-sm hover:shadow-md transition-shadow">
                     <div class="relative h-52 overflow-hidden bg-slate-100">
+                        <span class="absolute right-2 top-2 z-10 rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-semibold text-white">#${escapeHtml(m.sort_order || "—")}</span>
                         <img src="${escapeHtml(m.image || '')}" alt="${escapeHtml(m.name)}"
                             class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                             onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22200%22><rect fill=%22%23e2e8f0%22 width=%22400%22 height=%22200%22/><text x=%22200%22 y=%22100%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%2394a3b8%22 font-size=%2214%22>No Photo</text></svg>'">
@@ -392,6 +400,7 @@
         const formName = document.getElementById("formName");
         const formRole = document.getElementById("formRole");
         const formLabel = document.getElementById("formLabel");
+        const formSortOrder = document.getElementById("formSortOrder");
         const formImage = document.getElementById("formImage");
         const formFacebook = document.getElementById("formFacebook");
         const formInstagram = document.getElementById("formInstagram");
@@ -427,6 +436,7 @@
                 formName.value = member.name || "";
                 formRole.value = member.role || "";
                 formLabel.value = member.label || "";
+                formSortOrder.value = member.sort_order || "";
                 formFacebook.value = member.facebook || "";
                 formInstagram.value = member.instagram || "";
                 formLinkedin.value = member.linkedin || "";
@@ -469,7 +479,7 @@
         });
 
         function clearErrors() {
-            ["errorName", "errorRole", "errorLabel", "errorImage", "errorFacebook", "errorInstagram", "errorLinkedin", "errorX"].forEach(id => {
+            ["errorName", "errorRole", "errorLabel", "errorImage", "errorFacebook", "errorInstagram", "errorLinkedin", "errorX", "errorSortOrder"].forEach(id => {
                 const el = document.getElementById(id);
                 el.textContent = "";
                 hide(el);
@@ -482,9 +492,11 @@
         }
 
         function showErrors(errors) {
-            ["name", "role", "label", "image", "facebook", "instagram", "linkedin", "x"].forEach((key) => {
+            ["name", "role", "label", "image", "facebook", "instagram", "linkedin", "x", "sort_order"].forEach((key) => {
                 if (errors[key]) {
-                    const id = "error" + key.charAt(0).toUpperCase() + key.slice(1);
+                    const id = key === "sort_order"
+                        ? "errorSortOrder"
+                        : "error" + key.charAt(0).toUpperCase() + key.slice(1);
                     const el = document.getElementById(id);
                     el.textContent = errors[key][0];
                     show(el);
@@ -571,6 +583,7 @@
             fd.append("instagram", formInstagram.value.trim());
             fd.append("linkedin", formLinkedin.value.trim());
             fd.append("x", formX.value.trim());
+            if (formSortOrder.value) fd.append("sort_order", formSortOrder.value);
             if (formImage.files[0]) fd.append("image", formImage.files[0]);
             if (id) fd.append("_method", "POST");
 
@@ -633,6 +646,13 @@
         });
 
         // ── Init ────────────────────────────────────────────────
+        document.addEventListener("DOMContentLoaded", () => {
+            window.BctAdminSortable?.(membersGrid, {
+                resource: "team",
+                reload: loadMembers,
+                getOffset: () => (state.page - 1) * state.size,
+            });
+        });
         loadMembers();
     })();
     </script>

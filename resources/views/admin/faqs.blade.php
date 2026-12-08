@@ -5,7 +5,7 @@
 @section('pageSubtitle', 'Manage the FAQ items shown on the public FAQ page')
 
 @section('content')
-    <div class="space-y-6">
+    <div data-admin-page class="space-y-6">
 
         {{-- Info banner --}}
         <div class="flex items-start gap-3 rounded-xl border border-blue-100 bg-blue-50 px-5 py-4 text-sm text-blue-800">
@@ -238,7 +238,7 @@
                 }
                 show(el.listWrap); hide(el.empty);
                 el.body.innerHTML = state.data.map((f) => `
-                    <tr>
+                    <tr data-sort-id="${f.id}">
                         <td class="max-w-[280px] px-4 py-3 font-semibold text-slate-900">${escapeHtml(f.question)}</td>
                         <td class="max-w-[380px] px-4 py-3 text-slate-600 line-clamp-2">${escapeHtml(f.answer)}</td>
                         <td class="px-4 py-3 text-slate-500">${f.sort_order || '—'}</td>
@@ -375,7 +375,15 @@
                         const res = await api(`/faqs/${id}`, { method: 'DELETE' });
                         if (res && res.success) {
                             if (state.data.length === 1 && state.page > 1) state.page--;
-                            load();
+            document.addEventListener("DOMContentLoaded", () => {
+                window.BctAdminSortable?.(el.body, {
+                    resource: "faqs",
+                    reload: load,
+                    getOffset: () => (state.page - 1) * state.size,
+                });
+            });
+
+            load();
                         }
                     } catch (err) { /* ignore */ }
                 }

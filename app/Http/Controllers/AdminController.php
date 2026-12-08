@@ -17,6 +17,7 @@ use App\Models\PricingPlan;
 use App\Models\Project;
 use App\Models\TeamMember;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 
 class AdminController extends Controller
@@ -168,7 +169,7 @@ class AdminController extends Controller
             $query->where('category_id', $request->category_id);
         }
 
-        $projects = $query->latest()->paginate($this->perPage($request));
+        $projects = $query->orderBy('sort_order')->orderBy('id')->paginate($this->perPage($request));
 
         $data = array_map(function ($project) {
             $project['category_name'] = $project->category?->name;
@@ -196,6 +197,7 @@ class AdminController extends Controller
             'url' => 'required|url|max:500',
             'category_id' => 'required|integer|exists:categories,id',
             'image' => 'required|image|mimes:png,jpg,jpeg,webp|max:2048',
+            'sort_order' => 'nullable|integer|min:1',
         ], [
             'title.required' => 'Project title is required.',
             'category_id.required' => 'Please select a category.',
@@ -263,6 +265,7 @@ class AdminController extends Controller
             'url' => 'required|url|max:500',
             'category_id' => 'required|integer|exists:categories,id',
             'image' => 'nullable|image|mimes:png,jpg,jpeg,webp|max:2048',
+            'sort_order' => 'nullable|integer|min:1',
         ], [
             'title.required' => 'Project title is required.',
             'category_id.required' => 'Please select a category.',
@@ -354,7 +357,7 @@ class AdminController extends Controller
             $query->where('name', 'like', "%{$request->search}%");
         }
 
-        $categories = $query->latest()->paginate($this->perPage($request));
+        $categories = $query->orderBy('sort_order')->orderBy('id')->paginate($this->perPage($request));
 
         return response()->json([
             'success' => true,
@@ -372,7 +375,7 @@ class AdminController extends Controller
     {
         return response()->json([
             'success' => true,
-            'data' => Category::where('seed', false)->orderBy('name')->get(['id', 'name']),
+            'data' => Category::where('seed', false)->orderBy('sort_order')->orderBy('name')->get(['id', 'name']),
         ]);
     }
 
@@ -395,6 +398,7 @@ class AdminController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'name' => 'required|string|max:255|unique:categories,name',
+            'sort_order' => 'nullable|integer|min:1',
         ], [
             'name.required' => 'Category name is required.',
             'name.unique' => 'This category already exists.',
@@ -409,6 +413,7 @@ class AdminController extends Controller
 
         $category = Category::create([
             'name' => $request->name,
+            'sort_order' => (int) $request->input('sort_order', 0),
             'seed' => false,
         ]);
 
@@ -430,6 +435,7 @@ class AdminController extends Controller
 
         $validator = Validator::make($request->all(), [
             'name' => 'required|string|max:255|unique:categories,name,'.$category->id,
+            'sort_order' => 'nullable|integer|min:1',
         ], [
             'name.required' => 'Category name is required.',
             'name.unique' => 'This category already exists.',
@@ -442,7 +448,12 @@ class AdminController extends Controller
             ], 422);
         }
 
-        $category->update(['name' => $request->name]);
+        $data = ['name' => $request->name];
+        if ($request->filled('sort_order')) {
+            $data['sort_order'] = (int) $request->input('sort_order');
+        }
+
+        $category->update($data);
 
         return response()->json([
             'success' => true,
@@ -512,7 +523,7 @@ class AdminController extends Controller
             });
         }
 
-        $members = $query->latest()->paginate($this->perPage($request));
+        $members = $query->orderBy('sort_order')->orderBy('id')->paginate($this->perPage($request));
 
         return response()->json([
             'success' => true,
@@ -537,6 +548,7 @@ class AdminController extends Controller
             'instagram' => 'nullable|string|max:500',
             'linkedin' => 'nullable|string|max:500',
             'x' => 'nullable|string|max:500',
+            'sort_order' => 'nullable|integer|min:1',
         ], [
             'name.required' => 'Member name is required.',
             'role.required' => 'Role is required.',
@@ -606,6 +618,7 @@ class AdminController extends Controller
             'instagram' => 'nullable|string|max:500',
             'linkedin' => 'nullable|string|max:500',
             'x' => 'nullable|string|max:500',
+            'sort_order' => 'nullable|integer|min:1',
         ], [
             'name.required' => 'Member name is required.',
             'role.required' => 'Role is required.',
@@ -699,7 +712,7 @@ class AdminController extends Controller
             });
         }
 
-        $slides = $query->orderBy('sort_order')->latest()->paginate($this->perPage($request));
+        $slides = $query->orderBy('sort_order')->orderBy('id')->paginate($this->perPage($request));
 
         return response()->json([
             'success' => true,
@@ -1080,7 +1093,7 @@ class AdminController extends Controller
     {
         $query = GalleryImage::where('seed', false);
 
-        $images = $query->orderBy('sort_order')->latest()->paginate($this->perPage($request));
+        $images = $query->orderBy('sort_order')->orderBy('id')->paginate($this->perPage($request));
 
         return response()->json([
             'success' => true,
@@ -1249,7 +1262,7 @@ class AdminController extends Controller
             });
         }
 
-        $posts = $query->orderBy('sort_order')->latest()->paginate($this->perPage($request));
+        $posts = $query->orderBy('sort_order')->orderBy('id')->paginate($this->perPage($request));
 
         return response()->json([
             'success' => true,
@@ -2327,6 +2340,82 @@ class AdminController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'Location deleted successfully.',
+        ]);
+    }
+
+    // ── Drag & drop ordering ──────────────────────────────────
+
+    /**
+     * Persist a new display order for any sortable admin list.
+     * The frontend sends the ids of the visible page in their new
+     * order plus the page offset, so items on other pages keep
+     * their relative position.
+     */
+    public function reorder(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'resource' => 'required|string',
+            'ids' => 'required|array|min:1',
+            'ids.*' => 'integer|distinct',
+            'offset' => 'nullable|integer|min:0',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'success' => false,
+                'errors' => $validator->errors(),
+            ], 422);
+        }
+
+        $resources = [
+            'projects' => Project::class,
+            'categories' => Category::class,
+            'team' => TeamMember::class,
+            'hero-slides' => HeroSlide::class,
+            'gallery' => GalleryImage::class,
+            'blogs' => BlogPost::class,
+            'pricing-plans' => PricingPlan::class,
+            'hosting-plans' => HostingPlan::class,
+            'locations' => Location::class,
+            'faqs' => Faq::class,
+            'marquee' => MarqueeItem::class,
+            'footer-links' => FooterLink::class,
+        ];
+
+        if (! isset($resources[$request->resource])) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Unknown resource.',
+            ], 422);
+        }
+
+        $modelClass = $resources[$request->resource];
+        $seedAware = in_array('seed', (new $modelClass)->getFillable(), true);
+        $offset = (int) $request->input('offset', 0);
+
+        $query = $modelClass::query()->whereIn('id', $request->ids);
+        if ($seedAware) {
+            $query->where('seed', false);
+        }
+
+        $ids = $query->pluck('id')->map(fn ($id) => (int) $id)->all();
+
+        if (count($ids) !== count($request->ids)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Some items could not be reordered.',
+            ], 403);
+        }
+
+        DB::transaction(function () use ($request, $modelClass, $offset) {
+            foreach ($request->ids as $index => $id) {
+                $modelClass::whereKey($id)->update(['sort_order' => $offset + $index + 1]);
+            }
+        });
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Order updated successfully.',
         ]);
     }
 }

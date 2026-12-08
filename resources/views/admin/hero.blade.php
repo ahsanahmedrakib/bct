@@ -329,7 +329,7 @@
                 }
 
                 slidesGrid.innerHTML = state.data.map((s) => `
-                <div class="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm hover:shadow-md transition-shadow">
+                <div data-sort-id="${s.id}" class="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm hover:shadow-md transition-shadow">
                     <div class="relative h-48 overflow-hidden bg-slate-100">
                         <img src="${escapeHtml(s.image || '')}" alt="${escapeHtml(s.title)}"
                             class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -710,6 +710,13 @@
             });
 
             // ── Init ────────────────────────────────────────────────
+            document.addEventListener("DOMContentLoaded", () => {
+                window.BctAdminSortable?.(slidesGrid, {
+                    resource: "hero-slides",
+                    reload: loadSlides,
+                    getOffset: () => (state.page - 1) * state.size,
+                });
+            });
             loadSlides();
         })();
     </script>

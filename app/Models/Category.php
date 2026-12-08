@@ -9,7 +9,7 @@ class Category extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['name', 'seed'];
+    protected $fillable = ['name', 'seed', 'sort_order'];
 
     protected $casts = [
         'seed' => 'boolean',

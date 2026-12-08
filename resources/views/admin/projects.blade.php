@@ -154,6 +154,13 @@
                         <p id="errorCategory" class="mt-1 hidden text-xs text-red-500"></p>
                     </div>
                     <div>
+                        <label for="formSortOrder" class="mb-1 block text-xs font-semibold text-slate-700">Sort Order</label>
+                        <input type="number" id="formSortOrder" min="1"
+                            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#157cc1] focus:outline-none focus:ring-1 focus:ring-[#157cc1]"
+                            placeholder="e.g. 1">
+                        <p id="errorSortOrder" class="mt-1 hidden text-xs text-red-500"></p>
+                    </div>
+                    <div>
                         <label for="formImage" class="mb-1 block text-xs font-semibold text-slate-700">Image <span id="imageRequired" class="text-red-500">*</span></label>
                         <input type="file" id="formImage" accept="image/png,image/jpeg,image/jpg,image/webp"
                             class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-[#157cc1] file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-[#1066a1]">
@@ -252,8 +259,9 @@
             if (!state.data.length) { hide(gridWrap); show(emptyState); return; }
 
             projectsGrid.innerHTML = state.data.map(p => `
-                <div class="group rounded-xl border border-slate-200 bg-white overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                <div data-sort-id="${p.id}" class="group rounded-xl border border-slate-200 bg-white overflow-hidden shadow-sm hover:shadow-md transition-shadow">
                     <div class="relative h-48 overflow-hidden bg-slate-100">
+                        <span class="absolute right-2 top-2 z-10 rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-semibold text-white">#${escapeHtml(p.sort_order || "—")}</span>
                         <img src="${escapeHtml(p.image || '')}" alt="${escapeHtml(p.title)}"
                             class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                             onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22200%22><rect fill=%22%23e2e8f0%22 width=%22400%22 height=%22200%22/><text x=%22200%22 y=%22100%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%2394a3b8%22 font-size=%2214%22>No Image</text></svg>'">
@@ -340,6 +348,7 @@
         const formTitle = document.getElementById("formTitle");
         const formUrl = document.getElementById("formUrl");
         const formCategory = document.getElementById("formCategory");
+        const formSortOrder = document.getElementById("formSortOrder");
         const formImage = document.getElementById("formImage");
         const imagePreview = document.getElementById("imagePreview");
         const previewImg = document.getElementById("previewImg");
@@ -370,6 +379,7 @@
                 formTitle.value = project.title || "";
                 formUrl.value = project.url || "";
                 formCategory.value = project.category_id || "";
+                formSortOrder.value = project.sort_order || "";
                 if (project.image) {
                     previewImg.src = project.image;
                     show(imagePreview);
@@ -403,7 +413,7 @@
         });
 
         function clearErrors() {
-            ["errorTitle", "errorUrl", "errorCategory", "errorImage"].forEach(id => {
+            ["errorTitle", "errorUrl", "errorCategory", "errorImage", "errorSortOrder"].forEach(id => {
                 const el = document.getElementById(id);
                 el.textContent = "";
                 hide(el);
@@ -414,6 +424,7 @@
             if (errors.title) { document.getElementById("errorTitle").textContent = errors.title[0]; show(document.getElementById("errorTitle")); }
             if (errors.url) { document.getElementById("errorUrl").textContent = errors.url[0]; show(document.getElementById("errorUrl")); }
             if (errors.category_id) { document.getElementById("errorCategory").textContent = errors.category_id[0]; show(document.getElementById("errorCategory")); }
+            if (errors.sort_order) { document.getElementById("errorSortOrder").textContent = errors.sort_order[0]; show(document.getElementById("errorSortOrder")); }
             if (errors.image) { document.getElementById("errorImage").textContent = errors.image[0]; show(document.getElementById("errorImage")); }
         }
 
@@ -429,6 +440,7 @@
             fd.append("title", formTitle.value.trim());
             fd.append("url", formUrl.value.trim());
             fd.append("category_id", formCategory.value);
+            if (formSortOrder.value) fd.append("sort_order", formSortOrder.value);
             if (formImage.files[0]) fd.append("image", formImage.files[0]);
             if (id) fd.append("_method", "POST");
 
@@ -508,6 +520,14 @@
         }
 
         loadCategoryOptions();
+
+        document.addEventListener("DOMContentLoaded", () => {
+            window.BctAdminSortable?.(projectsGrid, {
+                resource: "projects",
+                reload: loadProjects,
+                getOffset: () => (state.page - 1) * state.size,
+            });
+        });
 
         loadProjects();
     })();
