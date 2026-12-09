@@ -110,6 +110,21 @@ class PageController extends Controller
         return view('pages.pages.blog-show', compact('blog'));
     }
 
+    public function privacyPolicy()
+    {
+        return view('pages.pages.privacy-policy');
+    }
+
+    public function termsConditions()
+    {
+        return view('pages.pages.terms-conditions');
+    }
+
+    public function refundPolicy()
+    {
+        return view('pages.pages.refund-policy');
+    }
+
     public function ourLocations()
     {
         // If admin (non-seed) locations exist, only admin locations are

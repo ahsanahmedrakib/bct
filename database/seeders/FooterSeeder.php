@@ -52,14 +52,27 @@ class FooterSeeder extends Seeder
             ->delete();
 
         foreach (FooterLink::defaults()['bottom'] as $index => $link) {
-            FooterLink::firstOrCreate(
-                ['section' => 'bottom', 'label' => $link['label']],
-                [
+            $existing = FooterLink::query()
+                ->where('section', 'bottom')
+                ->where('label', $link['label'])
+                ->first();
+
+            if ($existing) {
+                // Keep the admin-configured visibility, but make sure the link
+                // points at the real legal page.
+                $existing->update([
+                    'url' => $link['url'],
+                    'sort_order' => $index + 1,
+                ]);
+            } else {
+                FooterLink::create([
+                    'section' => 'bottom',
+                    'label' => $link['label'],
                     'url' => $link['url'],
                     'is_visible' => true,
                     'sort_order' => $index + 1,
-                ]
-            );
+                ]);
+            }
         }
     }
 }

@@ -45,9 +45,9 @@ class FooterLink extends Model
                 static::menuItems()
             ),
             'bottom' => [
-                ['label' => 'Terms & Conditions', 'url' => '#', 'is_visible' => true],
-                ['label' => 'Careers', 'url' => '#', 'is_visible' => true],
-                ['label' => 'Privacy Policy', 'url' => '#', 'is_visible' => true],
+                ['label' => 'Terms & Conditions', 'url' => '/terms-conditions', 'is_visible' => true],
+                ['label' => 'Privacy Policy', 'url' => '/privacy-policy', 'is_visible' => true],
+                ['label' => 'Refund Policy', 'url' => '/refund-policy', 'is_visible' => true],
             ],
         ];
     }

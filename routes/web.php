@@ -14,6 +14,9 @@ Route::get('/gallery', [App\Http\Controllers\PageController::class, 'gallery'])-
 Route::get('/blogs', [App\Http\Controllers\PageController::class, 'blogs'])->name('pages.blogs');
 Route::get('/blogs/{slug}', [App\Http\Controllers\PageController::class, 'blogShow'])->name('pages.blog-show');
 Route::get('/our-locations', [App\Http\Controllers\PageController::class, 'ourLocations'])->name('pages.our-locations');
+Route::get('/privacy-policy', [App\Http\Controllers\PageController::class, 'privacyPolicy'])->name('pages.privacy-policy');
+Route::get('/terms-conditions', [App\Http\Controllers\PageController::class, 'termsConditions'])->name('pages.terms-conditions');
+Route::get('/refund-policy', [App\Http\Controllers\PageController::class, 'refundPolicy'])->name('pages.refund-policy');
 
 // ─── Home & Contact ─────────────────────────────────────────────
 Route::get('/', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
