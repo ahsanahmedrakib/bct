@@ -963,14 +963,14 @@
     <div class="w-full bg-dark-hero font-sans text-white">
         <div class="mx-auto flex max-w-365 items-center justify-between gap-4 px-4 py-2 sm:px-6 lg:px-8">
             <div class="flex min-w-0 items-center gap-4 text-xs">
-                <a href="tel:+8801972721388"
+                <a href="tel:+8809666777100"
                     class="inline-flex shrink-0 items-center gap-1.5 text-white/80 transition-colors hover:text-white">
                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round" class="size-3.5">
                         <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
                     </svg>
-                    <span class="hidden sm:inline">+880 1972-721388</span>
+                    <span class="hidden sm:inline">+809666777100</span>
                 </a>
                 <a href="mailto:contact@bct.com.bd"
                     class="inline-flex min-w-0 items-center gap-1.5 text-white/80 transition-colors hover:text-white">

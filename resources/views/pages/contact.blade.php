@@ -88,7 +88,7 @@
                         <div>
                             <p class="text-sm text-slate-500 font-medium">Phone</p>
                             <p class="text-slate-900 font-semibold">+880 1972-721388</p>
-                            <p class="text-sm text-slate-500">Sat - Thu, 9AM - 6PM</p>
+                            <p class="text-sm text-slate-500">24/7</p>
                         </div>
                     </div>
                     <div class="flex items-start gap-4">
@@ -103,7 +103,7 @@
                         </div>
                         <div>
                             <p class="text-sm text-slate-500 font-medium">Email</p>
-                            <p class="text-slate-900 font-semibold">info@bct.com.bd</p>
+                            <p class="text-slate-900 font-semibold">contact@bct.com.bd</p>
                             <p class="text-sm text-slate-500">We reply within 24 hours</p>
                         </div>
                     </div>
@@ -119,8 +119,7 @@
                         </div>
                         <div>
                             <p class="text-sm text-slate-500 font-medium">Business Hours</p>
-                            <p class="text-slate-900 font-semibold">Sun - Thu: 9:00 AM - 6:00 PM</p>
-                            <p class="text-sm text-slate-500">Friday and Saturday: Closed</p>
+                            <p class="text-slate-900 font-semibold">7 Days, 24 Hours</p>
                         </div>
                     </div>
                 </div>
