@@ -3,9 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Models\BlogPost;
+use App\Models\CaseStudy;
 use App\Models\Faq;
 use App\Models\GalleryImage;
 use App\Models\Location;
+use App\Models\ProjectCategory;
+use App\Models\ProjectItem;
+use App\Models\Service;
 use App\Models\TeamMember;
 
 class PageController extends Controller
@@ -17,17 +21,133 @@ class PageController extends Controller
 
     public function services()
     {
-        return view('pages.pages.services');
+        // Admin (non-seed) services replace the seed services on the
+        // public page, matching the other dynamic sections.
+        $query = Service::query();
+        if (Service::where('seed', false)->exists()) {
+            $query->where('seed', false);
+        }
+
+        $services = $query->orderBy('sort_order')->orderBy('id')->get()->map(function ($service) {
+            return [
+                'title' => $service->title,
+                'image' => $service->image,
+                'icon' => $service->icon,
+                'desc' => $service->description,
+            ];
+        })->toArray();
+
+        return view('pages.pages.services', compact('services'));
     }
 
     public function projects()
     {
-        return view('pages.pages.projects');
+        $items = $this->visibleProjectItems();
+
+        // First step of the /projects flow: one card per project category.
+        $categories = $this->visibleProjectCategories()
+            ->map(function ($category) use ($items) {
+                $categoryItems = $items->where('project_category_id', $category->id);
+
+                return [
+                    'id' => $category->id,
+                    'title' => $category->title,
+                    'slug' => $category->slug,
+                    'image' => $category->image ?: ($categoryItems->first()->image ?? null),
+                    'count' => $categoryItems->count(),
+                ];
+            })
+            ->values()
+            ->toArray();
+
+        return view('pages.pages.projects', compact('categories'));
+    }
+
+    public function projectCategory(ProjectCategory $projectCategory)
+    {
+        $projects = $this->visibleProjectItems()
+            ->where('project_category_id', $projectCategory->id)
+            ->values();
+
+        return view('pages.pages.project-category', [
+            'category' => $projectCategory,
+            'projects' => $projects,
+        ]);
+    }
+
+    public function projectShow(ProjectCategory $projectCategory, ProjectItem $projectItem)
+    {
+        abort_unless($projectItem->project_category_id === $projectCategory->id, 404);
+        abort_unless($this->visibleProjectItems()->contains('id', $projectItem->id), 404);
+
+        return view('pages.pages.project-show', [
+            'category' => $projectCategory,
+            'project' => $projectItem,
+        ]);
+    }
+
+    private function visibleProjectCategories()
+    {
+        // Admin (non-seed) project categories replace the seed ones.
+        $query = ProjectCategory::orderBy('sort_order')->orderBy('id');
+        if (ProjectCategory::where('seed', false)->exists()) {
+            $query->where('seed', false);
+        }
+
+        return $query->get();
+    }
+
+    private function visibleProjectItems()
+    {
+        // Admin (non-seed) projects replace the seed ones.
+        $query = ProjectItem::orderBy('sort_order')->orderBy('id');
+        if (ProjectItem::where('seed', false)->exists()) {
+            $query->where('seed', false);
+        }
+
+        return $query->get();
     }
 
     public function caseStudies()
     {
-        return view('pages.pages.case-studies');
+        $caseStudies = $this->visibleCaseStudies();
+
+        // Categories are used as filter buttons on the single case studies page.
+        $categories = $caseStudies
+            ->map(fn ($caseStudy) => $caseStudy->category)
+            ->filter()
+            ->unique('id')
+            ->sortBy('sort_order')
+            ->values();
+
+        return view('pages.pages.case-studies', compact('caseStudies', 'categories'));
+    }
+
+    public function caseStudyShow(CaseStudy $caseStudy)
+    {
+        abort_unless($this->visibleCaseStudies()->contains('id', $caseStudy->id), 404);
+
+        $caseStudy->load('category');
+
+        $related = $this->visibleCaseStudies()
+            ->where('category_id', $caseStudy->category_id)
+            ->where('id', '!=', $caseStudy->id)
+            ->take(3)
+            ->values();
+
+        return view('pages.pages.case-study-show', compact('caseStudy', 'related'));
+    }
+
+    private function visibleCaseStudies()
+    {
+        // If admin (non-seed) case studies exist, only admin case studies
+        // are shown. Otherwise the seed case studies are shown.
+        $query = CaseStudy::with('category')->orderBy('sort_order')->orderBy('id');
+        if (CaseStudy::where('seed', false)->exists()) {
+            $query->where('seed', false);
+        }
+
+        return $query->get();
     }
 
     public function team()

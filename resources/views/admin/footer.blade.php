@@ -21,7 +21,7 @@
                     <p class="mt-0.5 text-xs text-slate-500">Text, contact details and social profiles.</p>
                 </div>
                 <button type="submit" id="settingsSaveBtn"
-                    class="flex items-center gap-2 rounded-lg bg-[#157cc1] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1066a1]">
+                    class="flex items-center gap-2 rounded-lg bg-brand-blue px-4 py-2 text-xs font-semibold text-white hover:bg-brand-hover">
                     <i id="settingsSpinner" hidden class="fa-solid fa-circle-notch"></i>
                     <span id="settingsBtnText">Save Changes</span>
                 </button>
@@ -31,21 +31,21 @@
                 <div class="lg:col-span-2">
                     <label for="sAbout" class="mb-1 block text-sm font-semibold text-slate-700">About Text</label>
                     <textarea id="sAbout" rows="3"
-                        class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-[#157cc1] focus:outline-none focus:ring-1 focus:ring-[#157cc1]"></textarea>
+                        class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"></textarea>
                     <p id="errorAboutText" class="mt-1 hidden text-xs text-red-500"></p>
                 </div>
 
                 <div>
                     <label for="sEmail" class="mb-1 block text-sm font-semibold text-slate-700">Email</label>
                     <input type="text" id="sEmail"
-                        class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-[#157cc1] focus:outline-none focus:ring-1 focus:ring-[#157cc1]"
+                        class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
                         placeholder="contact@bct.com.bd">
                     <p id="errorEmail" class="mt-1 hidden text-xs text-red-500"></p>
                 </div>
                 <div>
                     <label for="sCopyright" class="mb-1 block text-sm font-semibold text-slate-700">Copyright Text</label>
                     <input type="text" id="sCopyright"
-                        class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-[#157cc1] focus:outline-none focus:ring-1 focus:ring-[#157cc1]"
+                        class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
                         placeholder="Bismillah Computer & Technology. All Rights Reserved">
                     <p id="errorCopyrightText" class="mt-1 hidden text-xs text-red-500"></p>
                 </div>
@@ -54,14 +54,14 @@
                     <div>
                         <label for="sPhone1" class="mb-1 block text-sm font-semibold text-slate-700">Phone 1</label>
                         <input type="text" id="sPhone1"
-                            class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-[#157cc1] focus:outline-none focus:ring-1 focus:ring-[#157cc1]"
+                            class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
                             placeholder="+880 1972-721388">
                         <p id="errorPhone1" class="mt-1 hidden text-xs text-red-500"></p>
                     </div>
                     <div>
                         <label for="sPhone2" class="mb-1 block text-sm font-semibold text-slate-700">Phone 2</label>
                         <input type="text" id="sPhone2"
-                            class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-[#157cc1] focus:outline-none focus:ring-1 focus:ring-[#157cc1]"
+                            class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
                             placeholder="+880 9666-777100">
                         <p id="errorPhone2" class="mt-1 hidden text-xs text-red-500"></p>
                     </div>
@@ -70,13 +70,13 @@
                 <div>
                     <label for="sHeadOffice" class="mb-1 block text-sm font-semibold text-slate-700">Head Office Address</label>
                     <textarea id="sHeadOffice" rows="2"
-                        class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-[#157cc1] focus:outline-none focus:ring-1 focus:ring-[#157cc1]"></textarea>
+                        class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"></textarea>
                     <p id="errorHeadOfficeAddress" class="mt-1 hidden text-xs text-red-500"></p>
                 </div>
                 <div>
                     <label for="sBranchOffice" class="mb-1 block text-sm font-semibold text-slate-700">Branch Office Address</label>
                     <textarea id="sBranchOffice" rows="2"
-                        class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-[#157cc1] focus:outline-none focus:ring-1 focus:ring-[#157cc1]"></textarea>
+                        class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"></textarea>
                     <p id="errorBranchOfficeAddress" class="mt-1 hidden text-xs text-red-500"></p>
                 </div>
 
@@ -86,28 +86,28 @@
                         <div>
                             <label for="sFacebook" class="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500">Facebook URL</label>
                             <input type="text" id="sFacebook"
-                                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#157cc1] focus:outline-none focus:ring-1 focus:ring-[#157cc1]"
+                                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
                                 placeholder="https://facebook.com/...">
                             <p id="errorFacebookUrl" class="mt-1 hidden text-xs text-red-500"></p>
                         </div>
                         <div>
                             <label for="sTwitter" class="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500">X / Twitter URL</label>
                             <input type="text" id="sTwitter"
-                                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#157cc1] focus:outline-none focus:ring-1 focus:ring-[#157cc1]"
+                                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
                                 placeholder="https://twitter.com/...">
                             <p id="errorTwitterUrl" class="mt-1 hidden text-xs text-red-500"></p>
                         </div>
                         <div>
                             <label for="sLinkedin" class="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500">LinkedIn URL</label>
                             <input type="text" id="sLinkedin"
-                                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#157cc1] focus:outline-none focus:ring-1 focus:ring-[#157cc1]"
+                                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
                                 placeholder="https://linkedin.com/...">
                             <p id="errorLinkedinUrl" class="mt-1 hidden text-xs text-red-500"></p>
                         </div>
                         <div>
                             <label for="sInstagram" class="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500">Instagram URL</label>
                             <input type="text" id="sInstagram"
-                                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#157cc1] focus:outline-none focus:ring-1 focus:ring-[#157cc1]"
+                                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
                                 placeholder="https://instagram.com/...">
                             <p id="errorInstagramUrl" class="mt-1 hidden text-xs text-red-500"></p>
                         </div>
@@ -127,7 +127,7 @@
             </div>
 
             <div id="navLoading" class="flex flex-col items-center justify-center py-12">
-                <i class="fa-solid fa-circle-notch animate-spin text-3xl text-[#157cc1]"></i>
+                <i class="fa-solid fa-circle-notch animate-spin text-3xl text-brand-blue"></i>
                 <p class="mt-3 text-sm text-slate-500">Loading navigation...</p>
             </div>
 
@@ -144,13 +144,13 @@
                     <p class="mt-0.5 text-xs text-slate-500">Links shown next to the copyright line.</p>
                 </div>
                 <button id="addLinkBtn" type="button"
-                    class="flex items-center gap-2 rounded-lg bg-[#157cc1] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#1066a1]">
+                    class="flex items-center gap-2 rounded-lg bg-brand-blue px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-hover">
                     <i class="fa-solid fa-plus"></i> Add Link
                 </button>
             </div>
 
             <div id="linksLoading" class="flex flex-col items-center justify-center py-16">
-                <i class="fa-solid fa-circle-notch animate-spin text-3xl text-[#157cc1]"></i>
+                <i class="fa-solid fa-circle-notch animate-spin text-3xl text-brand-blue"></i>
                 <p class="mt-3 text-sm text-slate-500">Loading footer links...</p>
             </div>
 
@@ -192,21 +192,21 @@
                     <div>
                         <label for="linkLabel" class="mb-1 block text-sm font-semibold text-slate-700">Label <span class="text-red-500">*</span></label>
                         <input type="text" id="linkLabel"
-                            class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-[#157cc1] focus:outline-none focus:ring-1 focus:ring-[#157cc1]"
+                            class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
                             placeholder="e.g. Internet">
                         <p id="errorLabel" class="mt-1 hidden text-xs text-red-500"></p>
                     </div>
                     <div>
                         <label for="linkUrl" class="mb-1 block text-sm font-semibold text-slate-700">URL <span class="text-red-500">*</span></label>
                         <input type="text" id="linkUrl"
-                            class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-[#157cc1] focus:outline-none focus:ring-1 focus:ring-[#157cc1]"
+                            class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
                             placeholder="e.g. /internet">
                         <p id="errorUrl" class="mt-1 hidden text-xs text-red-500"></p>
                     </div>
                     <div>
                         <label for="linkSort" class="mb-1 block text-sm font-semibold text-slate-700">Sort Order</label>
                         <input type="number" id="linkSort" min="1"
-                            class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-[#157cc1] focus:outline-none focus:ring-1 focus:ring-[#157cc1]"
+                            class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
                             placeholder="e.g. 1">
                         <p id="errorSortOrder" class="mt-1 hidden text-xs text-red-500"></p>
                     </div>
@@ -217,7 +217,7 @@
                         Cancel
                     </button>
                     <button type="submit" id="linkSubmitBtn"
-                        class="flex items-center gap-2 rounded-lg bg-[#157cc1] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1066a1]">
+                        class="flex items-center gap-2 rounded-lg bg-brand-blue px-4 py-2 text-xs font-semibold text-white hover:bg-brand-hover">
                         <i id="linkSpinner" hidden class="fa-solid fa-circle-notch"></i>
                         <span id="linkBtnText">Save Link</span>
                     </button>
@@ -297,7 +297,7 @@
                         <span class="block truncate text-xs text-slate-400">${escapeHtml(link.url)}</span>
                     </span>
                     <input type="checkbox" data-nav-toggle data-id="${link.id}" ${link.is_visible ? "checked" : ""}
-                        class="size-5 shrink-0 rounded border-slate-300 text-[#157cc1] focus:ring-[#157cc1]">
+                        class="size-5 shrink-0 rounded border-slate-300 text-brand-blue focus:ring-brand-blue">
                 </label>`).join("");
         }
 

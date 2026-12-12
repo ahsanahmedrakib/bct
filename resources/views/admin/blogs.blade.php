@@ -489,13 +489,13 @@
                 el.textContent = validationSchema[key].required;
                 show(el);
                 input.classList.add("border-red-400", "focus:border-red-400", "focus:ring-red-400");
-                input.classList.remove("border-slate-300", "focus:border-[#157cc1]", "focus:ring-[#157cc1]");
+                input.classList.remove("border-slate-300", "focus:border-brand-blue", "focus:ring-brand-blue");
                 return false;
             }
             el.textContent = "";
             hide(el);
             input.classList.remove("border-red-400", "focus:border-red-400", "focus:ring-red-400");
-            input.classList.add("border-slate-300", "focus:border-[#157cc1]", "focus:ring-[#157cc1]");
+            input.classList.add("border-slate-300", "focus:border-brand-blue", "focus:ring-brand-blue");
             return true;
         }
 
@@ -533,7 +533,7 @@
             Object.keys(fieldEls).forEach((key) => {
                 const input = fieldEls[key];
                 input.classList.remove("border-red-400", "focus:border-red-400", "focus:ring-red-400");
-                input.classList.add("border-slate-300", "focus:border-[#157cc1]", "focus:ring-[#157cc1]");
+                input.classList.add("border-slate-300", "focus:border-brand-blue", "focus:ring-brand-blue");
             });
         }
 

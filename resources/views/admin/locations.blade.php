@@ -54,7 +54,7 @@
                         <i class="fa-solid fa-rotate"></i> Refresh
                     </button>
                     <button id="addLocationBtn" type="button"
-                        class="flex items-center gap-2 rounded-lg bg-[#157cc1] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#1066a1]">
+                        class="flex items-center gap-2 rounded-lg bg-brand-blue px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-hover">
                         <i class="fa-solid fa-plus"></i> Add Location
                     </button>
                 </div>
@@ -62,7 +62,7 @@
 
             {{-- Loading state --}}
             <div id="loadingState" class="flex flex-col items-center justify-center py-16">
-                <i class="fa-solid fa-circle-notch animate-spin text-3xl text-[#157cc1]"></i>
+                <i class="fa-solid fa-circle-notch animate-spin text-3xl text-brand-blue"></i>
                 <p class="mt-3 text-sm text-slate-500">Loading locations...</p>
             </div>
 
@@ -71,7 +71,7 @@
                 <i class="fa-solid fa-location-dot text-4xl text-slate-300"></i>
                 <p class="mt-3 text-sm font-medium text-slate-500">No locations added yet</p>
                 <button id="emptyAddBtn" type="button"
-                    class="mt-4 rounded-lg bg-[#157cc1] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1066a1]">
+                    class="mt-4 rounded-lg bg-brand-blue px-4 py-2 text-xs font-semibold text-white hover:bg-brand-hover">
                     <i class="fa-solid fa-plus mr-1"></i> Add Your First Location
                 </button>
             </div>
@@ -81,7 +81,7 @@
                 <i class="fa-solid fa-triangle-exclamation text-4xl text-red-300"></i>
                 <p id="errorMsg" class="mt-3 text-sm text-red-600"></p>
                 <button id="retryBtn" type="button"
-                    class="mt-4 rounded-lg bg-[#157cc1] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1066a1]">
+                    class="mt-4 rounded-lg bg-brand-blue px-4 py-2 text-xs font-semibold text-white hover:bg-brand-hover">
                     Try Again
                 </button>
             </div>
@@ -113,21 +113,21 @@
                     <div>
                         <label for="formName" class="mb-1 block text-sm font-semibold text-slate-700">Name <span class="text-red-500">*</span></label>
                         <input type="text" id="formName"
-                            class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-[#157cc1] focus:outline-none focus:ring-1 focus:ring-[#157cc1]"
+                            class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
                             placeholder="e.g. Head Office">
                         <p id="errorName" class="mt-1 hidden text-xs text-red-500"></p>
                     </div>
                     <div>
                         <label for="formRegion" class="mb-1 block text-sm font-semibold text-slate-700">Region</label>
                         <input type="text" id="formRegion"
-                            class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-[#157cc1] focus:outline-none focus:ring-1 focus:ring-[#157cc1]"
+                            class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
                             placeholder="e.g. Dhaka, Bangladesh">
                         <p id="errorRegion" class="mt-1 hidden text-xs text-red-500"></p>
                     </div>
                     <div>
                         <label for="formAddress" class="mb-1 block text-sm font-semibold text-slate-700">Address</label>
                         <textarea id="formAddress" rows="2"
-                            class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-[#157cc1] focus:outline-none focus:ring-1 focus:ring-[#157cc1]"
+                            class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
                             placeholder="House# 86, Road# Lake Drive, Sector#7, Uttara, Dhaka, Bangladesh"></textarea>
                         <p id="errorAddress" class="mt-1 hidden text-xs text-red-500"></p>
                     </div>
@@ -135,14 +135,14 @@
                         <div>
                             <label for="formPhone1" class="mb-1 block text-sm font-semibold text-slate-700">Phone 1</label>
                             <input type="text" id="formPhone1"
-                                class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-[#157cc1] focus:outline-none focus:ring-1 focus:ring-[#157cc1]"
+                                class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
                                 placeholder="+880 1313010180">
                             <p id="errorPhone1" class="mt-1 hidden text-xs text-red-500"></p>
                         </div>
                         <div>
                             <label for="formPhone2" class="mb-1 block text-sm font-semibold text-slate-700">Phone 2</label>
                             <input type="text" id="formPhone2"
-                                class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-[#157cc1] focus:outline-none focus:ring-1 focus:ring-[#157cc1]"
+                                class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
                                 placeholder="+880 9666777009">
                             <p id="errorPhone2" class="mt-1 hidden text-xs text-red-500"></p>
                         </div>
@@ -150,14 +150,14 @@
                     <div>
                         <label for="formEmail" class="mb-1 block text-sm font-semibold text-slate-700">Email</label>
                         <input type="email" id="formEmail"
-                            class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-[#157cc1] focus:outline-none focus:ring-1 focus:ring-[#157cc1]"
+                            class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
                             placeholder="contact@bct.com.bd">
                         <p id="errorEmail" class="mt-1 hidden text-xs text-red-500"></p>
                     </div>
                     <div>
                         <label for="formDirections" class="mb-1 block text-sm font-semibold text-slate-700">Directions Link</label>
                         <input type="url" id="formDirections"
-                            class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-[#157cc1] focus:outline-none focus:ring-1 focus:ring-[#157cc1]"
+                            class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
                             placeholder="https://www.google.com/maps/search/...">
                         <p id="errorDirectionsLink" class="mt-1 hidden text-xs text-red-500"></p>
                     </div>
@@ -165,7 +165,7 @@
                         <div>
                             <label for="formColor" class="mb-1 block text-sm font-semibold text-slate-700">Accent Color</label>
                             <select id="formColor"
-                                class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-[#157cc1] focus:outline-none focus:ring-1 focus:ring-[#157cc1]">
+                                class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue">
                                 <option value="blue">Blue</option>
                                 <option value="purple">Purple</option>
                                 <option value="emerald">Emerald</option>
@@ -178,7 +178,7 @@
                         <div>
                             <label for="formSortOrder" class="mb-1 block text-sm font-semibold text-slate-700">Sort Order</label>
                             <input type="number" id="formSortOrder" min="1"
-                                class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-[#157cc1] focus:outline-none focus:ring-1 focus:ring-[#157cc1]"
+                                class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
                                 placeholder="e.g. 1">
                             <p id="errorSortOrder" class="mt-1 hidden text-xs text-red-500"></p>
                         </div>
@@ -190,7 +190,7 @@
                         Cancel
                     </button>
                     <button type="submit" id="formSubmitBtn"
-                        class="flex items-center gap-2 rounded-lg bg-[#157cc1] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1066a1]">
+                        class="flex items-center gap-2 rounded-lg bg-brand-blue px-4 py-2 text-xs font-semibold text-white hover:bg-brand-hover">
                         <i id="formSpinner" hidden class="fa-solid fa-circle-notch"></i>
                         <span id="formBtnText">Save Location</span>
                     </button>
@@ -271,7 +271,7 @@
                 <div data-sort-id="${loc.id}" class="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm hover:shadow-md transition-shadow">
                     <div class="flex flex-1 flex-col p-4">
                         <div class="flex items-center gap-3">
-                            <span class="flex size-9 items-center justify-center rounded-lg bg-[#157cc1]/10 text-[#157cc1]">
+                            <span class="flex size-9 items-center justify-center rounded-lg bg-brand-blue/10 text-brand-blue">
                                 <i class="fa-solid fa-location-dot"></i>
                             </span>
                             <div>
@@ -408,13 +408,13 @@
                 el.textContent = validationSchema[key].required;
                 show(el);
                 input.classList.add("border-red-400", "focus:border-red-400", "focus:ring-red-400");
-                input.classList.remove("border-slate-300", "focus:border-[#157cc1]", "focus:ring-[#157cc1]");
+                input.classList.remove("border-slate-300", "focus:border-brand-blue", "focus:ring-brand-blue");
                 return false;
             }
             el.textContent = "";
             hide(el);
             input.classList.remove("border-red-400", "focus:border-red-400", "focus:ring-red-400");
-            input.classList.add("border-slate-300", "focus:border-[#157cc1]", "focus:ring-[#157cc1]");
+            input.classList.add("border-slate-300", "focus:border-brand-blue", "focus:ring-brand-blue");
             return true;
         }
 
@@ -434,7 +434,7 @@
             Object.keys(fieldEls).forEach((key) => {
                 const input = fieldEls[key];
                 input.classList.remove("border-red-400", "focus:border-red-400", "focus:ring-red-400");
-                input.classList.add("border-slate-300", "focus:border-[#157cc1]", "focus:ring-[#157cc1]");
+                input.classList.add("border-slate-300", "focus:border-brand-blue", "focus:ring-brand-blue");
             });
         }
 

@@ -47,7 +47,7 @@
                         <i class="fa-solid fa-rotate"></i> Refresh
                     </button>
                     <button id="addBtn" type="button"
-                        class="flex items-center gap-2 rounded-lg bg-[#157cc1] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#1066a1]">
+                        class="flex items-center gap-2 rounded-lg bg-brand-blue px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-hover">
                         <i class="fa-solid fa-plus"></i> Add Testimonial
                     </button>
                 </div>
@@ -55,7 +55,7 @@
 
             {{-- Loading state --}}
             <div id="loadingState" class="flex flex-col items-center justify-center py-16">
-                <i class="fa-solid fa-circle-notch animate-spin text-3xl text-[#157cc1]"></i>
+                <i class="fa-solid fa-circle-notch animate-spin text-3xl text-brand-blue"></i>
                 <p class="mt-3 text-sm text-slate-500">Loading testimonials...</p>
             </div>
 
@@ -64,7 +64,7 @@
                 <i class="fa-solid fa-quote-right text-4xl text-slate-300"></i>
                 <p class="mt-3 text-sm font-medium text-slate-500">No testimonials added yet</p>
                 <button id="emptyAddBtn" type="button"
-                    class="mt-4 rounded-lg bg-[#157cc1] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1066a1]">
+                    class="mt-4 rounded-lg bg-brand-blue px-4 py-2 text-xs font-semibold text-white hover:bg-brand-hover">
                     <i class="fa-solid fa-plus mr-1"></i> Add Your First Testimonial
                 </button>
             </div>
@@ -74,7 +74,7 @@
                 <i class="fa-solid fa-triangle-exclamation text-4xl text-red-300"></i>
                 <p id="errorMsg" class="mt-3 text-sm text-red-600"></p>
                 <button id="retryBtn" type="button"
-                    class="mt-4 rounded-lg bg-[#157cc1] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1066a1]">
+                    class="mt-4 rounded-lg bg-brand-blue px-4 py-2 text-xs font-semibold text-white hover:bg-brand-hover">
                     Try Again
                 </button>
             </div>
@@ -146,14 +146,14 @@
                         <div>
                             <label for="formName" class="mb-1 block text-sm font-semibold text-slate-700">Client Name <span class="text-red-500">*</span></label>
                             <input type="text" id="formName"
-                                class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-[#157cc1] focus:outline-none focus:ring-1 focus:ring-[#157cc1]"
+                                class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
                                 placeholder="e.g. Sarah Jenkins">
                             <p id="errorName" class="mt-1 hidden text-xs text-red-500"></p>
                         </div>
                         <div>
                             <label for="formRole" class="mb-1 block text-sm font-semibold text-slate-700">Role / Company</label>
                             <input type="text" id="formRole"
-                                class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-[#157cc1] focus:outline-none focus:ring-1 focus:ring-[#157cc1]"
+                                class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
                                 placeholder="e.g. Operations Lead">
                             <p id="errorRole" class="mt-1 hidden text-xs text-red-500"></p>
                         </div>
@@ -161,14 +161,14 @@
                     <div>
                         <label for="formQuote" class="mb-1 block text-sm font-semibold text-slate-700">Testimonial <span class="text-red-500">*</span></label>
                         <textarea id="formQuote" rows="4"
-                            class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-[#157cc1] focus:outline-none focus:ring-1 focus:ring-[#157cc1]"
+                            class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
                             placeholder="What did the client say?"></textarea>
                         <p id="errorQuote" class="mt-1 hidden text-xs text-red-500"></p>
                     </div>
                     <div>
                         <label for="formAvatar" class="mb-1 block text-sm font-semibold text-slate-700">Photo</label>
                         <input type="file" id="formAvatar" accept="image/png,image/jpeg,image/jpg,image/webp,image/jfif"
-                            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-[#157cc1] file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-[#1066a1]">
+                            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-brand-blue file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-brand-hover">
                         <p id="errorAvatar" class="mt-1 hidden text-xs text-red-500"></p>
                         <div id="avatarPreview" class="mt-3 hidden">
                             <img id="previewImg" src="" alt="Preview"
@@ -179,7 +179,7 @@
                         <div>
                             <label for="formRating" class="mb-1 block text-sm font-semibold text-slate-700">Rating</label>
                             <select id="formRating"
-                                class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-[#157cc1] focus:outline-none focus:ring-1 focus:ring-[#157cc1]">
+                                class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue">
                                 <option value="5">5 stars</option>
                                 <option value="4">4 stars</option>
                                 <option value="3">3 stars</option>
@@ -191,7 +191,7 @@
                         <div>
                             <label for="formSortOrder" class="mb-1 block text-sm font-semibold text-slate-700">Sort Order</label>
                             <input type="number" id="formSortOrder" min="1"
-                                class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-[#157cc1] focus:outline-none focus:ring-1 focus:ring-[#157cc1]"
+                                class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
                                 placeholder="e.g. 1">
                             <p id="errorSortOrder" class="mt-1 hidden text-xs text-red-500"></p>
                         </div>
@@ -203,7 +203,7 @@
                         Cancel
                     </button>
                     <button type="submit" id="formSubmitBtn"
-                        class="flex items-center gap-2 rounded-lg bg-[#157cc1] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1066a1]">
+                        class="flex items-center gap-2 rounded-lg bg-brand-blue px-4 py-2 text-xs font-semibold text-white hover:bg-brand-hover">
                         <i id="formSpinner" hidden class="fa-solid fa-circle-notch"></i>
                         <span id="formBtnText">Save Testimonial</span>
                     </button>
@@ -296,7 +296,7 @@
 
                 const avatar = t.avatar
                     ? `<img src="${escapeHtml(t.avatar)}" alt="${escapeHtml(t.name)}" class="size-9 rounded-full object-cover">`
-                    : `<span class="flex size-9 items-center justify-center rounded-full bg-[#157cc1]/10 text-xs font-bold text-[#157cc1]">${escapeHtml((t.name || "?").charAt(0).toUpperCase())}</span>`;
+                    : `<span class="flex size-9 items-center justify-center rounded-full bg-brand-blue/10 text-xs font-bold text-brand-blue">${escapeHtml((t.name || "?").charAt(0).toUpperCase())}</span>`;
 
                 return `
                 <tr data-sort-id="${t.id}" class="hover:bg-slate-50">

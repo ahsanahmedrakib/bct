@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Models\BlogPost;
+use App\Models\CaseStudy;
 use App\Models\ContactMessage;
 use App\Models\DomainPlan;
 use App\Models\FooterLink;
@@ -16,6 +17,9 @@ use App\Models\Faq;
 use App\Models\MarqueeItem;
 use App\Models\PricingPlan;
 use App\Models\Project;
+use App\Models\ProjectCategory;
+use App\Models\ProjectItem;
+use App\Models\Service;
 use App\Models\TeamMember;
 use App\Models\Testimonial;
 use Illuminate\Http\Request;
@@ -35,6 +39,34 @@ class AdminController extends Controller
         $perPage = (int) $request->input('per_page', $request->input('size', 10));
 
         return in_array($perPage, $sizes, true) ? $perPage : 10;
+    }
+
+    /**
+     * Every section that owns its own set of categories. Each type is
+     * managed from its own admin page so the sidebar can place the
+     * category link directly above the items it groups.
+     */
+    private function categoryTypes(): array
+    {
+        return ['web', 'hosting', 'domain', 'case-study'];
+    }
+
+    /**
+     * Strip anything executable from admin-submitted rich text before it
+     * is stored and later rendered unescaped on the public website.
+     */
+    private function sanitizeRichText(?string $html): ?string
+    {
+        if ($html === null) {
+            return null;
+        }
+
+        $html = preg_replace('#<\s*(script|style|iframe|object|embed|form)\b[^>]*>.*?<\s*/\s*\1\s*>#is', '', $html);
+        $html = preg_replace('#<\s*(script|style|iframe|object|embed|form)\b[^>]*/?\s*>#is', '', $html);
+        $html = preg_replace('/\son\w+\s*=\s*("[^"]*"|\'[^\']*\'|[^\s>]+)/i', '', $html);
+        $html = preg_replace('/(href|src)\s*=\s*(["\'])\s*javascript:[^"\']*\2/i', '$1="#"', $html);
+
+        return $html;
     }
 
     public function dashboardView()
@@ -197,7 +229,8 @@ class AdminController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'title' => 'required|string|max:255',
-            'url' => 'required|url|max:500',
+            'url' => 'nullable|url|max:500',
+            'description' => 'nullable|string',
             'category_id' => ['required', 'integer', Rule::exists('categories', 'id')->where('type', 'web')],
             'image' => 'required|image|mimes:png,jpg,jpeg,webp|max:2048',
             'sort_order' => 'nullable|integer|min:1',
@@ -209,7 +242,6 @@ class AdminController extends Controller
             'image.image' => 'File must be an image.',
             'image.mimes' => 'Image must be PNG, JPG, JPEG, or WebP.',
             'image.max' => 'Image must not exceed 2MB.',
-            'url.required' => 'Project URL is required.',
             'url.url' => 'Please enter a valid URL.',
         ]);
 
@@ -221,6 +253,7 @@ class AdminController extends Controller
         }
 
         $data = $validator->validated();
+        $data['description'] = $this->sanitizeRichText($data['description'] ?? null) ?: null;
         $data['seed'] = false;
 
         if ($request->hasFile('image')) {
@@ -265,7 +298,8 @@ class AdminController extends Controller
 
         $validator = Validator::make($request->all(), [
             'title' => 'required|string|max:255',
-            'url' => 'required|url|max:500',
+            'url' => 'nullable|url|max:500',
+            'description' => 'nullable|string',
             'category_id' => ['required', 'integer', Rule::exists('categories', 'id')->where('type', 'web')],
             'image' => 'nullable|image|mimes:png,jpg,jpeg,webp|max:2048',
             'sort_order' => 'nullable|integer|min:1',
@@ -276,7 +310,6 @@ class AdminController extends Controller
             'image.image' => 'File must be an image.',
             'image.mimes' => 'Image must be PNG, JPG, JPEG, or WebP.',
             'image.max' => 'Image must not exceed 2MB.',
-            'url.required' => 'Project URL is required.',
             'url.url' => 'Please enter a valid URL.',
         ]);
 
@@ -288,6 +321,7 @@ class AdminController extends Controller
         }
 
         $data = $validator->validated();
+        $data['description'] = $this->sanitizeRichText($data['description'] ?? null) ?: null;
 
         if ($request->hasFile('image')) {
             if ($project->image && file_exists(public_path($project->image))) {
@@ -354,13 +388,13 @@ class AdminController extends Controller
 
     public function categoryIndex(Request $request)
     {
-        $query = Category::where('seed', false)->withCount(['projects', 'hostingPlans', 'domainPlans']);
+        $query = Category::where('seed', false)->withCount(['projects', 'hostingPlans', 'domainPlans', 'caseStudies']);
 
         if ($request->filled('search')) {
             $query->where('name', 'like', "%{$request->search}%");
         }
 
-        if ($request->filled('type') && in_array($request->type, ['web', 'hosting', 'domain'], true)) {
+        if ($request->filled('type') && in_array($request->type, $this->categoryTypes(), true)) {
             $query->where('type', $request->type);
         }
 
@@ -380,7 +414,7 @@ class AdminController extends Controller
 
     public function categoryOptions(Request $request)
     {
-        $type = in_array($request->input('type'), ['web', 'hosting', 'domain'], true)
+        $type = in_array($request->input('type'), $this->categoryTypes(), true)
             ? $request->input('type')
             : 'web';
 
@@ -405,13 +439,13 @@ class AdminController extends Controller
 
         return response()->json([
             'success' => true,
-            'data' => $category->loadCount(['projects', 'hostingPlans', 'domainPlans']),
+            'data' => $category->loadCount(['projects', 'hostingPlans', 'domainPlans', 'caseStudies']),
         ]);
     }
 
     public function categoryStore(Request $request)
     {
-        $type = in_array($request->input('type'), ['web', 'hosting', 'domain'], true)
+        $type = in_array($request->input('type'), $this->categoryTypes(), true)
             ? $request->input('type')
             : 'web';
 
@@ -420,7 +454,7 @@ class AdminController extends Controller
                 'required', 'string', 'max:255',
                 Rule::unique('categories', 'name')->where(fn ($q) => $q->where('type', $type)),
             ],
-            'type' => 'nullable|string|in:web,hosting,domain',
+            'type' => 'nullable|string|in:web,hosting,domain,case-study',
             'sort_order' => 'nullable|integer|min:1',
         ], [
             'name.required' => 'Category name is required.',
@@ -457,7 +491,7 @@ class AdminController extends Controller
             ], 403);
         }
 
-        $type = in_array($request->input('type'), ['web', 'hosting', 'domain'], true)
+        $type = in_array($request->input('type'), $this->categoryTypes(), true)
             ? $request->input('type')
             : $category->type;
 
@@ -468,7 +502,7 @@ class AdminController extends Controller
                     ->where(fn ($q) => $q->where('type', $type))
                     ->ignore($category->id),
             ],
-            'type' => 'nullable|string|in:web,hosting,domain',
+            'type' => 'nullable|string|in:web,hosting,domain,case-study',
             'sort_order' => 'nullable|integer|min:1',
         ], [
             'name.required' => 'Category name is required.',
@@ -507,7 +541,8 @@ class AdminController extends Controller
 
         $inUse = $category->projects()->count()
             + $category->hostingPlans()->count()
-            + $category->domainPlans()->count();
+            + $category->domainPlans()->count()
+            + $category->caseStudies()->count();
 
         if ($inUse > 0) {
             return response()->json([
@@ -521,6 +556,807 @@ class AdminController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'Category deleted successfully.',
+        ]);
+    }
+
+    // ── Services CRUD ─────────────────────────────────────────
+
+    public function serviceApiGateway(Request $request)
+    {
+        if ($request->expectsJson()) {
+            if (auth('admin')->check()) {
+                return $this->serviceIndex($request);
+            }
+
+            return response()->json([
+                'message' => 'Unauthenticated.',
+            ], 401);
+        }
+
+        return $this->serviceView();
+    }
+
+    public function serviceView()
+    {
+        return view('admin.services');
+    }
+
+    public function serviceIndex(Request $request)
+    {
+        $query = Service::where('seed', false);
+
+        if ($request->filled('search')) {
+            $query->where('title', 'like', "%{$request->search}%");
+        }
+
+        $services = $query->orderBy('sort_order')->orderBy('id')->paginate($this->perPage($request));
+
+        return response()->json([
+            'success' => true,
+            'data' => $services->items(),
+            'pagination' => [
+                'total' => $services->total(),
+                'per_page' => $services->perPage(),
+                'current_page' => $services->currentPage(),
+                'last_page' => $services->lastPage(),
+            ],
+        ]);
+    }
+
+    public function serviceStore(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'title' => 'required|string|max:255',
+            'description' => 'nullable|string',
+            'image' => 'nullable|image|mimes:png,jpg,jpeg,webp|max:5120',
+            'sort_order' => 'nullable|integer|min:1',
+        ], [
+            'title.required' => 'Service title is required.',
+            'image.image' => 'File must be an image.',
+            'image.mimes' => 'Image must be PNG, JPG, JPEG, or WebP.',
+            'image.max' => 'Image must not exceed 5MB.',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'success' => false,
+                'errors' => $validator->errors(),
+            ], 422);
+        }
+
+        $data = $validator->validated();
+        $data['seed'] = false;
+        $data['description'] = $this->sanitizeRichText($data['description'] ?? null) ?: null;
+
+        if ($request->hasFile('image')) {
+            $file = $request->file('image');
+            $filename = time().'_'.preg_replace('/\s+/', '_', strtolower(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME))).'.'.$file->getClientOriginalExtension();
+            $file->move(public_path('images/pages/services'), $filename);
+            $data['image'] = '/images/pages/services/'.$filename;
+        }
+
+        $service = Service::create($data);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Service created successfully.',
+            'data' => $service,
+        ], 201);
+    }
+
+    public function serviceShow(Service $service)
+    {
+        if ($service->seed) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Seed services cannot be managed.',
+            ], 403);
+        }
+
+        return response()->json([
+            'success' => true,
+            'data' => $service,
+        ]);
+    }
+
+    public function serviceUpdate(Request $request, Service $service)
+    {
+        if ($service->seed) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Seed services cannot be managed.',
+            ], 403);
+        }
+
+        $validator = Validator::make($request->all(), [
+            'title' => 'required|string|max:255',
+            'description' => 'nullable|string',
+            'image' => 'nullable|image|mimes:png,jpg,jpeg,webp|max:5120',
+            'sort_order' => 'nullable|integer|min:1',
+        ], [
+            'title.required' => 'Service title is required.',
+            'image.image' => 'File must be an image.',
+            'image.mimes' => 'Image must be PNG, JPG, JPEG, or WebP.',
+            'image.max' => 'Image must not exceed 5MB.',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'success' => false,
+                'errors' => $validator->errors(),
+            ], 422);
+        }
+
+        $data = $validator->validated();
+        $data['description'] = $this->sanitizeRichText($data['description'] ?? null) ?: null;
+
+        if ($request->hasFile('image')) {
+            if ($service->image && file_exists(public_path($service->image))) {
+                unlink(public_path($service->image));
+            }
+            $file = $request->file('image');
+            $filename = time().'_'.preg_replace('/\s+/', '_', strtolower(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME))).'.'.$file->getClientOriginalExtension();
+            $file->move(public_path('images/pages/services'), $filename);
+            $data['image'] = '/images/pages/services/'.$filename;
+        } else {
+            unset($data['image']);
+        }
+
+        $service->update($data);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Service updated successfully.',
+            'data' => $service,
+        ]);
+    }
+
+    public function serviceDestroy(Service $service)
+    {
+        if ($service->seed) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Seed services cannot be managed.',
+            ], 403);
+        }
+
+        if ($service->image && file_exists(public_path($service->image))) {
+            unlink(public_path($service->image));
+        }
+        $service->delete();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Service deleted successfully.',
+        ]);
+    }
+
+    // ── Case Studies CRUD ─────────────────────────────────────
+
+    public function caseStudyApiGateway(Request $request)
+    {
+        if ($request->expectsJson()) {
+            if (auth('admin')->check()) {
+                return $this->caseStudyIndex($request);
+            }
+
+            return response()->json([
+                'message' => 'Unauthenticated.',
+            ], 401);
+        }
+
+        return $this->caseStudyView();
+    }
+
+    public function caseStudyView()
+    {
+        return view('admin.case-studies');
+    }
+
+    public function caseStudyIndex(Request $request)
+    {
+        $query = CaseStudy::where('seed', false)->with('category');
+
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->where(function ($q) use ($search) {
+                $q->where('title', 'like', "%{$search}%")
+                    ->orWhereHas('category', fn ($c) => $c->where('name', 'like', "%{$search}%"));
+            });
+        }
+
+        if ($request->filled('category_id')) {
+            $query->where('category_id', $request->category_id);
+        }
+
+        $caseStudies = $query->orderBy('sort_order')->orderBy('id')->paginate($this->perPage($request));
+
+        $data = array_map(function ($caseStudy) {
+            $caseStudy['category_name'] = $caseStudy->category?->name;
+            unset($caseStudy['category']);
+
+            return $caseStudy;
+        }, $caseStudies->items());
+
+        return response()->json([
+            'success' => true,
+            'data' => $data,
+            'pagination' => [
+                'total' => $caseStudies->total(),
+                'per_page' => $caseStudies->perPage(),
+                'current_page' => $caseStudies->currentPage(),
+                'last_page' => $caseStudies->lastPage(),
+            ],
+        ]);
+    }
+
+    public function caseStudyStore(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'title' => 'required|string|max:255',
+            'category_id' => ['required', 'integer', Rule::exists('categories', 'id')->where('type', 'case-study')],
+            'description' => 'nullable|string',
+            'link' => 'nullable|url|max:500',
+            'image' => 'required|image|mimes:png,jpg,jpeg,webp|max:5120',
+            'sort_order' => 'nullable|integer|min:1',
+        ], [
+            'title.required' => 'Case study title is required.',
+            'category_id.required' => 'Please select a category.',
+            'category_id.exists' => 'Selected category is invalid.',
+            'image.required' => 'Cover image is required.',
+            'image.image' => 'File must be an image.',
+            'image.mimes' => 'Image must be PNG, JPG, JPEG, or WebP.',
+            'image.max' => 'Image must not exceed 5MB.',
+            'link.url' => 'Please enter a valid link.',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'success' => false,
+                'errors' => $validator->errors(),
+            ], 422);
+        }
+
+        $data = $validator->validated();
+        $data['seed'] = false;
+        $data['description'] = $this->sanitizeRichText($data['description'] ?? null) ?: null;
+
+        if ($request->hasFile('image')) {
+            $file = $request->file('image');
+            $filename = time().'_'.preg_replace('/\s+/', '_', strtolower(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME))).'.'.$file->getClientOriginalExtension();
+            $file->move(public_path('images/pages/case-study'), $filename);
+            $data['image'] = '/images/pages/case-study/'.$filename;
+        }
+
+        $caseStudy = CaseStudy::create($data);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Case study created successfully.',
+            'data' => $caseStudy->load('category'),
+        ], 201);
+    }
+
+    public function caseStudyShow(CaseStudy $caseStudy)
+    {
+        if ($caseStudy->seed) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Seed case studies cannot be managed.',
+            ], 403);
+        }
+
+        return response()->json([
+            'success' => true,
+            'data' => $caseStudy->load('category'),
+        ]);
+    }
+
+    public function caseStudyUpdate(Request $request, CaseStudy $caseStudy)
+    {
+        if ($caseStudy->seed) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Seed case studies cannot be managed.',
+            ], 403);
+        }
+
+        $validator = Validator::make($request->all(), [
+            'title' => 'required|string|max:255',
+            'category_id' => ['required', 'integer', Rule::exists('categories', 'id')->where('type', 'case-study')],
+            'description' => 'nullable|string',
+            'link' => 'nullable|url|max:500',
+            'image' => 'nullable|image|mimes:png,jpg,jpeg,webp|max:5120',
+            'sort_order' => 'nullable|integer|min:1',
+        ], [
+            'title.required' => 'Case study title is required.',
+            'category_id.required' => 'Please select a category.',
+            'category_id.exists' => 'Selected category is invalid.',
+            'image.image' => 'File must be an image.',
+            'image.mimes' => 'Image must be PNG, JPG, JPEG, or WebP.',
+            'image.max' => 'Image must not exceed 5MB.',
+            'link.url' => 'Please enter a valid link.',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'success' => false,
+                'errors' => $validator->errors(),
+            ], 422);
+        }
+
+        $data = $validator->validated();
+        $data['description'] = $this->sanitizeRichText($data['description'] ?? null) ?: null;
+
+        if ($request->hasFile('image')) {
+            if ($caseStudy->image && file_exists(public_path($caseStudy->image))) {
+                unlink(public_path($caseStudy->image));
+            }
+            $file = $request->file('image');
+            $filename = time().'_'.preg_replace('/\s+/', '_', strtolower(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME))).'.'.$file->getClientOriginalExtension();
+            $file->move(public_path('images/pages/case-study'), $filename);
+            $data['image'] = '/images/pages/case-study/'.$filename;
+        } else {
+            unset($data['image']);
+        }
+
+        $caseStudy->update($data);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Case study updated successfully.',
+            'data' => $caseStudy,
+        ]);
+    }
+
+    public function caseStudyDestroy(CaseStudy $caseStudy)
+    {
+        if ($caseStudy->seed) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Seed case studies cannot be managed.',
+            ], 403);
+        }
+
+        if ($caseStudy->image && file_exists(public_path($caseStudy->image))) {
+            unlink(public_path($caseStudy->image));
+        }
+        $caseStudy->delete();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Case study deleted successfully.',
+        ]);
+    }
+
+    // ── Project Categories CRUD ───────────────────────────────
+
+    public function projectCategoryApiGateway(Request $request)
+    {
+        if ($request->expectsJson()) {
+            if (auth('admin')->check()) {
+                return $this->projectCategoryIndex($request);
+            }
+
+            return response()->json([
+                'message' => 'Unauthenticated.',
+            ], 401);
+        }
+
+        return $this->projectCategoryView();
+    }
+
+    public function projectCategoryView()
+    {
+        return view('admin.project-categories');
+    }
+
+    public function projectCategoryIndex(Request $request)
+    {
+        $query = ProjectCategory::where('seed', false)->withCount('items');
+
+        if ($request->filled('search')) {
+            $query->where('title', 'like', "%{$request->search}%");
+        }
+
+        $categories = $query->orderBy('sort_order')->orderBy('id')->paginate($this->perPage($request));
+
+        return response()->json([
+            'success' => true,
+            'data' => $categories->items(),
+            'pagination' => [
+                'total' => $categories->total(),
+                'per_page' => $categories->perPage(),
+                'current_page' => $categories->currentPage(),
+                'last_page' => $categories->lastPage(),
+            ],
+        ]);
+    }
+
+    public function projectCategoryOptions(Request $request)
+    {
+        return response()->json([
+            'success' => true,
+            'data' => ProjectCategory::where('seed', false)
+                ->orderBy('sort_order')
+                ->orderBy('title')
+                ->get(['id', 'title', 'slug']),
+        ]);
+    }
+
+    public function projectCategoryStore(Request $request)
+    {
+        if ($request->filled('slug')) {
+            $request->merge(['slug' => \Illuminate\Support\Str::slug($request->slug)]);
+        }
+
+        $validator = Validator::make($request->all(), [
+            'title' => 'required|string|max:255',
+            'slug' => 'nullable|string|max:255|unique:project_categories,slug',
+            'image' => 'required|image|mimes:png,jpg,jpeg,webp|max:5120',
+            'sort_order' => 'nullable|integer|min:1',
+        ], [
+            'title.required' => 'Project category title is required.',
+            'slug.unique' => 'This slug is already used.',
+            'image.required' => 'Project category image is required.',
+            'image.image' => 'File must be an image.',
+            'image.mimes' => 'Image must be PNG, JPG, JPEG, or WebP.',
+            'image.max' => 'Image must not exceed 5MB.',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'success' => false,
+                'errors' => $validator->errors(),
+            ], 422);
+        }
+
+        $data = $validator->validated();
+        $data['seed'] = false;
+
+        if ($request->hasFile('image')) {
+            $dir = public_path('images/pages/project-categories');
+            if (! is_dir($dir)) {
+                mkdir($dir, 0755, true);
+            }
+            $file = $request->file('image');
+            $filename = time().'_'.preg_replace('/\s+/', '_', strtolower(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME))).'.'.$file->getClientOriginalExtension();
+            $file->move($dir, $filename);
+            $data['image'] = '/images/pages/project-categories/'.$filename;
+        }
+
+        $category = ProjectCategory::create($data);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Project category created successfully.',
+            'data' => $category,
+        ], 201);
+    }
+
+    public function projectCategoryShow(ProjectCategory $projectCategory)
+    {
+        if ($projectCategory->seed) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Seed project categories cannot be managed.',
+            ], 403);
+        }
+
+        return response()->json([
+            'success' => true,
+            'data' => $projectCategory->loadCount('items'),
+        ]);
+    }
+
+    public function projectCategoryUpdate(Request $request, ProjectCategory $projectCategory)
+    {
+        if ($projectCategory->seed) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Seed project categories cannot be managed.',
+            ], 403);
+        }
+
+        if ($request->filled('slug')) {
+            $request->merge(['slug' => \Illuminate\Support\Str::slug($request->slug)]);
+        }
+
+        $validator = Validator::make($request->all(), [
+            'title' => 'required|string|max:255',
+            'slug' => ['nullable', 'string', 'max:255', Rule::unique('project_categories', 'slug')->ignore($projectCategory->id)],
+            'image' => 'nullable|image|mimes:png,jpg,jpeg,webp|max:5120',
+            'sort_order' => 'nullable|integer|min:1',
+        ], [
+            'title.required' => 'Project category title is required.',
+            'slug.unique' => 'This slug is already used.',
+            'image.image' => 'File must be an image.',
+            'image.mimes' => 'Image must be PNG, JPG, JPEG, or WebP.',
+            'image.max' => 'Image must not exceed 5MB.',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'success' => false,
+                'errors' => $validator->errors(),
+            ], 422);
+        }
+
+        $data = $validator->validated();
+        if (blank($data['slug'] ?? null)) {
+            unset($data['slug']);
+        }
+
+        if ($request->hasFile('image')) {
+            if ($projectCategory->image && file_exists(public_path($projectCategory->image))) {
+                unlink(public_path($projectCategory->image));
+            }
+            $dir = public_path('images/pages/project-categories');
+            if (! is_dir($dir)) {
+                mkdir($dir, 0755, true);
+            }
+            $file = $request->file('image');
+            $filename = time().'_'.preg_replace('/\s+/', '_', strtolower(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME))).'.'.$file->getClientOriginalExtension();
+            $file->move($dir, $filename);
+            $data['image'] = '/images/pages/project-categories/'.$filename;
+        } else {
+            unset($data['image']);
+        }
+
+        $projectCategory->update($data);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Project category updated successfully.',
+            'data' => $projectCategory,
+        ]);
+    }
+
+    public function projectCategoryDestroy(ProjectCategory $projectCategory)
+    {
+        if ($projectCategory->seed) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Seed project categories cannot be managed.',
+            ], 403);
+        }
+
+        if ($projectCategory->items()->count() > 0) {
+            return response()->json([
+                'success' => false,
+                'message' => 'This category is in use. Delete or move its projects first.',
+            ], 409);
+        }
+
+        if ($projectCategory->image && file_exists(public_path($projectCategory->image))) {
+            unlink(public_path($projectCategory->image));
+        }
+        $projectCategory->delete();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Project category deleted successfully.',
+        ]);
+    }
+
+    // ── Project Items CRUD ────────────────────────────────────
+
+    public function projectItemApiGateway(Request $request)
+    {
+        if ($request->expectsJson()) {
+            if (auth('admin')->check()) {
+                return $this->projectItemIndex($request);
+            }
+
+            return response()->json([
+                'message' => 'Unauthenticated.',
+            ], 401);
+        }
+
+        return $this->projectItemView();
+    }
+
+    public function projectItemView()
+    {
+        return view('admin.project-items');
+    }
+
+    public function projectItemIndex(Request $request)
+    {
+        $query = ProjectItem::where('seed', false)->with('category');
+
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->where(function ($q) use ($search) {
+                $q->where('title', 'like', "%{$search}%")
+                    ->orWhereHas('category', fn ($c) => $c->where('title', 'like', "%{$search}%"));
+            });
+        }
+
+        if ($request->filled('project_category_id')) {
+            $query->where('project_category_id', $request->project_category_id);
+        }
+
+        $items = $query->orderBy('sort_order')->orderBy('id')->paginate($this->perPage($request));
+
+        $data = array_map(function ($item) {
+            $item['category_title'] = $item->category?->title;
+            unset($item['category']);
+
+            return $item;
+        }, $items->items());
+
+        return response()->json([
+            'success' => true,
+            'data' => $data,
+            'pagination' => [
+                'total' => $items->total(),
+                'per_page' => $items->perPage(),
+                'current_page' => $items->currentPage(),
+                'last_page' => $items->lastPage(),
+            ],
+        ]);
+    }
+
+    public function projectItemStore(Request $request)
+    {
+        if ($request->filled('slug')) {
+            $request->merge(['slug' => \Illuminate\Support\Str::slug($request->slug)]);
+        }
+
+        $validator = Validator::make($request->all(), [
+            'project_category_id' => ['required', 'integer', Rule::exists('project_categories', 'id')],
+            'title' => 'required|string|max:255',
+            'slug' => 'nullable|string|max:255|unique:project_items,slug',
+            'description' => 'nullable|string',
+            'url' => 'nullable|url|max:500',
+            'image' => 'required|image|mimes:png,jpg,jpeg,webp|max:5120',
+            'sort_order' => 'nullable|integer|min:1',
+        ], [
+            'project_category_id.required' => 'Please select a project category.',
+            'project_category_id.exists' => 'Selected project category is invalid.',
+            'title.required' => 'Project title is required.',
+            'slug.unique' => 'This slug is already used.',
+            'image.required' => 'Project image is required.',
+            'image.image' => 'File must be an image.',
+            'image.mimes' => 'Image must be PNG, JPG, JPEG, or WebP.',
+            'image.max' => 'Image must not exceed 5MB.',
+            'url.url' => 'Please enter a valid URL.',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'success' => false,
+                'errors' => $validator->errors(),
+            ], 422);
+        }
+
+        $data = $validator->validated();
+        $data['seed'] = false;
+        $data['description'] = $this->sanitizeRichText($data['description'] ?? null) ?: null;
+
+        if ($request->hasFile('image')) {
+            $dir = public_path('images/pages/projects');
+            if (! is_dir($dir)) {
+                mkdir($dir, 0755, true);
+            }
+            $file = $request->file('image');
+            $filename = time().'_'.preg_replace('/\s+/', '_', strtolower(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME))).'.'.$file->getClientOriginalExtension();
+            $file->move($dir, $filename);
+            $data['image'] = '/images/pages/projects/'.$filename;
+        }
+
+        $item = ProjectItem::create($data);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Project created successfully.',
+            'data' => $item->load('category'),
+        ], 201);
+    }
+
+    public function projectItemShow(ProjectItem $projectItem)
+    {
+        if ($projectItem->seed) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Seed projects cannot be managed.',
+            ], 403);
+        }
+
+        return response()->json([
+            'success' => true,
+            'data' => $projectItem->load('category'),
+        ]);
+    }
+
+    public function projectItemUpdate(Request $request, ProjectItem $projectItem)
+    {
+        if ($projectItem->seed) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Seed projects cannot be managed.',
+            ], 403);
+        }
+
+        if ($request->filled('slug')) {
+            $request->merge(['slug' => \Illuminate\Support\Str::slug($request->slug)]);
+        }
+
+        $validator = Validator::make($request->all(), [
+            'project_category_id' => ['required', 'integer', Rule::exists('project_categories', 'id')],
+            'title' => 'required|string|max:255',
+            'slug' => ['nullable', 'string', 'max:255', Rule::unique('project_items', 'slug')->ignore($projectItem->id)],
+            'description' => 'nullable|string',
+            'url' => 'nullable|url|max:500',
+            'image' => 'nullable|image|mimes:png,jpg,jpeg,webp|max:5120',
+            'sort_order' => 'nullable|integer|min:1',
+        ], [
+            'project_category_id.required' => 'Please select a project category.',
+            'project_category_id.exists' => 'Selected project category is invalid.',
+            'title.required' => 'Project title is required.',
+            'slug.unique' => 'This slug is already used.',
+            'image.image' => 'File must be an image.',
+            'image.mimes' => 'Image must be PNG, JPG, JPEG, or WebP.',
+            'image.max' => 'Image must not exceed 5MB.',
+            'url.url' => 'Please enter a valid URL.',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'success' => false,
+                'errors' => $validator->errors(),
+            ], 422);
+        }
+
+        $data = $validator->validated();
+        $data['description'] = $this->sanitizeRichText($data['description'] ?? null) ?: null;
+        if (blank($data['slug'] ?? null)) {
+            unset($data['slug']);
+        }
+
+        if ($request->hasFile('image')) {
+            if ($projectItem->image && file_exists(public_path($projectItem->image))) {
+                unlink(public_path($projectItem->image));
+            }
+            $dir = public_path('images/pages/projects');
+            if (! is_dir($dir)) {
+                mkdir($dir, 0755, true);
+            }
+            $file = $request->file('image');
+            $filename = time().'_'.preg_replace('/\s+/', '_', strtolower(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME))).'.'.$file->getClientOriginalExtension();
+            $file->move($dir, $filename);
+            $data['image'] = '/images/pages/projects/'.$filename;
+        } else {
+            unset($data['image']);
+        }
+
+        $projectItem->update($data);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Project updated successfully.',
+            'data' => $projectItem,
+        ]);
+    }
+
+    public function projectItemDestroy(ProjectItem $projectItem)
+    {
+        if ($projectItem->seed) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Seed projects cannot be managed.',
+            ], 403);
+        }
+
+        if ($projectItem->image && file_exists(public_path($projectItem->image))) {
+            unlink(public_path($projectItem->image));
+        }
+        $projectItem->delete();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Project deleted successfully.',
         ]);
     }
 
@@ -2762,7 +3598,11 @@ class AdminController extends Controller
 
         $resources = [
             'projects' => Project::class,
+            'project-categories' => ProjectCategory::class,
+            'project-items' => ProjectItem::class,
             'categories' => Category::class,
+            'services' => Service::class,
+            'case-studies' => CaseStudy::class,
             'team' => TeamMember::class,
             'hero-slides' => HeroSlide::class,
             'gallery' => GalleryImage::class,

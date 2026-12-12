@@ -1,10 +1,15 @@
 @extends('admin.layouts.admin')
 
+@push('styles')
+    <link href="https://cdn.quilljs.com/1.3.7/quill.snow.css" rel="stylesheet">
+@endpush
+
 @section('title', 'Portfolio | Admin Panel')
 @section('pageTitle', 'Portfolio')
 @section('pageSubtitle', 'Manage portfolio items shown on the website')
 
 @section('content')
+    <script src="https://cdn.quilljs.com/1.3.7/quill.min.js"></script>
     <div data-admin-page class="space-y-6">
         {{-- Stats cards --}}
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -47,7 +52,7 @@
                         <i class="fa-solid fa-rotate"></i> Refresh
                     </button>
                     <button id="addProjectBtn" type="button"
-                        class="flex items-center gap-2 rounded-lg bg-[#157cc1] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#1066a1]">
+                        class="flex items-center gap-2 rounded-lg bg-brand-blue px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-hover">
                         <i class="fa-solid fa-plus"></i> Add Portfolio Item
                     </button>
                 </div>
@@ -55,7 +60,7 @@
 
             {{-- Loading state --}}
             <div id="loadingState" class="flex flex-col items-center justify-center py-16">
-                <i class="fa-solid fa-circle-notch animate-spin text-3xl text-[#157cc1]"></i>
+                <i class="fa-solid fa-circle-notch animate-spin text-3xl text-brand-blue"></i>
                 <p class="mt-3 text-sm text-slate-500">Loading portfolio...</p>
             </div>
 
@@ -64,7 +69,7 @@
                 <i class="fa-solid fa-folder-open text-4xl text-slate-300"></i>
                 <p class="mt-3 text-sm font-medium text-slate-500">No portfolio items added yet</p>
                 <button id="emptyAddBtn" type="button"
-                    class="mt-4 rounded-lg bg-[#157cc1] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1066a1]">
+                    class="mt-4 rounded-lg bg-brand-blue px-4 py-2 text-xs font-semibold text-white hover:bg-brand-hover">
                     <i class="fa-solid fa-plus mr-1"></i> Add Your First Portfolio Item
                 </button>
             </div>
@@ -74,7 +79,7 @@
                 <i class="fa-solid fa-triangle-exclamation text-4xl text-red-300"></i>
                 <p id="errorMsg" class="mt-3 text-sm text-red-600"></p>
                 <button id="retryBtn" type="button"
-                    class="mt-4 rounded-lg bg-[#157cc1] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1066a1]">
+                    class="mt-4 rounded-lg bg-brand-blue px-4 py-2 text-xs font-semibold text-white hover:bg-brand-hover">
                     Try Again
                 </button>
             </div>
@@ -134,21 +139,28 @@
                     <div>
                         <label for="formTitle" class="mb-1 block text-xs font-semibold text-slate-700">Title <span class="text-red-500">*</span></label>
                         <input type="text" id="formTitle" required
-                            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#157cc1] focus:outline-none focus:ring-1 focus:ring-[#157cc1]"
+                            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
                             placeholder="e.g. Rizqin Abd">
                         <p id="errorTitle" class="mt-1 hidden text-xs text-red-500"></p>
                     </div>
                     <div>
-                        <label for="formUrl" class="mb-1 block text-xs font-semibold text-slate-700">URL <span class="text-red-500">*</span></label>
-                        <input type="url" id="formUrl" required
-                            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#157cc1] focus:outline-none focus:ring-1 focus:ring-[#157cc1]"
+                        <label for="formUrl" class="mb-1 block text-xs font-semibold text-slate-700">Link (optional)</label>
+                        <input type="url" id="formUrl"
+                            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
                             placeholder="https://example.com">
                         <p id="errorUrl" class="mt-1 hidden text-xs text-red-500"></p>
                     </div>
                     <div>
+                        <label class="mb-1 block text-xs font-semibold text-slate-700">Description</label>
+                        <div id="quillEditor"
+                            class="rounded-b-lg border border-slate-300 bg-white [&_.ql-toolbar]:rounded-t-lg [&_.ql-container]:rounded-b-lg [&_.ql-container]:border-0 [&_.ql-editor]:min-h-32">
+                        </div>
+                        <p id="errorDescription" class="mt-1 hidden text-xs text-red-500"></p>
+                    </div>
+                    <div>
                         <label for="formCategory" class="mb-1 block text-xs font-semibold text-slate-700">Category <span class="text-red-500">*</span></label>
                         <select id="formCategory" required
-                            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#157cc1] focus:outline-none focus:ring-1 focus:ring-[#157cc1]">
+                            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue">
                             <option value="">Select a category</option>
                         </select>
                         <p id="errorCategory" class="mt-1 hidden text-xs text-red-500"></p>
@@ -156,14 +168,14 @@
                     <div>
                         <label for="formSortOrder" class="mb-1 block text-xs font-semibold text-slate-700">Sort Order</label>
                         <input type="number" id="formSortOrder" min="1"
-                            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#157cc1] focus:outline-none focus:ring-1 focus:ring-[#157cc1]"
+                            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
                             placeholder="e.g. 1">
                         <p id="errorSortOrder" class="mt-1 hidden text-xs text-red-500"></p>
                     </div>
                     <div>
                         <label for="formImage" class="mb-1 block text-xs font-semibold text-slate-700">Image <span id="imageRequired" class="text-red-500">*</span></label>
                         <input type="file" id="formImage" accept="image/png,image/jpeg,image/jpg,image/webp"
-                            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-[#157cc1] file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-[#1066a1]">
+                            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-brand-blue file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-brand-hover">
                         <p id="errorImage" class="mt-1 hidden text-xs text-red-500"></p>
                         <div id="imagePreview" class="mt-3 hidden">
                             <img id="previewImg" src="" alt="Preview" class="h-40 rounded-lg object-cover">
@@ -176,7 +188,7 @@
                         Cancel
                     </button>
                     <button type="submit" id="formSubmitBtn"
-                        class="flex items-center gap-2 rounded-lg bg-[#157cc1] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1066a1]">
+                        class="flex items-center gap-2 rounded-lg bg-brand-blue px-4 py-2 text-xs font-semibold text-white hover:bg-brand-hover">
                         <i id="formSpinner" hidden class="fa-solid fa-circle-notch"></i>
                         <span id="formBtnText">Save Portfolio Item</span>
                     </button>
@@ -341,6 +353,22 @@
             loadProjects();
         });
 
+        // ── Quill ────────────────────────────────────────────────
+        const quill = new Quill("#quillEditor", {
+            theme: "snow",
+            placeholder: "Write the project description...",
+            modules: {
+                toolbar: [
+                    [{ header: [1, 2, 3, false] }],
+                    ["bold", "italic", "underline", "strike"],
+                    [{ list: "ordered" }, { list: "bullet" }],
+                    [{ align: [] }],
+                    ["link", "blockquote", "code-block"],
+                    ["clean"]
+                ]
+            }
+        });
+
         // ── Modal / Form ─────────────────────────────────────────
         const modal = document.getElementById("projectModal");
         const form = document.getElementById("projectForm");
@@ -370,6 +398,7 @@
             formSubmitBtn.disabled = false;
             hide(imagePreview);
             formId.value = "";
+            quill.root.innerHTML = "";
             document.getElementById("modalTitle").textContent = editMode ? "Edit Portfolio Item" : "Add Portfolio Item";
             formBtnText.textContent = editMode ? "Update Portfolio Item" : "Save Portfolio Item";
             imageRequired.style.display = editMode ? "none" : "inline";
@@ -378,6 +407,7 @@
                 formId.value = project.id;
                 formTitle.value = project.title || "";
                 formUrl.value = project.url || "";
+                if (project.description) quill.root.innerHTML = project.description;
                 formCategory.value = project.category_id || "";
                 formSortOrder.value = project.sort_order || "";
                 if (project.image) {
@@ -413,8 +443,9 @@
         });
 
         function clearErrors() {
-            ["errorTitle", "errorUrl", "errorCategory", "errorImage", "errorSortOrder"].forEach(id => {
+            ["errorTitle", "errorUrl", "errorCategory", "errorImage", "errorSortOrder", "errorDescription"].forEach(id => {
                 const el = document.getElementById(id);
+                if (!el) return;
                 el.textContent = "";
                 hide(el);
             });
@@ -426,6 +457,7 @@
             if (errors.category_id) { document.getElementById("errorCategory").textContent = errors.category_id[0]; show(document.getElementById("errorCategory")); }
             if (errors.sort_order) { document.getElementById("errorSortOrder").textContent = errors.sort_order[0]; show(document.getElementById("errorSortOrder")); }
             if (errors.image) { document.getElementById("errorImage").textContent = errors.image[0]; show(document.getElementById("errorImage")); }
+            if (errors.description) { document.getElementById("errorDescription").textContent = errors.description[0]; show(document.getElementById("errorDescription")); }
         }
 
         form.addEventListener("submit", async (e) => {
@@ -439,6 +471,7 @@
             const fd = new FormData();
             fd.append("title", formTitle.value.trim());
             fd.append("url", formUrl.value.trim());
+            fd.append("description", quill.root.innerHTML);
             fd.append("category_id", formCategory.value);
             if (formSortOrder.value) fd.append("sort_order", formSortOrder.value);
             if (formImage.files[0]) fd.append("image", formImage.files[0]);

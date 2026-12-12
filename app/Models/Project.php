@@ -2,18 +2,25 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasSlug;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Project extends Model
 {
     use HasFactory;
+    use HasSlug;
 
-    protected $fillable = ['title', 'url', 'category_id', 'image', 'seed', 'sort_order'];
+    protected $fillable = ['title', 'slug', 'url', 'description', 'category_id', 'image', 'seed', 'sort_order'];
 
     protected $casts = [
         'seed' => 'boolean',
     ];
+
+    protected function slugSource(): string
+    {
+        return (string) $this->title;
+    }
 
     public function category()
     {

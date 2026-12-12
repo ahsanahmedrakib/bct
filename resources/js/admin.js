@@ -475,7 +475,7 @@
 
             messagesBody.innerHTML = state.data
                 .map((m) => {
-                    const unread = m.is_read ? "" : "bg-[#157cc1]/5";
+                    const unread = m.is_read ? "" : "bg-brand-blue/5";
                     return `
                 <tr class="${unread} hover:bg-slate-50">
                     <td class="px-5 py-3">

@@ -33,13 +33,6 @@
             <div class="flex flex-col gap-3 border-b border-slate-200 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
                 <h2 class="text-sm font-bold text-slate-900">Your Categories</h2>
                 <div class="flex items-center gap-2">
-                    <select id="filterType"
-                        class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-blue/40">
-                        <option value="">All sections</option>
-                        <option value="web">Web</option>
-                        <option value="hosting">Hosting</option>
-                        <option value="domain">Domain</option>
-                    </select>
                     <button id="refreshBtn" type="button"
                         class="flex items-center gap-2 rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">
                         <i class="fa-solid fa-rotate"></i> Refresh
@@ -68,7 +61,7 @@
             </div>
 
             {{-- Error state --}}
-            <div id="errorState" class="hidden flex-col items-center justify-center py-16">
+            <div id="errorState" class="hidden flex flex-col items-center justify-center py-16">
                 <i class="fa-solid fa-triangle-exclamation text-4xl text-red-300"></i>
                 <p id="errorMsg" class="mt-3 text-sm text-red-600"></p>
                 <button id="retryBtn" type="button"
@@ -84,7 +77,6 @@
                         <thead>
                             <tr class="border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wider text-slate-500">
                                 <th class="px-5 py-3 font-semibold">Category</th>
-                                <th class="px-5 py-3 font-semibold">Section</th>
                                 <th class="px-5 py-3 font-semibold">Items</th>
                                 <th class="px-5 py-3 font-semibold">Order</th>
                                 <th class="px-5 py-3 font-semibold">Created</th>
@@ -141,16 +133,6 @@
             </div>
             <form id="categoryForm" class="px-5 py-4">
                 <input type="hidden" id="formId">
-                <div class="mb-4">
-                    <label for="formType" class="mb-1 block text-xs font-semibold text-slate-700">Section</label>
-                    <select id="formType"
-                        class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue">
-                        <option value="web">Web (Portfolio)</option>
-                        <option value="hosting">Hosting Plans</option>
-                        <option value="domain">Domain Plans</option>
-                    </select>
-                    <p id="errorType" class="mt-1 hidden text-xs text-red-500"></p>
-                </div>
                 <div>
                     <label for="formName" class="mb-1 block text-xs font-semibold text-slate-700">Category Name <span class="text-red-500">*</span></label>
                     <input type="text" id="formName"
@@ -226,19 +208,11 @@
             return d.toLocaleString(undefined, { year: "numeric", month: "short", day: "numeric" });
         };
 
-        const sectionLabels = { web: "Web", hosting: "Hosting", domain: "Domain" };
-        const sectionBadge = (type) => {
-            const t = type || "web";
-            const styles = {
-                web: "bg-blue-50 text-blue-700",
-                hosting: "bg-purple-50 text-purple-700",
-                domain: "bg-sky-50 text-sky-700",
-            };
-            return `<span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold ${styles[t] || styles.web}">${sectionLabels[t] || escapeHtml(t)}</span>`;
-        };
+        const sectionLabels = { web: "Web", hosting: "Hosting", domain: "Domain", "case-study": "Case Studies" };
         const itemCount = (c) => {
             if (c.type === "hosting") return c.hosting_plans_count ?? 0;
             if (c.type === "domain") return c.domain_plans_count ?? 0;
+            if (c.type === "case-study") return c.case_studies_count ?? 0;
             return c.projects_count ?? 0;
         };
 
@@ -252,13 +226,16 @@
         const prevPage = document.getElementById("prevPage");
         const nextPage = document.getElementById("nextPage");
         const pageSize = document.getElementById("pageSize");
-        const filterType = document.getElementById("filterType");
         const refreshBtn = document.getElementById("refreshBtn");
         const retryBtn = document.getElementById("retryBtn");
         const addCategoryBtn = document.getElementById("addCategoryBtn");
         const emptyAddBtn = document.getElementById("emptyAddBtn");
         const statTotal = document.getElementById("statTotal");
         const statShown = document.getElementById("statShown");
+
+        const knownTypes = ["web", "hosting", "domain", "case-study"];
+        const requestedType = new URLSearchParams(window.location.search).get("type");
+        const forcedType = knownTypes.includes(requestedType) ? requestedType : "web";
 
         let state = { page: 1, size: 10, data: [] };
 
@@ -280,11 +257,10 @@
                 <tr data-sort-id="${c.id}" class="hover:bg-slate-50">
                     <td class="px-5 py-3 font-medium text-slate-900">
                         <span class="inline-flex items-center gap-2">
-                            <i class="fa-solid fa-tag text-xs text-[#157cc1]"></i>
+                            <i class="fa-solid fa-tag text-xs text-brand-blue"></i>
                             ${escapeHtml(c.name)}
                         </span>
                     </td>
-                    <td class="px-5 py-3">${sectionBadge(c.type)}</td>
                     <td class="px-5 py-3">
                         <span class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-700">
                             ${itemCount(c)} item${itemCount(c) === 1 ? "" : "s"}
@@ -332,8 +308,7 @@
             const controller = new AbortController();
             const timeoutId = setTimeout(() => controller.abort(), 15000);
             try {
-                const query = new URLSearchParams({ page: state.page, per_page: state.size });
-                if (filterType.value) query.set("type", filterType.value);
+                const query = new URLSearchParams({ page: state.page, per_page: state.size, type: forcedType });
                 const listRes = await api(`/categories?` + query.toString(), { signal: controller.signal });
 
                 if (listRes && listRes.ok) {
@@ -358,7 +333,6 @@
         refreshBtn.addEventListener("click", loadCategories);
         retryBtn.addEventListener("click", loadCategories);
         pageSize.addEventListener("change", () => { state.size = Number(pageSize.value); state.page = 1; loadCategories(); });
-        filterType.addEventListener("change", () => { state.page = 1; loadCategories(); });
         prevPage.addEventListener("click", () => { if (state.page > 1) { state.page--; loadCategories(); } });
         nextPage.addEventListener("click", () => { state.page++; loadCategories(); });
         pageNumbers.addEventListener("click", (e) => {
@@ -373,7 +347,6 @@
         const form = document.getElementById("categoryForm");
         const formId = document.getElementById("formId");
         const formName = document.getElementById("formName");
-        const formType = document.getElementById("formType");
         const formSortOrder = document.getElementById("formSortOrder");
         const formSubmitBtn = document.getElementById("formSubmitBtn");
         const formBtnText = document.getElementById("formBtnText");
@@ -389,12 +362,10 @@
             form.reset();
             document.getElementById("errorName").textContent = "";
             hide(document.getElementById("errorName"));
-            document.getElementById("errorType").textContent = "";
-            hide(document.getElementById("errorType"));
             document.getElementById("errorSortOrder").textContent = "";
             hide(document.getElementById("errorSortOrder"));
             formName.classList.remove("border-red-400", "focus:border-red-400", "focus:ring-red-400");
-            formName.classList.add("border-slate-300", "focus:border-[#157cc1]", "focus:ring-[#157cc1]");
+            formName.classList.add("border-slate-300", "focus:border-brand-blue", "focus:ring-brand-blue");
             formSubmitBtn.disabled = false;
             setFormSpinner(false);
             formId.value = "";
@@ -403,7 +374,6 @@
             if (editMode && category) {
                 formId.value = category.id;
                 formName.value = category.name || "";
-                formType.value = category.type || "web";
                 formSortOrder.value = category.sort_order || "";
             }
             modal.classList.remove("hidden");
@@ -429,14 +399,14 @@
             errorEl.textContent = "";
             hide(errorEl);
             formName.classList.remove("border-red-400", "focus:border-red-400", "focus:ring-red-400");
-            formName.classList.add("border-slate-300", "focus:border-[#157cc1]", "focus:ring-[#157cc1]");
+            formName.classList.add("border-slate-300", "focus:border-brand-blue", "focus:ring-brand-blue");
 
             const name = formName.value.trim();
             if (!name) {
                 errorEl.textContent = "Category name is required.";
                 show(errorEl);
                 formName.classList.add("border-red-400", "focus:border-red-400", "focus:ring-red-400");
-                formName.classList.remove("border-slate-300", "focus:border-[#157cc1]", "focus:ring-[#157cc1]");
+                formName.classList.remove("border-slate-300", "focus:border-brand-blue", "focus:ring-brand-blue");
                 return;
             }
 
@@ -445,7 +415,7 @@
             setFormSpinner(true);
 
             const id = formId.value;
-            const payload = { name, type: formType.value };
+            const payload = { name, type: forcedType };
             if (formSortOrder.value) payload.sort_order = Number(formSortOrder.value);
 
             const controller = new AbortController();
@@ -465,12 +435,7 @@
                         errorEl.textContent = data.errors.name[0];
                         show(errorEl);
                         formName.classList.add("border-red-400", "focus:border-red-400", "focus:ring-red-400");
-                        formName.classList.remove("border-slate-300", "focus:border-[#157cc1]", "focus:ring-[#157cc1]");
-                    }
-                    if (data.errors && data.errors.type) {
-                        const typeErr = document.getElementById("errorType");
-                        typeErr.textContent = data.errors.type[0];
-                        show(typeErr);
+                        formName.classList.remove("border-slate-300", "focus:border-brand-blue", "focus:ring-brand-blue");
                     }
                     if (data.errors && data.errors.sort_order) {
                         const sortErr = document.getElementById("errorSortOrder");
@@ -506,12 +471,12 @@
                 errorEl.textContent = "Category name is required.";
                 show(errorEl);
                 formName.classList.add("border-red-400", "focus:border-red-400", "focus:ring-red-400");
-                formName.classList.remove("border-slate-300", "focus:border-[#157cc1]", "focus:ring-[#157cc1]");
+                formName.classList.remove("border-slate-300", "focus:border-brand-blue", "focus:ring-brand-blue");
             } else {
                 errorEl.textContent = "";
                 hide(errorEl);
                 formName.classList.remove("border-red-400", "focus:border-red-400", "focus:ring-red-400");
-                formName.classList.add("border-slate-300", "focus:border-[#157cc1]", "focus:ring-[#157cc1]");
+                formName.classList.add("border-slate-300", "focus:border-brand-blue", "focus:ring-brand-blue");
             }
         });
         formName.addEventListener("input", () => {
@@ -522,7 +487,7 @@
                 errorEl.textContent = "";
                 hide(errorEl);
                 formName.classList.remove("border-red-400", "focus:border-red-400", "focus:ring-red-400");
-                formName.classList.add("border-slate-300", "focus:border-[#157cc1]", "focus:ring-[#157cc1]");
+                formName.classList.add("border-slate-300", "focus:border-brand-blue", "focus:ring-brand-blue");
             }
         });
 

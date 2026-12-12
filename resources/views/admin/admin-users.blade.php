@@ -61,14 +61,14 @@
                         <i class="fa-solid fa-magnifying-glass text-xs"></i>
                     </span>
                     <input id="searchInput" type="search" placeholder="Search name or email..."
-                        class="w-full rounded-lg border border-slate-300 py-1.5 pl-8 pr-3 text-xs text-slate-700 placeholder:text-slate-400 focus:border-[#157cc1] focus:outline-none focus:ring-1 focus:ring-[#157cc1] sm:w-56">
+                        class="w-full rounded-lg border border-slate-300 py-1.5 pl-8 pr-3 text-xs text-slate-700 placeholder:text-slate-400 focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue sm:w-56">
                 </div>
                 <button id="refreshBtn" type="button"
                     class="flex items-center justify-center gap-2 rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">
                     <i class="fa-solid fa-rotate"></i> Refresh
                 </button>
                 <button id="addAdminBtn" type="button"
-                    class="hidden items-center justify-center gap-2 rounded-lg bg-[#157cc1] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#1066a1]">
+                    class="hidden items-center justify-center gap-2 rounded-lg bg-brand-blue px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-hover">
                     <i class="fa-solid fa-plus"></i> Add Admin
                 </button>
             </div>
@@ -76,7 +76,7 @@
 
         {{-- Loading state --}}
         <div id="loadingState" class="flex flex-col items-center justify-center py-16">
-            <i class="fa-solid fa-circle-notch animate-spin text-3xl text-[#157cc1]"></i>
+            <i class="fa-solid fa-circle-notch animate-spin text-3xl text-brand-blue"></i>
             <p class="mt-3 text-sm text-slate-500">Loading admin users...</p>
         </div>
 
@@ -85,7 +85,7 @@
             <i class="fa-solid fa-user-shield text-4xl text-slate-300"></i>
             <p class="mt-3 text-sm font-medium text-slate-500">No admin users found</p>
             <button id="emptyAddBtn" type="button"
-                class="mt-4 hidden items-center gap-2 rounded-lg bg-[#157cc1] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1066a1]">
+                class="mt-4 hidden items-center gap-2 rounded-lg bg-brand-blue px-4 py-2 text-xs font-semibold text-white hover:bg-brand-hover">
                 <i class="fa-solid fa-plus"></i> Add Your First Admin
             </button>
         </div>
@@ -94,7 +94,7 @@
             <i class="fa-solid fa-triangle-exclamation text-4xl text-red-300"></i>
             <p id="errorMsg" class="mt-3 text-sm font-medium text-red-600"></p>
             <button id="retryBtn" type="button"
-                class="mt-4 flex items-center gap-2 rounded-lg bg-[#157cc1] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1066a1]">
+                class="mt-4 flex items-center gap-2 rounded-lg bg-brand-blue px-4 py-2 text-xs font-semibold text-white hover:bg-brand-hover">
                 <i class="fa-solid fa-rotate"></i> Try Again
             </button>
         </div>
@@ -161,7 +161,7 @@
                     <label for="formName" class="mb-1 block text-sm font-semibold text-slate-700">Name <span
                             class="text-red-500">*</span></label>
                     <input type="text" id="formName"
-                        class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-[#157cc1] focus:outline-none focus:ring-1 focus:ring-[#157cc1]"
+                        class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
                         placeholder="e.g. Jane Doe">
                     <p id="errorName" class="mt-1 hidden text-xs text-red-500"></p>
                 </div>
@@ -169,7 +169,7 @@
                     <label for="formEmail" class="mb-1 block text-sm font-semibold text-slate-700">Email <span
                             class="text-red-500">*</span></label>
                     <input type="email" id="formEmail"
-                        class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-[#157cc1] focus:outline-none focus:ring-1 focus:ring-[#157cc1]"
+                        class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
                         placeholder="e.g. jane@bct.com">
                     <p id="errorEmail" class="mt-1 hidden text-xs text-red-500"></p>
                 </div>
@@ -177,7 +177,7 @@
                     <label for="formRole" class="mb-1 block text-sm font-semibold text-slate-700">Role <span
                             class="text-red-500">*</span></label>
                     <select id="formRole"
-                        class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base focus:border-[#157cc1] focus:outline-none focus:ring-1 focus:ring-[#157cc1]">
+                        class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue">
                         <option value="admin">Admin</option>
                         <option value="superadmin">Superadmin</option>
                     </select>
@@ -188,10 +188,10 @@
                         <label for="formPassword" class="mb-1 block text-sm font-semibold text-slate-700">Password</label>
                         <div class="relative">
                             <input type="password" id="formPassword" autocomplete="new-password"
-                                class="w-full rounded-lg border border-slate-300 px-3 py-2.5 pr-10 text-base focus:border-[#157cc1] focus:outline-none focus:ring-1 focus:ring-[#157cc1]"
+                                class="w-full rounded-lg border border-slate-300 px-3 py-2.5 pr-10 text-base focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
                                 placeholder="At least 6 characters">
                             <button type="button" data-toggle-password="formPassword" aria-label="Show password"
-                                class="absolute inset-y-0 right-0 flex w-10 items-center justify-center text-slate-400 transition hover:text-[#157cc1] focus:outline-none">
+                                class="absolute inset-y-0 right-0 flex w-10 items-center justify-center text-slate-400 transition hover:text-brand-blue focus:outline-none">
                                 <i class="fa-solid fa-eye"></i>
                             </button>
                         </div>
@@ -203,10 +203,10 @@
                             Password</label>
                         <div class="relative">
                             <input type="password" id="formPasswordConfirm" autocomplete="new-password"
-                                class="w-full rounded-lg border border-slate-300 px-3 py-2.5 pr-10 text-base focus:border-[#157cc1] focus:outline-none focus:ring-1 focus:ring-[#157cc1]"
+                                class="w-full rounded-lg border border-slate-300 px-3 py-2.5 pr-10 text-base focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
                                 placeholder="Repeat the password">
                             <button type="button" data-toggle-password="formPasswordConfirm" aria-label="Show password"
-                                class="absolute inset-y-0 right-0 flex w-10 items-center justify-center text-slate-400 transition hover:text-[#157cc1] focus:outline-none">
+                                class="absolute inset-y-0 right-0 flex w-10 items-center justify-center text-slate-400 transition hover:text-brand-blue focus:outline-none">
                                 <i class="fa-solid fa-eye"></i>
                             </button>
                         </div>
@@ -219,7 +219,7 @@
                         Cancel
                     </button>
                     <button type="submit" id="adminSubmitBtn"
-                        class="flex items-center gap-2 rounded-lg bg-[#157cc1] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1066a1]">
+                        class="flex items-center gap-2 rounded-lg bg-brand-blue px-4 py-2 text-xs font-semibold text-white hover:bg-brand-hover">
                         <i id="adminSpinner" hidden class="fa-solid fa-circle-notch animate-spin"></i>
                         <span id="adminBtnText">Add Admin</span>
                     </button>
@@ -338,7 +338,7 @@
                         <tr class="hover:bg-slate-50">
                             <td class="px-4 py-3">
                                 <div class="flex items-center gap-3">
-                                    <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#157cc1]/10 text-xs font-bold text-[#157cc1]">${escapeHtml(initial)}</span>
+                                    <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-brand-blue/10 text-xs font-bold text-brand-blue">${escapeHtml(initial)}</span>
                                     <p class="truncate font-semibold text-slate-900">
                                         ${escapeHtml(a.name)}
                                         ${a.is_self ? '<span class="ml-1 rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-500">You</span>' : ''}
@@ -373,7 +373,7 @@
                         continue;
                     }
                     html += `<button type="button" data-page="${i}"
-                        class="size-8 rounded-lg text-xs font-semibold ${i === current_page ? 'bg-[#157cc1] text-white' : 'text-slate-600 hover:bg-slate-100'}">${i}</button>`;
+                        class="size-8 rounded-lg text-xs font-semibold ${i === current_page ? 'bg-brand-blue text-white' : 'text-slate-600 hover:bg-slate-100'}">${i}</button>`;
                 }
                 el.pageNumbers.innerHTML = html;
             }

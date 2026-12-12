@@ -8,7 +8,7 @@
     <div id="dashboard-section" data-admin-page class="space-y-6">
         {{-- Welcome banner --}}
         <div
-            class="rounded-xl border border-slate-200 bg-linear-to-r from-[#0b1526] to-[#157cc1] p-6 text-white shadow-sm">
+            class="rounded-xl border border-slate-200 bg-linear-to-r from-[#0b1526] to-brand-blue p-6 text-white shadow-sm">
             <h2 id="welcomeHeading" class="text-lg font-bold">Welcome back</h2>
             <p class="mt-1 text-sm text-blue-100">Here's what's happening with your site right now.</p>
         </div>
@@ -59,13 +59,13 @@
                 <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4">
                     <h2 class="text-sm font-bold text-slate-900">Recent Contact Queries</h2>
                     <a href="{{ route('admin.queries') }}"
-                        class="flex items-center gap-1.5 text-xs font-semibold text-[#157cc1] hover:underline">
+                        class="flex items-center gap-1.5 text-xs font-semibold text-brand-blue hover:underline">
                         View all <i class="fa-solid fa-arrow-right"></i>
                     </a>
                 </div>
                 <div id="recentQueries">
                     <div class="flex items-center justify-center py-10">
-                        <i class="fa-solid fa-circle-notch animate-spin text-xl text-[#157cc1]"></i>
+                        <i class="fa-solid fa-circle-notch animate-spin text-xl text-brand-blue"></i>
                     </div>
                 </div>
             </div>
@@ -75,13 +75,13 @@
                 <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4">
                     <h2 class="text-sm font-bold text-slate-900">Recent Portfolio</h2>
                     <a href="{{ route('admin.portfolio') }}"
-                        class="flex items-center gap-1.5 text-xs font-semibold text-[#157cc1] hover:underline">
+                        class="flex items-center gap-1.5 text-xs font-semibold text-brand-blue hover:underline">
                         Manage <i class="fa-solid fa-arrow-right"></i>
                     </a>
                 </div>
                 <div id="recentProjects">
                     <div class="flex items-center justify-center py-10">
-                        <i class="fa-solid fa-circle-notch animate-spin text-xl text-[#157cc1]"></i>
+                        <i class="fa-solid fa-circle-notch animate-spin text-xl text-brand-blue"></i>
                     </div>
                 </div>
             </div>

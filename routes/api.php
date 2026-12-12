@@ -46,11 +46,32 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('projects/{project}', [AdminController::class, 'projectUpdate'])->name('projects.update');
         Route::delete('projects/{project}', [AdminController::class, 'projectDestroy'])->middleware('superadmin')->name('projects.destroy');
 
+        Route::get('services/{service}', [AdminController::class, 'serviceShow'])->name('services.show');
+        Route::post('services', [AdminController::class, 'serviceStore'])->name('services.store');
+        Route::post('services/{service}', [AdminController::class, 'serviceUpdate'])->name('services.update');
+        Route::delete('services/{service}', [AdminController::class, 'serviceDestroy'])->middleware('superadmin')->name('services.destroy');
+
+        Route::get('case-studies/{caseStudy}', [AdminController::class, 'caseStudyShow'])->name('case-studies.show');
+        Route::post('case-studies', [AdminController::class, 'caseStudyStore'])->name('case-studies.store');
+        Route::post('case-studies/{caseStudy}', [AdminController::class, 'caseStudyUpdate'])->name('case-studies.update');
+        Route::delete('case-studies/{caseStudy}', [AdminController::class, 'caseStudyDestroy'])->middleware('superadmin')->name('case-studies.destroy');
+
         Route::get('categories/options', [AdminController::class, 'categoryOptions'])->name('categories.options');
         Route::post('categories', [AdminController::class, 'categoryStore'])->name('categories.store');
         Route::get('categories/{category}', [AdminController::class, 'categoryShow'])->name('categories.show');
         Route::post('categories/{category}', [AdminController::class, 'categoryUpdate'])->name('categories.update');
         Route::delete('categories/{category}', [AdminController::class, 'categoryDestroy'])->middleware('superadmin')->name('categories.destroy');
+
+        Route::get('project-categories/options', [AdminController::class, 'projectCategoryOptions'])->name('project-categories.options');
+        Route::get('project-categories/{projectCategory}', [AdminController::class, 'projectCategoryShow'])->name('project-categories.show');
+        Route::post('project-categories', [AdminController::class, 'projectCategoryStore'])->name('project-categories.store');
+        Route::post('project-categories/{projectCategory}', [AdminController::class, 'projectCategoryUpdate'])->name('project-categories.update');
+        Route::delete('project-categories/{projectCategory}', [AdminController::class, 'projectCategoryDestroy'])->middleware('superadmin')->name('project-categories.destroy');
+
+        Route::get('project-items/{projectItem}', [AdminController::class, 'projectItemShow'])->name('project-items.show');
+        Route::post('project-items', [AdminController::class, 'projectItemStore'])->name('project-items.store');
+        Route::post('project-items/{projectItem}', [AdminController::class, 'projectItemUpdate'])->name('project-items.update');
+        Route::delete('project-items/{projectItem}', [AdminController::class, 'projectItemDestroy'])->middleware('superadmin')->name('project-items.destroy');
 
         Route::get('team/{teamMember}', [AdminController::class, 'teamShow'])->name('team.show');
         Route::post('team', [AdminController::class, 'teamStore'])->name('team.store');

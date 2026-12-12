@@ -1,0 +1,69 @@
+@extends('layouts.app')
+
+@section('title', $project->title . ' - Projects - Bismillah Computer & Technology')
+@section('description', \Illuminate\Support\Str::limit(strip_tags((string) $project->description), 150) ?: $project->title)
+
+@section('content')
+
+    @include('partials.page-hero', ['pageTitle' => $project->title, 'eyebrow' => $category->title])
+
+    <section class="py-20 bg-white">
+        <div class="max-w-365 mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal reveal-fade-up mb-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <a href="{{ route('pages.project-category', $category->slug) }}"
+                    class="inline-flex items-center gap-2 text-sm font-semibold text-brand-blue hover:text-brand-hover transition-colors">
+                    <i class="fa-solid fa-arrow-left text-xs"></i>
+                    Back to {{ $category->title }}
+                </a>
+                <span
+                    class="inline-flex w-fit items-center gap-2 rounded-full bg-brand-blue/10 px-4 py-2 text-xs font-bold uppercase tracking-wider text-brand-blue">
+                    <i class="fa-solid fa-tag text-[10px]"></i>
+                    {{ $category->title }}
+                </span>
+            </div>
+
+            <div class="reveal reveal-fade-up overflow-hidden rounded-2xl border border-brand-subtle-border bg-white shadow-sm">
+                @if ($project->image)
+                    <div class="relative max-h-[28rem] overflow-hidden bg-brand-light-bg">
+                        <img src="{{ asset($project->image) }}" alt="{{ $project->title }}"
+                            class="w-full object-cover" />
+                    </div>
+                @endif
+
+                <div class="p-7 sm:p-10">
+                    <h1 class="text-3xl md:text-4xl font-extrabold text-heading">{{ $project->title }}</h1>
+
+                    @if ($project->description)
+                        <div class="blog-content mt-6 text-body-muted leading-relaxed">
+                            {!! nl2br(e($project->description)) !!}
+                        </div>
+                    @else
+                        <p class="mt-4 text-body-muted">Detailed information about this project will be available soon.</p>
+                    @endif
+
+                    <div class="mt-8 flex flex-wrap items-center gap-4">
+                        @if ($project->url)
+                            <a href="{{ $project->url }}" target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center gap-2 rounded-full bg-brand-blue px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-hover">
+                                Visit Project
+                                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" class="shrink-0">
+                                    <path d="M15 3h6v6"></path>
+                                    <path d="M10 14 21 3"></path>
+                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                </svg>
+                            </a>
+                        @endif
+                        <a href="{{ route('pages.project-category', $category->slug) }}"
+                            class="inline-flex items-center gap-2 rounded-full border border-brand-subtle-border px-6 py-3 text-sm font-semibold text-heading transition-colors hover:border-brand-blue hover:text-brand-blue">
+                            <i class="fa-solid fa-arrow-left text-xs"></i>
+                            More in {{ $category->title }}
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+@endsection

@@ -24,6 +24,10 @@ class DatabaseSeeder extends Seeder
 
         $this->call(CategorySeeder::class);
         $this->call(ProjectSeeder::class);
+        $this->call(ProjectCategorySeeder::class);
+        $this->call(ProjectItemSeeder::class);
+        $this->call(ServiceSeeder::class);
+        $this->call(CaseStudySeeder::class);
         $this->call(TeamMemberSeeder::class);
         $this->call(HeroSlideSeeder::class);
         $this->call(MarqueeItemSeeder::class);

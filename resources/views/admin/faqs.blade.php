@@ -59,7 +59,7 @@
                     <i class="fa-solid fa-rotate"></i> Refresh
                 </button>
                 <button id="addFaqBtn" type="button"
-                    class="flex items-center gap-2 rounded-lg bg-[#157cc1] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#1066a1]">
+                    class="flex items-center gap-2 rounded-lg bg-brand-blue px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-hover">
                     <i class="fa-solid fa-plus"></i> Add FAQ
                 </button>
             </div>
@@ -67,7 +67,7 @@
 
         {{-- Loading state --}}
         <div id="loadingState" class="flex flex-col items-center justify-center py-16">
-            <i class="fa-solid fa-circle-notch animate-spin text-3xl text-[#157cc1]"></i>
+            <i class="fa-solid fa-circle-notch animate-spin text-3xl text-brand-blue"></i>
             <p class="mt-3 text-sm text-slate-500">Loading FAQs...</p>
         </div>
 
@@ -76,7 +76,7 @@
             <i class="fa-solid fa-circle-question text-4xl text-slate-300"></i>
             <p class="mt-3 text-sm font-medium text-slate-500">No FAQs added yet</p>
             <button id="emptyAddBtn" type="button"
-                class="mt-4 flex items-center gap-2 rounded-lg bg-[#157cc1] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1066a1]">
+                class="mt-4 flex items-center gap-2 rounded-lg bg-brand-blue px-4 py-2 text-xs font-semibold text-white hover:bg-brand-hover">
                 <i class="fa-solid fa-plus"></i> Add Your First FAQ
             </button>
         </div>
@@ -85,7 +85,7 @@
             <i class="fa-solid fa-triangle-exclamation text-4xl text-red-300"></i>
             <p id="errorMsg" class="mt-3 text-sm font-medium text-red-600"></p>
             <button id="retryBtn" type="button"
-                class="mt-4 flex items-center gap-2 rounded-lg bg-[#157cc1] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1066a1]">
+                class="mt-4 flex items-center gap-2 rounded-lg bg-brand-blue px-4 py-2 text-xs font-semibold text-white hover:bg-brand-hover">
                 <i class="fa-solid fa-rotate"></i> Try Again
             </button>
         </div>
@@ -148,21 +148,21 @@
                 <div>
                     <label for="formQuestion" class="mb-1 block text-sm font-semibold text-slate-700">Question <span class="text-red-500">*</span></label>
                     <input type="text" id="formQuestion"
-                        class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-[#157cc1] focus:outline-none focus:ring-1 focus:ring-[#157cc1]"
+                        class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
                         placeholder="e.g. How can IT solutions benefit my business?">
                     <p id="errorQuestion" class="mt-1 hidden text-xs text-red-500"></p>
                 </div>
                 <div>
                     <label for="formAnswer" class="mb-1 block text-sm font-semibold text-slate-700">Answer <span class="text-red-500">*</span></label>
                     <textarea id="formAnswer" rows="5"
-                        class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-[#157cc1] focus:outline-none focus:ring-1 focus:ring-[#157cc1]"
+                        class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
                         placeholder="Type the answer. HTML is supported."></textarea>
                     <p id="errorAnswer" class="mt-1 hidden text-xs text-red-500"></p>
                 </div>
                 <div>
                     <label for="formSortOrder" class="mb-1 block text-sm font-semibold text-slate-700">Sort Order</label>
                     <input type="number" id="formSortOrder" min="1"
-                        class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-[#157cc1] focus:outline-none focus:ring-1 focus:ring-[#157cc1]"
+                        class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
                         placeholder="e.g. 1">
                     <p id="errorSortOrder" class="mt-1 hidden text-xs text-red-500"></p>
                 </div>
@@ -172,7 +172,7 @@
                         Cancel
                     </button>
                     <button type="submit" id="faqSubmitBtn"
-                        class="flex items-center gap-2 rounded-lg bg-[#157cc1] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1066a1]">
+                        class="flex items-center gap-2 rounded-lg bg-brand-blue px-4 py-2 text-xs font-semibold text-white hover:bg-brand-hover">
                         <i id="faqSpinner" hidden class="fa-solid fa-circle-notch animate-spin"></i>
                         <span id="faqBtnText">Save FAQ</span>
                     </button>
@@ -275,7 +275,7 @@
                         continue;
                     }
                     html += `<button type="button" data-page="${i}"
-                        class="size-8 rounded-lg text-xs font-semibold ${i === current_page ? 'bg-[#157cc1] text-white' : 'text-slate-600 hover:bg-slate-100'}">${i}</button>`;
+                        class="size-8 rounded-lg text-xs font-semibold ${i === current_page ? 'bg-brand-blue text-white' : 'text-slate-600 hover:bg-slate-100'}">${i}</button>`;
                 }
                 el.pageNumbers.innerHTML = html;
             }

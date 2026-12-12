@@ -47,7 +47,7 @@
                         <i class="fa-solid fa-rotate"></i> Refresh
                     </button>
                     <button id="addMemberBtn" type="button"
-                        class="flex items-center gap-2 rounded-lg bg-[#157cc1] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#1066a1]">
+                        class="flex items-center gap-2 rounded-lg bg-brand-blue px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-hover">
                         <i class="fa-solid fa-plus"></i> Add Member
                     </button>
                 </div>
@@ -55,7 +55,7 @@
 
             {{-- Loading state --}}
             <div id="loadingState" class="flex flex-col items-center justify-center py-16">
-                <i class="fa-solid fa-circle-notch animate-spin text-3xl text-[#157cc1]"></i>
+                <i class="fa-solid fa-circle-notch animate-spin text-3xl text-brand-blue"></i>
                 <p class="mt-3 text-sm text-slate-500">Loading team members...</p>
             </div>
 
@@ -64,7 +64,7 @@
                 <i class="fa-solid fa-users text-4xl text-slate-300"></i>
                 <p class="mt-3 text-sm font-medium text-slate-500">No team members added yet</p>
                 <button id="emptyAddBtn" type="button"
-                    class="mt-4 rounded-lg bg-[#157cc1] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1066a1]">
+                    class="mt-4 rounded-lg bg-brand-blue px-4 py-2 text-xs font-semibold text-white hover:bg-brand-hover">
                     <i class="fa-solid fa-plus mr-1"></i> Add Your First Member
                 </button>
             </div>
@@ -74,7 +74,7 @@
                 <i class="fa-solid fa-triangle-exclamation text-4xl text-red-300"></i>
                 <p id="errorMsg" class="mt-3 text-sm text-red-600"></p>
                 <button id="retryBtn" type="button"
-                    class="mt-4 rounded-lg bg-[#157cc1] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1066a1]">
+                    class="mt-4 rounded-lg bg-brand-blue px-4 py-2 text-xs font-semibold text-white hover:bg-brand-hover">
                     Try Again
                 </button>
             </div>
@@ -133,35 +133,35 @@
                         <div>
                             <label for="formName" class="mb-1 block text-sm font-semibold text-slate-700">Name <span class="text-red-500">*</span></label>
                             <input type="text" id="formName"
-                                class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-[#157cc1] focus:outline-none focus:ring-1 focus:ring-[#157cc1]"
+                                class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
                                 placeholder="e.g. Tamzid Hasan">
                             <p id="errorName" class="mt-1 hidden text-xs text-red-500"></p>
                         </div>
                         <div>
                             <label for="formRole" class="mb-1 block text-sm font-semibold text-slate-700">Role <span class="text-red-500">*</span></label>
                             <input type="text" id="formRole"
-                                class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-[#157cc1] focus:outline-none focus:ring-1 focus:ring-[#157cc1]"
+                                class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
                                 placeholder="e.g. IT Consultant">
                             <p id="errorRole" class="mt-1 hidden text-xs text-red-500"></p>
                         </div>
                         <div>
                             <label for="formLabel" class="mb-1 block text-sm font-semibold text-slate-700">Label <span class="text-red-500">*</span></label>
                             <input type="text" id="formLabel"
-                                class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-[#157cc1] focus:outline-none focus:ring-1 focus:ring-[#157cc1]"
+                                class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
                                 placeholder="e.g. Consultant">
                             <p id="errorLabel" class="mt-1 hidden text-xs text-red-500"></p>
                         </div>
                         <div>
                             <label for="formSortOrder" class="mb-1 block text-sm font-semibold text-slate-700">Sort Order</label>
                             <input type="number" id="formSortOrder" min="1"
-                                class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-[#157cc1] focus:outline-none focus:ring-1 focus:ring-[#157cc1]"
+                                class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
                                 placeholder="e.g. 1">
                             <p id="errorSortOrder" class="mt-1 hidden text-xs text-red-500"></p>
                         </div>
                         <div>
                             <label for="formImage" class="mb-1 block text-sm font-semibold text-slate-700">Photo <span id="imageRequired" class="text-red-500">*</span></label>
                             <input type="file" id="formImage" accept="image/png,image/jpeg,image/jpg,image/webp,image/jfif"
-                                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-[#157cc1] file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-[#1066a1]">
+                                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-brand-blue file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-brand-hover">
                             <p id="errorImage" class="mt-1 hidden text-xs text-red-500"></p>
                             <div id="imagePreview" class="mt-3 hidden">
                                 <img id="previewImg" src="" alt="Preview"
@@ -174,28 +174,28 @@
                             <div>
                                 <label for="formFacebook" class="mb-1 block text-sm font-medium text-slate-600">Facebook</label>
                                 <input type="url" id="formFacebook"
-                                    class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-[#157cc1] focus:outline-none focus:ring-1 focus:ring-[#157cc1]"
+                                    class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
                                     placeholder="https://facebook.com/...">
                                 <p id="errorFacebook" class="mt-1 hidden text-xs text-red-500"></p>
                             </div>
                             <div>
                                 <label for="formInstagram" class="mb-1 block text-sm font-medium text-slate-600">Instagram</label>
                                 <input type="url" id="formInstagram"
-                                    class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-[#157cc1] focus:outline-none focus:ring-1 focus:ring-[#157cc1]"
+                                    class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
                                     placeholder="https://instagram.com/...">
                                 <p id="errorInstagram" class="mt-1 hidden text-xs text-red-500"></p>
                             </div>
                             <div>
                                 <label for="formLinkedin" class="mb-1 block text-sm font-medium text-slate-600">LinkedIn</label>
                                 <input type="url" id="formLinkedin"
-                                    class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-[#157cc1] focus:outline-none focus:ring-1 focus:ring-[#157cc1]"
+                                    class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
                                     placeholder="https://linkedin.com/in/...">
                                 <p id="errorLinkedin" class="mt-1 hidden text-xs text-red-500"></p>
                             </div>
                             <div>
                                 <label for="formX" class="mb-1 block text-sm font-medium text-slate-600">X (Twitter)</label>
                                 <input type="url" id="formX"
-                                    class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-[#157cc1] focus:outline-none focus:ring-1 focus:ring-[#157cc1]"
+                                    class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
                                     placeholder="https://x.com/...">
                                 <p id="errorX" class="mt-1 hidden text-xs text-red-500"></p>
                             </div>
@@ -208,7 +208,7 @@
                         Cancel
                     </button>
                     <button type="submit" id="formSubmitBtn"
-                        class="flex items-center gap-2 rounded-lg bg-[#157cc1] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1066a1]">
+                        class="flex items-center gap-2 rounded-lg bg-brand-blue px-4 py-2 text-xs font-semibold text-white hover:bg-brand-hover">
                         <i id="formSpinner" hidden class="fa-solid fa-circle-notch"></i>
                         <span id="formBtnText">Save Member</span>
                     </button>
@@ -487,7 +487,7 @@
             Object.keys(fieldEls).forEach((key) => {
                 const input = fieldEls[key];
                 input.classList.remove("border-red-400", "focus:border-red-400", "focus:ring-red-400");
-                input.classList.add("border-slate-300", "focus:border-[#157cc1]", "focus:ring-[#157cc1]");
+                input.classList.add("border-slate-300", "focus:border-brand-blue", "focus:ring-brand-blue");
             });
         }
 
@@ -529,13 +529,13 @@
                 el.textContent = validationSchema[key].required;
                 show(el);
                 input.classList.add("border-red-400", "focus:border-red-400", "focus:ring-red-400");
-                input.classList.remove("border-slate-300", "focus:border-[#157cc1]", "focus:ring-[#157cc1]");
+                input.classList.remove("border-slate-300", "focus:border-brand-blue", "focus:ring-brand-blue");
                 return false;
             }
             el.textContent = "";
             hide(el);
             input.classList.remove("border-red-400", "focus:border-red-400", "focus:ring-red-400");
-            input.classList.add("border-slate-300", "focus:border-[#157cc1]", "focus:ring-[#157cc1]");
+            input.classList.add("border-slate-300", "focus:border-brand-blue", "focus:ring-brand-blue");
             return true;
         }
 

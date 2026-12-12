@@ -47,7 +47,7 @@
                         <i class="fa-solid fa-rotate"></i> Refresh
                     </button>
                     <select id="filterStatus"
-                        class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 focus:border-[#157cc1] focus:outline-none">
+                        class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 focus:border-brand-blue focus:outline-none">
                         <option value="all">All</option>
                         <option value="unread">Unread</option>
                         <option value="read">Read</option>
@@ -57,7 +57,7 @@
 
             {{-- Loading state --}}
             <div id="loadingState" class="flex flex-col items-center justify-center py-16">
-                <i class="fa-solid fa-circle-notch animate-spin text-3xl text-[#157cc1]"></i>
+                <i class="fa-solid fa-circle-notch animate-spin text-3xl text-brand-blue"></i>
                 <p class="mt-3 text-sm text-slate-500">Loading queries...</p>
             </div>
 
@@ -72,7 +72,7 @@
                 <i class="fa-solid fa-triangle-exclamation text-4xl text-red-300"></i>
                 <p id="errorMsg" class="mt-3 text-sm text-red-600"></p>
                 <button id="retryBtn" type="button"
-                    class="mt-4 rounded-lg bg-[#157cc1] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1066a1]">
+                    class="mt-4 rounded-lg bg-brand-blue px-4 py-2 text-xs font-semibold text-white hover:bg-brand-hover">
                     Try Again
                 </button>
             </div>
@@ -152,7 +152,7 @@
                 </div>
                 <div>
                     <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Email</p>
-                    <a id="modalEmail" href="#" class="mt-1 block text-sm font-medium text-[#157cc1] hover:underline"></a>
+                    <a id="modalEmail" href="#" class="mt-1 block text-sm font-medium text-brand-blue hover:underline"></a>
                 </div>
                 <div>
                     <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Subject</p>
@@ -169,7 +169,7 @@
                     Mark as unread
                 </button>
                 <button type="button" data-close-modal
-                    class="rounded-lg bg-[#157cc1] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1066a1]">
+                    class="rounded-lg bg-brand-blue px-4 py-2 text-xs font-semibold text-white hover:bg-brand-hover">
                     Close
                 </button>
             </div>
