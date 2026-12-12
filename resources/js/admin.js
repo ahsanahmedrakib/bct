@@ -286,22 +286,31 @@
             authSkeleton.classList.add("pointer-events-none", "opacity-0");
             setTimeout(() => authSkeleton.remove(), 220);
         };
+        const applyAdminSession = (admin) => {
+            window.BctAdminUser = admin || null;
+            document.documentElement.dataset.adminRole =
+                admin && admin.role === "superadmin" ? "superadmin" : "admin";
+        };
+        const fetchSession = async () => {
+            const res = await fetch("/api/admin/session", {
+                headers: {
+                    Accept: "application/json",
+                    Authorization: "Bearer " + token(),
+                },
+            });
+            const data = await res.json().catch(() => ({}));
+            return { res, data };
+        };
         const verifyAdminSession = async () => {
             try {
-                const res = await fetch("/api/admin/session", {
-                    headers: {
-                        Accept: "application/json",
-                        Authorization: "Bearer " + token(),
-                    },
-                });
-                const data = await res.json().catch(() => ({}));
-
-                if (res.ok && data.success) {
-                    revealAdminPage();
-                    return;
-                }
+                let { res, data } = await fetchSession();
 
                 if (res.status === 401 && (await refreshToken())) {
+                    ({ res, data } = await fetchSession());
+                }
+
+                if (res.ok && data.success) {
+                    applyAdminSession(data.admin);
                     revealAdminPage();
                     return;
                 }

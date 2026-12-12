@@ -25,6 +25,13 @@
 
     @vite(['resources/css/app.css', 'resources/js/admin.js'])
     @stack('styles')
+
+    <style>
+        /* Regular admins can add, update and view, but never delete. */
+        html[data-admin-role="admin"] [data-action="delete"] {
+            display: none !important;
+        }
+    </style>
 </head>
 
 <body class="h-full bg-slate-100 text-slate-900">
@@ -169,6 +176,14 @@
                     Blogs
                 </a>
 
+                <p class="mt-4 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Administration</p>
+                <a href="{{ route('admin.admin-users') }}"
+                    class="mt-1 ml-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium {{ request()->routeIs('admin.admin-users') ? 'bg-brand-blue text-white' : 'text-slate-200 hover:bg-white/10' }}"
+                    data-smooth>
+                    <i class="fa-solid fa-user-shield w-5 text-center {{ request()->routeIs('admin.admin-users') ? 'text-white' : 'text-brand-blue' }}"></i>
+                    Admin Users
+                </a>
+
                 <p class="mt-4 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Inbox</p>
                 <a href="{{ route('admin.queries') }}"
                     class="mt-1 ml-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium {{ request()->routeIs('admin.queries') ? 'bg-brand-blue text-white' : 'text-slate-200 hover:bg-white/10' }}"
@@ -213,6 +228,11 @@
                         </button>
                         <div id="adminUserMenu"
                             class="absolute right-0 mt-2 hidden w-44 overflow-hidden rounded-lg border border-slate-200 bg-white py-1 shadow-lg">
+                            <a href="{{ route('admin.admin-users') }}"
+                                class="flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">
+                                <i class="fa-solid fa-user-pen"></i>
+                                My Profile
+                            </a>
                             <a href="{{ route('admin.login') }}" onclick="event.preventDefault(); window.AdminLogout();"
                                 class="flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-red-600 hover:bg-red-50">
                                 <i class="fa-solid fa-arrow-right-from-bracket"></i>

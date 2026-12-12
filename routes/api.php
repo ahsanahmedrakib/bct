@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AdminAuthController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\AdminUserController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -26,84 +27,90 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('session', [AdminAuthController::class, 'session'])->name('session');
         Route::post('logout', [AdminAuthController::class, 'logout'])->name('logout');
 
+        Route::get('admin-users', [AdminUserController::class, 'index'])->name('admin-users.index');
+        Route::get('admin-users/{admin}', [AdminUserController::class, 'show'])->name('admin-users.show');
+        Route::post('admin-users', [AdminUserController::class, 'store'])->name('admin-users.store');
+        Route::post('admin-users/{admin}', [AdminUserController::class, 'update'])->name('admin-users.update');
+        Route::delete('admin-users/{admin}', [AdminUserController::class, 'destroy'])->middleware('superadmin')->name('admin-users.destroy');
+
         Route::get('dashboard', [AdminController::class, 'dashboard'])->name('dashboard');
         Route::post('reorder', [AdminController::class, 'reorder'])->name('reorder');
         Route::get('messages', [AdminController::class, 'index'])->name('messages');
         Route::get('messages/{message}', [AdminController::class, 'show'])->name('messages.show');
         Route::patch('messages/{message}/read', [AdminController::class, 'markRead'])->name('messages.read');
         Route::patch('messages/{message}/unread', [AdminController::class, 'markUnread'])->name('messages.unread');
-        Route::delete('messages/{message}', [AdminController::class, 'destroy'])->name('messages.destroy');
+        Route::delete('messages/{message}', [AdminController::class, 'destroy'])->middleware('superadmin')->name('messages.destroy');
 
         Route::get('projects/{project}', [AdminController::class, 'projectShow'])->name('projects.show');
         Route::post('projects', [AdminController::class, 'projectStore'])->name('projects.store');
         Route::post('projects/{project}', [AdminController::class, 'projectUpdate'])->name('projects.update');
-        Route::delete('projects/{project}', [AdminController::class, 'projectDestroy'])->name('projects.destroy');
+        Route::delete('projects/{project}', [AdminController::class, 'projectDestroy'])->middleware('superadmin')->name('projects.destroy');
 
         Route::get('categories/options', [AdminController::class, 'categoryOptions'])->name('categories.options');
         Route::post('categories', [AdminController::class, 'categoryStore'])->name('categories.store');
         Route::get('categories/{category}', [AdminController::class, 'categoryShow'])->name('categories.show');
         Route::post('categories/{category}', [AdminController::class, 'categoryUpdate'])->name('categories.update');
-        Route::delete('categories/{category}', [AdminController::class, 'categoryDestroy'])->name('categories.destroy');
+        Route::delete('categories/{category}', [AdminController::class, 'categoryDestroy'])->middleware('superadmin')->name('categories.destroy');
 
         Route::get('team/{teamMember}', [AdminController::class, 'teamShow'])->name('team.show');
         Route::post('team', [AdminController::class, 'teamStore'])->name('team.store');
         Route::post('team/{teamMember}', [AdminController::class, 'teamUpdate'])->name('team.update');
-        Route::delete('team/{teamMember}', [AdminController::class, 'teamDestroy'])->name('team.destroy');
+        Route::delete('team/{teamMember}', [AdminController::class, 'teamDestroy'])->middleware('superadmin')->name('team.destroy');
 
         Route::get('hero-slides/{heroSlide}', [AdminController::class, 'heroSlideShow'])->name('hero-slides.show');
         Route::post('hero-slides', [AdminController::class, 'heroSlideStore'])->name('hero-slides.store');
         Route::post('hero-slides/{heroSlide}', [AdminController::class, 'heroSlideUpdate'])->name('hero-slides.update');
-        Route::delete('hero-slides/{heroSlide}', [AdminController::class, 'heroSlideDestroy'])->name('hero-slides.destroy');
+        Route::delete('hero-slides/{heroSlide}', [AdminController::class, 'heroSlideDestroy'])->middleware('superadmin')->name('hero-slides.destroy');
 
         Route::get('gallery/{galleryImage}', [AdminController::class, 'galleryShow'])->name('gallery.show');
         Route::post('gallery', [AdminController::class, 'galleryStore'])->name('gallery.store');
         Route::post('gallery/{galleryImage}', [AdminController::class, 'galleryUpdate'])->name('gallery.update');
-        Route::delete('gallery/{galleryImage}', [AdminController::class, 'galleryDestroy'])->name('gallery.destroy');
+        Route::delete('gallery/{galleryImage}', [AdminController::class, 'galleryDestroy'])->middleware('superadmin')->name('gallery.destroy');
 
         Route::get('blogs/{blogPost}', [AdminController::class, 'blogShow'])->name('blogs.show');
         Route::post('blogs', [AdminController::class, 'blogStore'])->name('blogs.store');
         Route::post('blogs/{blogPost}', [AdminController::class, 'blogUpdate'])->name('blogs.update');
-        Route::delete('blogs/{blogPost}', [AdminController::class, 'blogDestroy'])->name('blogs.destroy');
+        Route::delete('blogs/{blogPost}', [AdminController::class, 'blogDestroy'])->middleware('superadmin')->name('blogs.destroy');
 
         Route::get('pricing-plans/{pricingPlan}', [AdminController::class, 'pricingShow'])->name('pricing-plans.show');
         Route::post('pricing-plans', [AdminController::class, 'pricingStore'])->name('pricing-plans.store');
         Route::post('pricing-plans/{pricingPlan}', [AdminController::class, 'pricingUpdate'])->name('pricing-plans.update');
-        Route::delete('pricing-plans/{pricingPlan}', [AdminController::class, 'pricingDestroy'])->name('pricing-plans.destroy');
+        Route::delete('pricing-plans/{pricingPlan}', [AdminController::class, 'pricingDestroy'])->middleware('superadmin')->name('pricing-plans.destroy');
 
         Route::get('hosting-plans/{hostingPlan}', [AdminController::class, 'hostingPlanShow'])->name('hosting-plans.show');
         Route::post('hosting-plans', [AdminController::class, 'hostingPlanStore'])->name('hosting-plans.store');
         Route::post('hosting-plans/{hostingPlan}', [AdminController::class, 'hostingPlanUpdate'])->name('hosting-plans.update');
-        Route::delete('hosting-plans/{hostingPlan}', [AdminController::class, 'hostingPlanDestroy'])->name('hosting-plans.destroy');
+        Route::delete('hosting-plans/{hostingPlan}', [AdminController::class, 'hostingPlanDestroy'])->middleware('superadmin')->name('hosting-plans.destroy');
 
         Route::get('domain-plans/{domainPlan}', [AdminController::class, 'domainPlanShow'])->name('domain-plans.show');
         Route::post('domain-plans', [AdminController::class, 'domainPlanStore'])->name('domain-plans.store');
         Route::post('domain-plans/{domainPlan}', [AdminController::class, 'domainPlanUpdate'])->name('domain-plans.update');
-        Route::delete('domain-plans/{domainPlan}', [AdminController::class, 'domainPlanDestroy'])->name('domain-plans.destroy');
+        Route::delete('domain-plans/{domainPlan}', [AdminController::class, 'domainPlanDestroy'])->middleware('superadmin')->name('domain-plans.destroy');
 
         Route::post('footer', [AdminController::class, 'footerUpdate'])->name('footer.update');
         Route::post('footer/navigation/{footerLink}', [AdminController::class, 'footerNavigationToggle'])->name('footer.navigation.toggle');
         Route::post('footer/links', [AdminController::class, 'footerLinkStore'])->name('footer.links.store');
         Route::post('footer/links/{footerLink}', [AdminController::class, 'footerLinkUpdate'])->name('footer.links.update');
-        Route::delete('footer/links/{footerLink}', [AdminController::class, 'footerLinkDestroy'])->name('footer.links.destroy');
+        Route::delete('footer/links/{footerLink}', [AdminController::class, 'footerLinkDestroy'])->middleware('superadmin')->name('footer.links.destroy');
 
         Route::get('locations/{location}', [AdminController::class, 'locationShow'])->name('locations.show');
         Route::post('locations', [AdminController::class, 'locationStore'])->name('locations.store');
         Route::post('locations/{location}', [AdminController::class, 'locationUpdate'])->name('locations.update');
-        Route::delete('locations/{location}', [AdminController::class, 'locationDestroy'])->name('locations.destroy');
+        Route::delete('locations/{location}', [AdminController::class, 'locationDestroy'])->middleware('superadmin')->name('locations.destroy');
 
         Route::get('faqs/{faq}', [AdminController::class, 'faqShow'])->name('faqs.show');
         Route::post('faqs', [AdminController::class, 'faqStore'])->name('faqs.store');
         Route::post('faqs/{faq}', [AdminController::class, 'faqUpdate'])->name('faqs.update');
-        Route::delete('faqs/{faq}', [AdminController::class, 'faqDestroy'])->name('faqs.destroy');
+        Route::delete('faqs/{faq}', [AdminController::class, 'faqDestroy'])->middleware('superadmin')->name('faqs.destroy');
 
         Route::get('testimonials/{testimonial}', [AdminController::class, 'testimonialShow'])->name('testimonials.show');
         Route::post('testimonials', [AdminController::class, 'testimonialStore'])->name('testimonials.store');
         Route::post('testimonials/{testimonial}', [AdminController::class, 'testimonialUpdate'])->name('testimonials.update');
-        Route::delete('testimonials/{testimonial}', [AdminController::class, 'testimonialDestroy'])->name('testimonials.destroy');
+        Route::delete('testimonials/{testimonial}', [AdminController::class, 'testimonialDestroy'])->middleware('superadmin')->name('testimonials.destroy');
 
         Route::get('marquee/{marqueeItem}', [AdminController::class, 'marqueeShow'])->name('marquee.show');
         Route::post('marquee', [AdminController::class, 'marqueeStore'])->name('marquee.store');
         Route::post('marquee/{marqueeItem}', [AdminController::class, 'marqueeUpdate'])->name('marquee.update');
-        Route::delete('marquee/{marqueeItem}', [AdminController::class, 'marqueeDestroy'])->name('marquee.destroy');
+        Route::delete('marquee/{marqueeItem}', [AdminController::class, 'marqueeDestroy'])->middleware('superadmin')->name('marquee.destroy');
     });
 });

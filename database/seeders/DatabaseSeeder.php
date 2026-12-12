@@ -19,6 +19,7 @@ class DatabaseSeeder extends Seeder
             'name' => 'Admin',
             'email' => 'admin@bct.com',
             'password' => 'admin123',
+            'role' => 'superadmin',
         ]);
 
         $this->call(CategorySeeder::class);

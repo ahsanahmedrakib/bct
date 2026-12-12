@@ -42,6 +42,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/faqs', [App\Http\Controllers\AdminController::class, 'faqView'])->name('faqs');
     Route::get('/testimonials', [App\Http\Controllers\AdminController::class, 'testimonialView'])->name('testimonials');
     Route::get('/marquee', [App\Http\Controllers\AdminController::class, 'marqueeView'])->name('marquee');
+    Route::get('/admin-users', [App\Http\Controllers\AdminUserController::class, 'view'])->name('admin-users');
 });
 Route::get('/api/admin/projects', [App\Http\Controllers\AdminController::class, 'projectApiGateway']);
 Route::get('/api/admin/categories', [App\Http\Controllers\AdminController::class, 'categoryApiGateway']);
