@@ -275,7 +275,7 @@
             if (!state.data.length) { hide(gridWrap); show(emptyState); return; }
 
             grid.innerHTML = state.data.map(p => `
-                <div class="group rounded-xl border border-slate-200 bg-white overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                <div data-sort-id="${p.id}" class="group rounded-xl border border-slate-200 bg-white overflow-hidden shadow-sm hover:shadow-md transition-shadow">
                     <div class="relative h-44 overflow-hidden bg-slate-100">
                         <span class="absolute left-2 top-2 z-10 rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-semibold text-white">${escapeHtml(p.category_title || "—")}</span>
                         ${p.image
@@ -543,6 +543,14 @@
                     showToast(res.message, "error");
                 }
             }
+        });
+
+        document.addEventListener("DOMContentLoaded", () => {
+            window.BctAdminSortable?.(grid, {
+                resource: "project-items",
+                reload: loadProjects,
+                getOffset: () => (state.page - 1) * state.size,
+            });
         });
 
         loadCategories();

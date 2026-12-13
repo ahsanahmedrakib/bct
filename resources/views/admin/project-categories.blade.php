@@ -252,7 +252,7 @@
             if (!state.data.length) { hide(tableWrap); show(emptyState); return; }
 
             rows.innerHTML = state.data.map(c => `
-                <tr class="hover:bg-slate-50">
+                <tr data-sort-id="${c.id}" class="hover:bg-slate-50">
                     <td class="px-5 py-3">
                         <div class="flex items-center gap-3">
                             ${c.image
@@ -484,6 +484,14 @@
                     showToast(res.message, "error");
                 }
             }
+        });
+
+        document.addEventListener("DOMContentLoaded", () => {
+            window.BctAdminSortable?.(rows, {
+                resource: "project-categories",
+                reload: loadCategories,
+                getOffset: () => (state.page - 1) * state.size,
+            });
         });
 
         loadCategories();

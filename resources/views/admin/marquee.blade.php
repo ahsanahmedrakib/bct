@@ -63,7 +63,7 @@
         </div>
 
         {{-- Empty state --}}
-        <div id="emptyState" class="hidden flex-col items-center justify-center py-16">
+        <div id="emptyState" class="hidden flex flex-col items-center justify-center py-16">
             <i class="fa-solid fa-star text-4xl text-slate-300"></i>
             <p class="mt-3 text-sm font-medium text-slate-500">No marquee items added yet</p>
             <button id="emptyAddBtn" type="button"
@@ -72,7 +72,7 @@
             </button>
         </div>
 
-        <div id="errorState" class="hidden flex-col items-center justify-center py-16">
+        <div id="errorState" class="hidden flex flex-col items-center justify-center py-16">
             <i class="fa-solid fa-triangle-exclamation text-4xl text-red-300"></i>
             <p id="errorMsg" class="mt-3 text-sm font-medium text-red-600"></p>
             <button id="retryBtn" type="button"
@@ -353,15 +353,7 @@
                         const res = await api(`/marquee/${id}`, { method: 'DELETE' });
                         if (res && res.success) {
                             if (state.data.length === 1 && state.page > 1) state.page--;
-            document.addEventListener('DOMContentLoaded', () => {
-                window.BctAdminSortable?.(el.body, {
-                    resource: 'marquee',
-                    reload: load,
-                    getOffset: () => (state.page - 1) * state.size,
-                });
-            });
-
-            load();
+                            load();
                         }
                     } catch (err) { /* ignore */ }
                 }
@@ -410,6 +402,14 @@
                     el.spinner.hidden = true;
                     el.btnText.textContent = id ? 'Update Item' : 'Save Item';
                 }
+            });
+
+            document.addEventListener('DOMContentLoaded', () => {
+                window.BctAdminSortable?.(el.body, {
+                    resource: 'marquee',
+                    reload: load,
+                    getOffset: () => (state.page - 1) * state.size,
+                });
             });
 
             load();
