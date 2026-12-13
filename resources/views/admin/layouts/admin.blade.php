@@ -95,6 +95,12 @@
                     <i class="fa-solid fa-star w-5 text-center {{ request()->routeIs('admin.marquee') ? 'text-white' : 'text-brand-blue' }}"></i>
                     Marquee
                 </a>
+                <a href="{{ route('admin.testimonials') }}"
+                    class="mt-0.5 ml-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium {{ request()->routeIs('admin.testimonials') ? 'bg-brand-blue text-white' : 'text-slate-200 hover:bg-white/10' }}"
+                    data-smooth>
+                    <i class="fa-solid fa-quote-right w-5 text-center {{ request()->routeIs('admin.testimonials') ? 'text-white' : 'text-brand-blue' }}"></i>
+                    Testimonials
+                </a>
 
                 @php
                     $categoryNavActive = fn ($type) => request()->routeIs('admin.categories') && request()->query('type') === $type;
@@ -114,7 +120,7 @@
                     Portfolio
                 </a>
 
-                <p class="mt-4 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500">HOSTING</p>
+                <p class="mt-4 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500">DOMAIN AND HOSTING</p>
                 <a href="{{ route('admin.categories', ['type' => 'hosting']) }}"
                     class="mt-1 ml-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium {{ $categoryNavActive('hosting') ? 'bg-brand-blue text-white' : 'text-slate-200 hover:bg-white/10' }}"
                     data-smooth>
@@ -138,6 +144,14 @@
                     data-smooth>
                     <i class="fa-solid fa-globe w-5 text-center {{ request()->routeIs('admin.domain-plans') ? 'text-white' : 'text-brand-blue' }}"></i>
                     Domain Plans
+                </a>
+
+                <p class="mt-4 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500">INTERNET</p>
+                <a href="{{ route('admin.pricing-plans') }}"
+                    class="mt-1 ml-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium {{ request()->routeIs('admin.pricing-plans') ? 'bg-brand-blue text-white' : 'text-slate-200 hover:bg-white/10' }}"
+                    data-smooth>
+                    <i class="fa-solid fa-tags w-5 text-center {{ request()->routeIs('admin.pricing-plans') ? 'text-white' : 'text-brand-blue' }}"></i>
+                    Pricing Plans
                 </a>
 
                 <p class="mt-4 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500">PAGES</p>
@@ -203,23 +217,11 @@
                 </a>
 
                 <p class="mt-4 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Site</p>
-                <a href="{{ route('admin.pricing-plans') }}"
-                    class="mt-1 ml-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium {{ request()->routeIs('admin.pricing-plans') ? 'bg-brand-blue text-white' : 'text-slate-200 hover:bg-white/10' }}"
-                    data-smooth>
-                    <i class="fa-solid fa-tags w-5 text-center {{ request()->routeIs('admin.pricing-plans') ? 'text-white' : 'text-brand-blue' }}"></i>
-                    Pricing Plans
-                </a>
                 <a href="{{ route('admin.footer') }}"
-                    class="mt-0.5 ml-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium {{ request()->routeIs('admin.footer') ? 'bg-brand-blue text-white' : 'text-slate-200 hover:bg-white/10' }}"
+                    class="mt-1 ml-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium {{ request()->routeIs('admin.footer') ? 'bg-brand-blue text-white' : 'text-slate-200 hover:bg-white/10' }}"
                     data-smooth>
                     <i class="fa-solid fa-shoe-prints w-5 text-center {{ request()->routeIs('admin.footer') ? 'text-white' : 'text-brand-blue' }}"></i>
                     Footer
-                </a>
-                <a href="{{ route('admin.testimonials') }}"
-                    class="mt-0.5 ml-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium {{ request()->routeIs('admin.testimonials') ? 'bg-brand-blue text-white' : 'text-slate-200 hover:bg-white/10' }}"
-                    data-smooth>
-                    <i class="fa-solid fa-quote-right w-5 text-center {{ request()->routeIs('admin.testimonials') ? 'text-white' : 'text-brand-blue' }}"></i>
-                    Testimonials
                 </a>
 
 

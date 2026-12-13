@@ -150,7 +150,7 @@
                         <p id="errorSortOrder" class="mt-1 hidden text-xs text-red-500"></p>
                     </div>
                     <div>
-                        <label for="formImage" class="mb-1 block text-xs font-semibold text-slate-700">Image</label>
+                        <label for="formImage" class="mb-1 block text-xs font-semibold text-slate-700">Image <span id="imageRequired" class="text-red-500">*</span></label>
                         <input type="file" id="formImage" accept="image/png,image/jpeg,image/jpg,image/webp"
                             class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-brand-blue file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-brand-hover">
                         <p id="errorImage" class="mt-1 hidden text-xs text-red-500"></p>
@@ -333,6 +333,7 @@
         const formDescription = document.getElementById("formDescription");
         const formSortOrder = document.getElementById("formSortOrder");
         const formImage = document.getElementById("formImage");
+        const imageRequired = document.getElementById("imageRequired");
         const imagePreview = document.getElementById("imagePreview");
         const previewImg = document.getElementById("previewImg");
         const formSubmitBtn = document.getElementById("formSubmitBtn");
@@ -355,6 +356,7 @@
             formDescription.value = "";
             document.getElementById("modalTitle").textContent = editMode ? "Edit Service" : "Add Service";
             formBtnText.textContent = editMode ? "Update Service" : "Save Service";
+            imageRequired.style.display = editMode ? "none" : "inline";
 
             if (editMode && service) {
                 formId.value = service.id;

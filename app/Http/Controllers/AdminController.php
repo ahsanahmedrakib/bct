@@ -608,10 +608,11 @@ class AdminController extends Controller
         $validator = Validator::make($request->all(), [
             'title' => 'required|string|max:255',
             'description' => 'nullable|string',
-            'image' => 'nullable|image|mimes:png,jpg,jpeg,webp|max:5120',
+            'image' => 'required|image|mimes:png,jpg,jpeg,webp|max:5120',
             'sort_order' => 'nullable|integer|min:1',
         ], [
             'title.required' => 'Service title is required.',
+            'image.required' => 'Service image is required.',
             'image.image' => 'File must be an image.',
             'image.mimes' => 'Image must be PNG, JPG, JPEG, or WebP.',
             'image.max' => 'Image must not exceed 5MB.',
