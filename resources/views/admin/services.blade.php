@@ -58,7 +58,7 @@
             </div>
 
             {{-- Empty state --}}
-            <div id="emptyState" class="hidden flex flex-col items-center justify-center py-16">
+            <div id="emptyState" class="flex flex-col items-center justify-center py-16">
                 <i class="fa-solid fa-briefcase text-4xl text-slate-300"></i>
                 <p class="mt-3 text-sm font-medium text-slate-500">No services added yet</p>
                 <button id="emptyAddBtn" type="button"
@@ -68,7 +68,7 @@
             </div>
 
             {{-- Error state --}}
-            <div id="errorState" class="hidden flex flex-col items-center justify-center py-16">
+            <div id="errorState" class="flex flex-col items-center justify-center py-16">
                 <i class="fa-solid fa-triangle-exclamation text-4xl text-red-300"></i>
                 <p id="errorMsg" class="mt-3 text-sm text-red-600"></p>
                 <button id="retryBtn" type="button"

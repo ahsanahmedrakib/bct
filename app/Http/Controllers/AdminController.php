@@ -1746,7 +1746,7 @@ class AdminController extends Controller
      * top / center / bottom vertically and left / center / right horizontally
      * (e.g. "top-left", "center", "bottom-right"). Defaults to "center".
      */
-    private function cropHeroImage($file, string $position = 'center')
+    private function cropHeroImage(\Illuminate\Http\UploadedFile $file, string $position = 'center')
     {
         $width = 1048;
         $height = 950;
