@@ -34,6 +34,7 @@ class PageController extends Controller
                 'image' => $service->image,
                 'icon' => $service->icon,
                 'desc' => $service->description,
+                'link' => $service->link,
             ];
         })->toArray();
 

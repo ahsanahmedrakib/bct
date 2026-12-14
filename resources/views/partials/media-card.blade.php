@@ -3,12 +3,13 @@
     $kicker = $kicker ?? null;
     $url = $url ?? null;
     $tag = $url ? 'a' : 'div';
+    $imageSrc = $image ? (\Illuminate\Support\Str::startsWith($image, ['http://', 'https://', '//']) ? $image : asset($image)) : null;
 @endphp
 
 <{{ $tag }} @if ($url) href="{{ $url }}" @endif
     class="group relative block overflow-hidden rounded-2xl {{ $url ? 'cursor-pointer' : '' }}">
-    @if (!empty($image))
-        <img src="{{ asset($image) }}" alt="{{ $title }}"
+    @if (!empty($imageSrc))
+        <img src="{{ $imageSrc }}" alt="{{ $title }}"
             class="w-full h-72 object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy" />
     @else
         <div class="w-full h-72 bg-brand-light-bg flex items-center justify-center">

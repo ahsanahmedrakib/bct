@@ -35,6 +35,7 @@
                             'image' => $service['image'],
                             'title' => $service['title'],
                             'kicker' => 'Service',
+                            'url' => $service['link'] ?? null,
                         ])
                     @endforeach
                 </div>
