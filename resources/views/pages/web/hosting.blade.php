@@ -45,52 +45,67 @@
     </section> --}}
 
 
-    <x-domain-search />
+    <x-domain-search tall />
 
     {{-- ==================== DOMAIN PLANS ==================== --}}
-    <section class="bg-slate-50 py-16 lg:py-24">
-        <div class="reveal reveal-fade-up mx-auto max-w-365 px-6 lg:px-8" x-data="{ active: 'all' }">
-            <div class="mb-10 text-center">
+    <section class="relative overflow-hidden bg-slate-50 py-16 lg:py-24">
+        <div class="pointer-events-none absolute -top-20 right-0 size-72 rounded-full bg-blue-100/60 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-24 left-0 size-72 rounded-full bg-blue-200/30 blur-3xl"></div>
+
+        <div class="reveal reveal-fade-up relative mx-auto max-w-365 px-6 lg:px-8" x-data="{ active: 'all' }">
+            <div class="mb-12 text-center">
                 <span
-                    class="inline-block rounded-full bg-sky-100 px-4 py-1 text-xs font-bold uppercase tracking-wider text-sky-700">Domains</span>
-                <h2 class="mt-4 text-3xl font-bold text-blue-900">Domain Plans</h2>
-                <p class="mt-2 text-slate-600">Register your perfect domain from our range of extensions.</p>
+                    class="inline-flex items-center gap-2 rounded-full bg-blue-100 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-blue-700">
+                    <i class="fa-solid fa-globe text-[11px]"></i> Domains
+                </span>
+                <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-blue-900 sm:text-4xl">Reliable Domain Plans</h2>
+                <p class="mx-auto mt-3 max-w-xl text-slate-600">Register your perfect domain from our range of extensions,
+                    backed by reliable infrastructure and local support.</p>
             </div>
 
             @if ($domainCategories->count())
                 <div class="mb-12 flex flex-wrap items-center justify-center gap-3">
                     <button type="button" @click="active = 'all'"
-                        :class="active === 'all' ? 'bg-sky-600 text-white shadow-md' :
-                            'bg-white text-slate-700 hover:bg-sky-600 hover:text-white'"
+                        :class="active === 'all' ? 'bg-brand-blue text-white shadow-md' :
+                            'bg-brand-light-bg text-heading hover:bg-brand-blue hover:text-white'"
                         class="rounded-full px-6 py-2.5 text-sm font-semibold transition-all duration-300">All</button>
                     @foreach ($domainCategories as $category)
                         <button type="button" @click="active = '{{ $category->id }}'"
-                            :class="active === '{{ $category->id }}' ? 'bg-sky-600 text-white shadow-md' :
-                                'bg-white text-slate-700 hover:bg-sky-600 hover:text-white'"
+                            :class="active === '{{ $category->id }}' ? 'bg-brand-blue text-white shadow-md' :
+                                'bg-brand-light-bg text-heading hover:bg-brand-blue hover:text-white'"
                             class="rounded-full px-6 py-2.5 text-sm font-semibold transition-all duration-300">{{ $category->name }}</button>
                     @endforeach
                 </div>
             @endif
 
             @if ($domainPlans->count())
-                <div class="grid grid-cols-1 gap-8 md:grid-cols-3">
+                <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
                     @foreach ($domainPlans as $plan)
                         <div x-show="active === 'all' || active === '{{ $plan->category_id }}'"
                             x-transition:enter="transition ease-out duration-500"
                             x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
                             x-transition:leave="transition ease-in duration-300"
                             x-transition:leave-start="opacity-100 scale-100" x-transition:leave-end="opacity-0 scale-95"
-                            class="group relative flex h-full flex-col overflow-hidden rounded-2xl border-2 border-sky-100 bg-white p-7 shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-all hover:-translate-y-1 hover:border-sky-300 hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)]">
-                            <div class="absolute top-0 left-8 h-1 w-16 rounded-b-md bg-sky-500"></div>
+                            class="group relative flex h-full flex-col overflow-hidden rounded-3xl bg-white p-7 shadow-[0_12px_40px_-14px_rgba(21,124,193,0.25)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_26px_50px_-18px_rgba(21,124,193,0.45)] {{ $plan->featured ? 'ring-2 ring-inset ring-brand-blue' : 'ring-1 ring-inset ring-blue-100 hover:ring-blue-300' }}">
+                            {{-- Accent bar --}}
+                            <div class="absolute inset-x-0 top-0 z-10 h-1.5 bg-linear-to-r from-brand-blue via-brand-hover to-brand-active"></div>
+                            {{-- Soft hover glow --}}
+                            <div
+                                class="pointer-events-none absolute -right-10 -top-10 size-32 rounded-full bg-brand-blue/0 blur-2xl transition-all duration-300 group-hover:bg-brand-blue/20">
+                            </div>
+
 
                             @if ($plan->featured)
                                 <span
-                                    class="absolute top-4 right-4 rounded-full bg-amber-500 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white shadow">Popular</span>
+                                    class="absolute top-5 right-5 inline-flex items-center gap-1 rounded-full bg-amber-500 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white shadow-lg shadow-amber-500/30">
+                                    <i class="fa-solid fa-star text-[8px]"></i> Popular
+                                </span>
                             @endif
 
-                            <div class="mb-3 flex items-center gap-3">
-                                <span class="flex size-11 items-center justify-center rounded-xl bg-sky-50 text-sky-600">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22"
+                            <div class="relative mb-3 flex items-center gap-3">
+                                <span
+                                    class="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-linear-to-br from-brand-blue to-brand-active text-white shadow-lg shadow-brand-blue/25">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
                                         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
                                         stroke-linecap="round" stroke-linejoin="round">
                                         <circle cx="12" cy="12" r="10" />
@@ -102,39 +117,41 @@
                                     <h3 class="truncate text-xl font-bold text-slate-900">{{ $plan->name }}</h3>
                                     @if ($plan->category)
                                         <span
-                                            class="text-[11px] font-semibold uppercase tracking-wider text-sky-600">{{ $plan->category->name }}</span>
+                                            class="text-[11px] font-semibold uppercase tracking-wider text-brand-blue">{{ $plan->category->name }}</span>
                                     @endif
                                 </div>
                             </div>
 
                             @if ($plan->tagline)
-                                <p class="text-sm text-slate-500">{{ $plan->tagline }}</p>
+                                <p class="relative text-sm text-slate-500">{{ $plan->tagline }}</p>
                             @endif
 
-                            <div class="mt-4 mb-5 flex items-end gap-1">
+                            <div class="relative mt-4 mb-5 flex items-end gap-1">
                                 @if ($plan->price_prefix)
                                     <span
                                         class="pb-1.5 text-xs font-semibold uppercase tracking-wide text-slate-500">{{ $plan->price_prefix }}</span>
                                 @endif
                                 <span
-                                    class="bg-linear-to-r from-sky-600 to-blue-600 bg-clip-text text-4xl font-extrabold tracking-tight text-transparent">{{ $plan->price }}</span>
+                                    class="text-4xl font-extrabold tracking-tight text-transparent bg-clip-text bg-linear-to-r from-brand-blue to-brand-active">{{ $plan->price }}</span>
                                 @if ($plan->period)
                                     <span class="pb-1.5 text-sm font-medium text-slate-500">{{ $plan->period }}</span>
                                 @endif
                             </div>
 
-                            <div class="mb-5 h-px bg-linear-to-r from-sky-200 via-sky-100 to-transparent"></div>
+                            <div class="relative mb-5 h-px bg-linear-to-r from-blue-200 via-blue-100 to-transparent"></div>
 
                             @if (!empty($plan->features))
-                                <ul class="mb-7 flex-1 space-y-3">
+                                <ul class="relative mb-7 flex-1 space-y-3">
                                     @foreach ($plan->features as $feature)
                                         <li class="flex items-start">
-                                            <svg class="mr-2 mt-0.5 size-5 shrink-0 text-sky-500"
-                                                xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                                stroke-width="2" stroke="currentColor">
-                                                <path stroke-linecap="round" stroke-linejoin="round"
-                                                    d="M4.5 12.75l6 6 9-13.5" />
-                                            </svg>
+                                            <span
+                                                class="mr-2.5 mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-blue-100 text-brand-blue">
+                                                <svg class="size-3" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                                    viewBox="0 0 24 24" stroke-width="3" stroke="currentColor">
+                                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                                        d="M4.5 12.75l6 6 9-13.5" />
+                                                </svg>
+                                            </span>
                                             <span class="text-sm text-slate-600">{{ $feature }}</span>
                                         </li>
                                     @endforeach
@@ -142,19 +159,21 @@
                             @endif
 
                             <a href="{{ $plan->link ?: route('contact') }}" target="_blank" rel="noopener noreferrer"
-                                class="mt-auto block rounded-full bg-linear-to-r from-sky-600 to-blue-600 px-8 py-3 text-center text-sm font-semibold text-white shadow-lg shadow-sky-600/25 transition-all duration-300 hover:-translate-y-0.5 hover:from-blue-600 hover:to-sky-500 hover:shadow-xl">
+                                class="relative mt-auto flex items-center justify-center gap-2 rounded-full bg-linear-to-r from-brand-blue to-brand-hover px-8 py-3 text-center text-sm font-semibold text-white shadow-lg shadow-brand-blue/25 transition-all duration-300 hover:from-brand-hover hover:to-brand-active hover:-translate-y-0.5 hover:shadow-xl">
                                 Get Started
+                                <i
+                                    class="fa-solid fa-arrow-right text-[10px] transition-transform duration-300 group-hover:translate-x-1"></i>
                             </a>
                         </div>
                     @endforeach
                 </div>
             @else
                 <div
-                    class="flex flex-col items-center gap-3 rounded-2xl border-2 border-dashed border-sky-200 bg-white/60 px-8 py-16 text-center">
-                    <i class="fa-solid fa-globe text-4xl text-sky-300"></i>
-                    <p class="text-sm font-medium text-sky-400">Domain plans are being updated. Please check back soon.</p>
+                    class="flex flex-col items-center gap-3 rounded-3xl border-2 border-dashed border-blue-200 bg-blue-50/40 px-8 py-16 text-center">
+                    <i class="fa-solid fa-globe text-4xl text-blue-300"></i>
+                    <p class="text-sm font-medium text-blue-300">Domain plans are being updated. Please check back soon.</p>
                     <a href="{{ route('contact') }}"
-                        class="text-sm font-medium text-sky-600 transition-colors hover:text-sky-800">Contact us for a
+                        class="text-sm font-medium text-blue-600 transition-colors hover:text-blue-800">Contact us for a
                         custom quote</a>
                 </div>
             @endif
@@ -282,9 +301,20 @@
     </section>
 
     {{-- ==================== HOSTING PLANS ==================== --}}
-    <section class="py-16 lg:py-24 bg-white">
-        <div class="reveal reveal-fade-up max-w-365 mx-auto px-6 lg:px-8" x-data="{ active: 'all' }">
-            <h2 class="text-3xl text-center font-bold text-blue-900 mb-12">Hosting Plans</h2>
+    <section class="relative overflow-hidden py-16 lg:py-24 bg-white">
+        <div class="pointer-events-none absolute -top-20 left-1/2 size-72 -translate-x-1/2 rounded-full bg-blue-100/60 blur-3xl">
+        </div>
+
+        <div class="reveal reveal-fade-up relative max-w-365 mx-auto px-6 lg:px-8" x-data="{ active: 'all' }">
+            <div class="mb-12 text-center">
+                <span
+                    class="inline-flex items-center gap-2 rounded-full bg-blue-100 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-blue-700">
+                    <i class="fa-solid fa-server text-[11px]"></i> Hosting
+                </span>
+                <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-blue-900 sm:text-4xl">Reliable Hosting Plans</h2>
+                <p class="mx-auto mt-3 max-w-xl text-slate-600">Fast, secure and dependable hosting built on reliable
+                    infrastructure to keep your website online 24/7.</p>
+            </div>
 
             @if ($hostingCategories->count())
                 <div class="mb-12 flex flex-wrap items-center justify-center gap-3">
@@ -301,31 +331,54 @@
                 </div>
             @endif
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
                 @forelse ($hostingPlans as $plan)
                     <div x-show="active === 'all' || active === '{{ $plan->category_id }}'"
                         x-transition:enter="transition ease-out duration-500"
                         x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
                         x-transition:leave="transition ease-in duration-300"
                         x-transition:leave-start="opacity-100 scale-100" x-transition:leave-end="opacity-0 scale-95"
-                        class="group relative flex h-full flex-col overflow-hidden rounded-2xl border-2 bg-white p-7 shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-all border-blue-100 hover:border-blue-300 hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] hover:-translate-y-1">
-                        <div class="absolute top-0 left-8 w-16 h-1 bg-blue-600 rounded-b-md"></div>
+                        class="group relative flex h-full flex-col overflow-hidden rounded-3xl bg-white p-7 shadow-[0_12px_40px_-14px_rgba(21,124,193,0.25)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_26px_50px_-18px_rgba(21,124,193,0.45)] {{ $plan->featured ? 'ring-2 ring-inset ring-brand-blue' : 'ring-1 ring-inset ring-blue-100 hover:ring-blue-300' }}">
+                        {{-- Accent bar --}}
+                        <div class="absolute inset-x-0 top-0 z-10 h-1.5 bg-linear-to-r from-brand-blue via-brand-hover to-brand-active"></div>
+                        {{-- Soft hover glow --}}
+                        <div
+                            class="pointer-events-none absolute -right-10 -top-10 size-32 rounded-full bg-brand-blue/0 blur-2xl transition-all duration-300 group-hover:bg-brand-blue/20">
+                        </div>
 
                         @if ($plan->featured)
                             <span
-                                class="absolute top-4 right-4 rounded-full bg-amber-500 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white shadow">Popular</span>
+                                class="absolute top-5 right-5 inline-flex items-center gap-1 rounded-full bg-amber-500 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white shadow-lg shadow-amber-500/30">
+                                <i class="fa-solid fa-star text-[8px]"></i> Popular
+                            </span>
                         @endif
 
-                        <h3 class="text-xl font-bold text-slate-900">{{ $plan->name }}</h3>
-                        @if ($plan->category)
+                        <div class="relative mb-3 flex items-center gap-3">
                             <span
-                                class="mt-1 text-[11px] font-semibold uppercase tracking-wider text-blue-600">{{ $plan->category->name }}</span>
-                        @endif
+                                class="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-linear-to-br from-brand-blue to-brand-active text-white shadow-lg shadow-brand-blue/25">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <rect width="20" height="8" x="2" y="2" rx="2" ry="2" />
+                                    <rect width="20" height="8" x="2" y="14" rx="2" ry="2" />
+                                    <line x1="6" x2="6.01" y1="6" y2="6" />
+                                    <line x1="6" x2="6.01" y1="18" y2="18" />
+                                </svg>
+                            </span>
+                            <div class="min-w-0">
+                                <h3 class="truncate text-xl font-bold text-slate-900">{{ $plan->name }}</h3>
+                                @if ($plan->category)
+                                    <span
+                                        class="text-[11px] font-semibold uppercase tracking-wider text-brand-blue">{{ $plan->category->name }}</span>
+                                @endif
+                            </div>
+                        </div>
+
                         @if ($plan->tagline)
-                            <p class="mt-1 text-sm text-slate-500">{{ $plan->tagline }}</p>
+                            <p class="relative text-sm text-slate-500">{{ $plan->tagline }}</p>
                         @endif
 
-                        <div class="mt-4 mb-5 flex items-end gap-1">
+                        <div class="relative mt-4 mb-5 flex items-end gap-1">
                             @if ($plan->price_prefix)
                                 <span
                                     class="pb-1.5 text-xs font-semibold uppercase tracking-wide text-slate-500">{{ $plan->price_prefix }}</span>
@@ -337,18 +390,20 @@
                             @endif
                         </div>
 
-                        <div class="mb-5 h-px bg-linear-to-r from-blue-200 via-blue-100 to-transparent"></div>
+                        <div class="relative mb-5 h-px bg-linear-to-r from-blue-200 via-blue-100 to-transparent"></div>
 
                         @if (!empty($plan->features))
-                            <ul class="mb-7 flex-1 space-y-3">
+                            <ul class="relative mb-7 flex-1 space-y-3">
                                 @foreach ($plan->features as $feature)
                                     <li class="flex items-start">
-                                        <svg class="size-5 mr-2 mt-0.5 text-blue-500 shrink-0"
-                                            xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                            stroke-width="2" stroke="currentColor">
-                                            <path stroke-linecap="round" stroke-linejoin="round"
-                                                d="M4.5 12.75l6 6 9-13.5" />
-                                        </svg>
+                                        <span
+                                            class="mr-2.5 mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-blue-100 text-brand-blue">
+                                            <svg class="size-3" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                                viewBox="0 0 24 24" stroke-width="3" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="M4.5 12.75l6 6 9-13.5" />
+                                            </svg>
+                                        </span>
                                         <span class="text-sm text-slate-600">{{ $feature }}</span>
                                     </li>
                                 @endforeach
@@ -356,14 +411,16 @@
                         @endif
 
                         <a href="{{ $plan->link ?: route('contact') }}"
-                            class="mt-auto block rounded-full bg-linear-to-r from-brand-blue to-brand-hover px-8 py-3 text-center text-sm font-semibold text-white shadow-lg shadow-brand-blue/25 transition-all duration-300 hover:from-brand-hover hover:to-brand-active hover:-translate-y-0.5 hover:shadow-xl">
+                            class="relative mt-auto flex items-center justify-center gap-2 rounded-full bg-linear-to-r from-brand-blue to-brand-hover px-8 py-3 text-center text-sm font-semibold text-white shadow-lg shadow-brand-blue/25 transition-all duration-300 hover:from-brand-hover hover:to-brand-active hover:-translate-y-0.5 hover:shadow-xl">
                             Learn More
+                            <i
+                                class="fa-solid fa-arrow-right text-[10px] transition-transform duration-300 group-hover:translate-x-1"></i>
                         </a>
                     </div>
                 @empty
                     <div class="col-span-full text-center">
                         <div
-                            class="rounded-2xl border-2 border-dashed border-blue-200 bg-blue-50/40 px-8 py-16 flex flex-col items-center gap-3">
+                            class="rounded-3xl border-2 border-dashed border-blue-200 bg-blue-50/40 px-8 py-16 flex flex-col items-center gap-3">
                             <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
                                 stroke-linejoin="round" class="size-10 text-blue-300">
