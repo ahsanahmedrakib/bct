@@ -27,7 +27,7 @@
 
             @if ($url)
                 <span
-                    class="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-white/90 opacity-0 translate-y-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
+                    class="hidden items-center gap-2 pt-2 text-sm font-semibold text-white/90 group-hover:flex">
                     View details
                     <i class="fa-solid fa-arrow-right text-xs"></i>
                 </span>
