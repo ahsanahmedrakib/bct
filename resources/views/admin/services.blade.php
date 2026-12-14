@@ -136,11 +136,18 @@
                         <p id="errorTitle" class="mt-1 hidden text-xs text-red-500"></p>
                     </div>
                     <div>
-                        <label for="formDescription" class="mb-1 block text-xs font-semibold text-slate-700">Description</label>
-                        <textarea id="formDescription" rows="6"
+                        <label for="formDescription" class="mb-1 block text-xs font-semibold text-slate-700">Description <span class="text-red-500">*</span></label>
+                        <textarea id="formDescription" rows="6" required
                             class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
                             placeholder="Write the service description..."></textarea>
                         <p id="errorDescription" class="mt-1 hidden text-xs text-red-500"></p>
+                    </div>
+                    <div>
+                        <label for="formLink" class="mb-1 block text-xs font-semibold text-slate-700">Link <span class="text-red-500">*</span></label>
+                        <input type="text" id="formLink" required
+                            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
+                            placeholder="/it-support or https://example.com">
+                        <p id="errorLink" class="mt-1 hidden text-xs text-red-500"></p>
                     </div>
                     <div>
                         <label for="formSortOrder" class="mb-1 block text-xs font-semibold text-slate-700">Sort Order</label>
@@ -148,6 +155,10 @@
                             class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
                             placeholder="e.g. 1">
                         <p id="errorSortOrder" class="mt-1 hidden text-xs text-red-500"></p>
+                    </div>
+                    <div class="flex items-center gap-3 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3">
+                        <input type="checkbox" id="formShowOnHomepage" value="1" class="h-4 w-4 rounded border-slate-300 text-brand-blue focus:ring-brand-blue">
+                        <label for="formShowOnHomepage" class="text-sm font-medium text-slate-700">Show on homepage (Explore Our Services)</label>
                     </div>
                     <div>
                         <label for="formImage" class="mb-1 block text-xs font-semibold text-slate-700">Image <span id="imageRequired" class="text-red-500">*</span></label>
@@ -252,6 +263,7 @@
                 <div data-sort-id="${s.id}" class="group rounded-xl border border-slate-200 bg-white overflow-hidden shadow-sm hover:shadow-md transition-shadow">
                     <div class="relative h-44 overflow-hidden bg-slate-100">
                         <span class="absolute right-2 top-2 z-10 rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-semibold text-white">#${escapeHtml(s.sort_order || "—")}</span>
+                        ${s.show_on_homepage ? `<span class="absolute left-2 top-2 z-10 rounded-full bg-emerald-600/90 px-2.5 py-1 text-[11px] font-semibold text-white">Homepage</span>` : ``}
                         ${s.image
                             ? `<img src="${escapeHtml(s.image)}" alt="${escapeHtml(s.title)}" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.remove()">`
                             : `<div class="flex h-full w-full items-center justify-center bg-slate-100 text-slate-300"><i class="fa-solid fa-briefcase text-4xl"></i></div>`}
@@ -272,6 +284,7 @@
                     </div>
                 </div>
             `).join("");
+            initSortable();
         }
 
         function renderPagination(pagination) {
@@ -289,6 +302,20 @@
                     class="h-8 min-w-8 rounded-lg px-2 text-xs font-semibold ${i === current_page ? "bg-brand-blue text-white" : "text-slate-600 hover:bg-slate-100"}">${i}</button>`;
             }
             pageNumbers.innerHTML = html;
+        }
+
+        let sortableBound = false;
+        function initSortable() {
+            if (sortableBound || !window.BctAdminSortable || !servicesGrid) return;
+            sortableBound = true;
+            window.BctAdminSortable({
+                container: servicesGrid,
+                itemSelector: '[data-sort-id]',
+                resource: 'services',
+                getOrder: () => Array.from(servicesGrid.querySelectorAll('[data-sort-id]')).map((el) => Number(el.dataset.sortId)),
+                onSaved: () => loadServices(),
+                onError: (msg) => { if (window.toast) window.toast(msg || 'Could not save order', 'error'); }
+            });
         }
 
         async function loadServices() {
@@ -331,6 +358,7 @@
         const formId = document.getElementById("formId");
         const formTitle = document.getElementById("formTitle");
         const formDescription = document.getElementById("formDescription");
+        const formLink = document.getElementById("formLink");
         const formSortOrder = document.getElementById("formSortOrder");
         const formImage = document.getElementById("formImage");
         const imageRequired = document.getElementById("imageRequired");
@@ -354,6 +382,8 @@
             hide(imagePreview);
             formId.value = "";
             formDescription.value = "";
+            formLink.value = "";
+            document.getElementById('formShowOnHomepage').checked = false;
             document.getElementById("modalTitle").textContent = editMode ? "Edit Service" : "Add Service";
             formBtnText.textContent = editMode ? "Update Service" : "Save Service";
             imageRequired.style.display = editMode ? "none" : "inline";
@@ -362,6 +392,8 @@
                 formId.value = service.id;
                 formTitle.value = service.title || "";
                 formSortOrder.value = service.sort_order || "";
+                formLink.value = service.link || "";
+                document.getElementById('formShowOnHomepage').checked = !!(service.show_on_homepage === true || service.show_on_homepage === 1 || service.show_on_homepage === '1');
                 if (service.description) formDescription.value = service.description;
                 if (service.image) {
                     previewImg.src = service.image;
@@ -396,7 +428,7 @@
         });
 
         function clearErrors() {
-            ["errorTitle", "errorImage", "errorSortOrder", "errorDescription"].forEach(id => {
+            ["errorTitle", "errorImage", "errorSortOrder", "errorDescription", "errorLink"].forEach(id => {
                 const el = document.getElementById(id);
                 if (!el) return;
                 el.textContent = "";
@@ -409,6 +441,7 @@
             if (errors.image) { document.getElementById("errorImage").textContent = errors.image[0]; show(document.getElementById("errorImage")); }
             if (errors.sort_order) { document.getElementById("errorSortOrder").textContent = errors.sort_order[0]; show(document.getElementById("errorSortOrder")); }
             if (errors.description) { document.getElementById("errorDescription").textContent = errors.description[0]; show(document.getElementById("errorDescription")); }
+            if (errors.link) { document.getElementById("errorLink").textContent = errors.link[0]; show(document.getElementById("errorLink")); }
         }
 
         form.addEventListener("submit", async (e) => {
@@ -422,6 +455,8 @@
             const fd = new FormData();
             fd.append("title", formTitle.value.trim());
             fd.append("description", formDescription.value);
+            fd.append("link", formLink.value.trim());
+            fd.append("show_on_homepage", document.getElementById('formShowOnHomepage').checked ? '1' : '0');
             if (formSortOrder.value) fd.append("sort_order", formSortOrder.value);
             if (formImage.files[0]) fd.append("image", formImage.files[0]);
             if (id) fd.append("_method", "POST");

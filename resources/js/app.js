@@ -1,4 +1,61 @@
 document.addEventListener("DOMContentLoaded", function () {
+        // ── What We Offer hover / slider ────────────────
+        var wwoSection = document.querySelector('.what-we-offer');
+        if (wwoSection) {
+            var wwoBgs = wwoSection.querySelectorAll('.wwog-bg');
+            function activateOffer(index) {
+                var wwoCards = wwoSection.querySelectorAll('.wwog-card');
+                wwoCards.forEach(function(c) {
+                    var active = c.getAttribute('data-index') === String(index);
+                    c.classList.toggle('bg-slate-950/75', active);
+                    c.classList.toggle('backdrop-blur-sm', active);
+                    c.classList.toggle('bg-transparent', !active);
+                    var content = c.querySelector('.wwog-content');
+                    if (content) {
+                        content.classList.toggle('opacity-100', active);
+                        content.classList.toggle('translate-y-0', active);
+                        content.classList.toggle('opacity-0', !active);
+                        content.classList.toggle('translate-y-4', !active);
+                        if (!active) {
+                            content.classList.add('group-hover:opacity-100', 'group-hover:translate-y-0');
+                        }
+                    }
+                });
+                wwoBgs.forEach(function(bg) {
+                    var active = bg.getAttribute('data-index') === String(index);
+                    bg.classList.toggle('opacity-0', !active);
+                    bg.classList.toggle('opacity-100', active);
+                });
+            }
+            wwoSection.addEventListener('mouseover', function(e) {
+                var card = e.target.closest('.wwog-card');
+                if (card && wwoSection.contains(card)) activateOffer(card.getAttribute('data-index'));
+            });
+
+            var offerEl = wwoSection.querySelector('.offer-swiper');
+            if (offerEl && typeof Swiper !== 'undefined') {
+                new Swiper(offerEl, {
+                    slidesPerView: 1,
+                    speed: 700,
+                    loop: true,
+                    grabCursor: true,
+                    autoplay: { delay: 3500, disableOnInteraction: false, pauseOnMouseEnter: true },
+                    navigation: { nextEl: '#wwogNext', prevEl: '#wwogPrev' },
+                    breakpoints: {
+                        768: { slidesPerView: 2 },
+                        1024: { slidesPerView: 3 },
+                    },
+                    on: {
+                        slideChange: function() {
+                            var el = this.slides[this.activeIndex];
+                            var card = el ? el.querySelector('.wwog-card') : null;
+                            if (card) activateOffer(card.getAttribute('data-index'));
+                        }
+                    }
+                });
+            }
+        }
+
     document.documentElement.classList.add("js-reveal");
 
     // ── Scroll reveal (in-view on enter, out on leave) ──

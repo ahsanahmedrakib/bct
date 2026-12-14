@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\HeroSlide;
 use App\Models\MarqueeItem;
+use App\Models\Service;
 use App\Models\TeamMember;
 use App\Models\Testimonial;
 
@@ -58,6 +59,16 @@ class HomeController extends Controller
         }
         $testimonials = $testimonialQuery->orderBy('sort_order')->orderBy('id')->get();
 
-        return view('pages.home', compact('teamMembers', 'heroV2Slides', 'marqueeItems', 'testimonials'));
+        // Explore Our Services: admin (non-seed) entries replace the seed ones.
+        $serviceQuery = Service::query();
+        if (Service::where('seed', false)->exists()) {
+            $serviceQuery->where('seed', false);
+        }
+        $services = $serviceQuery->where('show_on_homepage', true)
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
+
+        return view('pages.home', compact('teamMembers', 'heroV2Slides', 'marqueeItems', 'testimonials', 'services'));
     }
 }

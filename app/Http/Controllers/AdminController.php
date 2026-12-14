@@ -607,11 +607,15 @@ class AdminController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'title' => 'required|string|max:255',
-            'description' => 'nullable|string',
+            'description' => 'required|string',
+            'link' => 'required|string|max:2048',
+            'show_on_homepage' => 'nullable|boolean',
             'image' => 'required|image|mimes:png,jpg,jpeg,webp|max:5120',
             'sort_order' => 'nullable|integer|min:1',
         ], [
             'title.required' => 'Service title is required.',
+            'description.required' => 'Service description is required.',
+            'link.required' => 'Service link is required.',
             'image.required' => 'Service image is required.',
             'image.image' => 'File must be an image.',
             'image.mimes' => 'Image must be PNG, JPG, JPEG, or WebP.',
@@ -627,6 +631,7 @@ class AdminController extends Controller
 
         $data = $validator->validated();
         $data['seed'] = false;
+        $data['show_on_homepage'] = $request->boolean('show_on_homepage');
         $data['description'] = $this->sanitizeRichText($data['description'] ?? null) ?: null;
 
         if ($request->hasFile('image')) {
@@ -671,11 +676,15 @@ class AdminController extends Controller
 
         $validator = Validator::make($request->all(), [
             'title' => 'required|string|max:255',
-            'description' => 'nullable|string',
+            'description' => 'required|string',
+            'link' => 'required|string|max:2048',
+            'show_on_homepage' => 'nullable|boolean',
             'image' => 'nullable|image|mimes:png,jpg,jpeg,webp|max:5120',
             'sort_order' => 'nullable|integer|min:1',
         ], [
             'title.required' => 'Service title is required.',
+            'description.required' => 'Service description is required.',
+            'link.required' => 'Service link is required.',
             'image.image' => 'File must be an image.',
             'image.mimes' => 'Image must be PNG, JPG, JPEG, or WebP.',
             'image.max' => 'Image must not exceed 5MB.',
@@ -689,6 +698,7 @@ class AdminController extends Controller
         }
 
         $data = $validator->validated();
+        $data['show_on_homepage'] = $request->boolean('show_on_homepage');
         $data['description'] = $this->sanitizeRichText($data['description'] ?? null) ?: null;
 
         if ($request->hasFile('image')) {
