@@ -26,11 +26,13 @@
             <h3 class="text-xl font-bold text-white mt-1">{{ $title }}</h3>
 
             @if ($url)
-                <span
-                    class="hidden items-center gap-2 pt-2 text-sm font-semibold text-white/90 group-hover:flex">
-                    View details
-                    <i class="fa-solid fa-arrow-right text-xs"></i>
-                </span>
+                <div class="max-h-0 overflow-hidden transition-[max-height] duration-300 ease-out group-hover:max-h-10">
+                    <span
+                        class="flex items-center gap-2 pt-2 text-sm font-semibold text-white/90 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                        View details
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </span>
+                </div>
             @endif
         </div>
     </div>
