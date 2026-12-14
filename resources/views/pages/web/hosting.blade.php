@@ -2,12 +2,13 @@
 
 @section('content')
 
+    {{-- Do not remove this just comment --}}
     {{-- ==================== HERO ==================== --}}
-    <section class="relative bg-linear-to-t from-hero-gradient to-white pt-24 pb-32 lg:pt-32">
+    {{-- <section class="relative bg-linear-to-t from-hero-gradient to-white pt-24 pb-32 lg:pt-32">
         <div
-            class="reveal reveal-fade-up max-w-365 mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-3 gap-24 items-center relative z-10">
-            {{-- Hero Content --}}
-            <div class="space-y-8 order-2 lg:order-1 lg:col-span-2">
+            class="reveal reveal-fade-up max-w-365 mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-3 gap-24 items-center relative z-10"> --}}
+    {{-- Hero Content --}}
+    {{-- <div class="space-y-8 order-2 lg:order-1 lg:col-span-2">
                 <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.1]">
                     Reliable
                     <span class="text-blue-600 block mt-2">Domain &amp; Hosting</span>
@@ -15,25 +16,25 @@
                 <p class="text-lg text-justify md:text-xl text-slate-700 font-medium leading-relaxed">Fast, secure, and
                     dependable hosting solutions to keep your website online 24/7.</p>
                 <p class="text-lg text-justify md:text-xl text-slate-700 font-medium leading-relaxed mt-2">From domain
-                    registration to managed hosting, we provide everything you need for a powerful online presence.</p>
+                    registration to managed hosting, we provide everything you need for a powerful online presence.</p> --}}
 
-                {{-- Support Link --}}
-                <div class="pt-6 border-t border-slate-200/60 flex flex-col items-start gap-3">
+    {{-- Support Link --}}
+    {{-- <div class="pt-6 border-t border-slate-200/60 flex flex-col items-start gap-3">
                     <p class="text-sky-700 font-semibold text-sm">Need help?</p>
                     <a href="{{ route('contact') }}"
                         class="px-6 py-2.5 bg-white border border-brand-active text-sky-700 text-xs font-bold tracking-wider uppercase rounded-lg shadow-sm cursor-pointer transition-colors hover:bg-navy-active hover:text-white">Contact
                         Us</a>
                 </div>
-            </div>
+            </div> --}}
 
-            {{-- Hero Image --}}
-            <div class="flex justify-center lg:justify-end order-1 lg:order-2 lg:col-span-1">
+    {{-- Hero Image --}}
+    {{-- <div class="flex justify-center lg:justify-end order-1 lg:order-2 lg:col-span-1">
                 <img alt="BG Image" src="/images/web/development/hero.png" class="rounded-lg w-full max-w-md lg:max-w-lg" />
             </div>
-        </div>
+        </div> --}}
 
-        {{-- Curved bottom shape --}}
-        <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-none">
+    {{-- Curved bottom shape --}}
+    {{-- <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-none">
             <svg class="relative block w-full h-16" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 1200 120" preserveAspectRatio="none">
                 <path
@@ -41,14 +42,10 @@
                     fill="#ffffff"></path>
             </svg>
         </div>
-    </section>
+    </section> --}}
 
-{{-- ==================== DOMAIN SEARCH ==================== --}}
-<div class="mx-auto max-w-365 px-6 pt-16 pb-10 text-center lg:px-8">
-    <h2 class="text-3xl font-bold text-blue-900 md:text-4xl">Reliable Domain &amp; Hosting</h2>
-    <p class="mx-auto mt-3 max-w-2xl text-slate-600">Register the perfect domain and pair it with fast, secure hosting managed by our local team.</p>
-</div>
-<x-domain-search />
+
+    <x-domain-search />
 
     {{-- ==================== DOMAIN PLANS ==================== --}}
     <section class="bg-slate-50 py-16 lg:py-24">
