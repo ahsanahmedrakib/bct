@@ -599,7 +599,7 @@
                 class="text-3xl sm:text-4xl md:text-[44px] xl:text-5xl font-bold text-theme-navy tracking-tight leading-tight mt-4 mb-12 md:mb-16">
                 Explore Our Services</h2>
         </div>
-        <div class="flex items-end gap-4">
+        <div>
             <p class="text-gray-500 max-w-xl text-sm sm:text-base font-light leading-relaxed">Expert guidance on digital
                 transformation, infrastructure planning, and technology roadmaps aligned with business goals. Design,
                 installation, and management.</p>
@@ -642,7 +642,7 @@
                 <div class="swiper offer-swiper min-h-150 w-full">
                     <div class="swiper-wrapper min-h-150">
                         @foreach ($offerServices as $index => $service)
-                            <div class="swiper-slide !h-auto">
+                            <div class="swiper-slide h-auto!">
                                 <div class="wwog-card group flex h-full min-h-150 flex-col justify-between border-white/20 p-8 md:p-10 transition-all duration-500 ease-in-out md:border-r {{ $index === 0 ? 'bg-slate-950/75 backdrop-blur-sm' : 'bg-transparent hover:bg-slate-950/50 hover:backdrop-blur-sm' }}"
                                     data-index="{{ $index }}">
                                     <div>

@@ -589,7 +589,7 @@ class AdminController extends Controller
             $query->where('title', 'like', "%{$request->search}%");
         }
 
-        $services = $query->orderBy('sort_order')->orderBy('id')->paginate($this->perPage($request));
+        $services = $query->orderByDesc('show_on_homepage')->orderBy('sort_order')->orderBy('id')->paginate($this->perPage($request));
 
         return response()->json([
             'success' => true,
