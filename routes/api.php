@@ -3,6 +3,8 @@
 use App\Http\Controllers\AdminAuthController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AdminUserController;
+use App\Http\Controllers\PortfolioController;
+use App\Http\Controllers\ProjectsController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -41,10 +43,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::patch('messages/{message}/unread', [AdminController::class, 'markUnread'])->name('messages.unread');
         Route::delete('messages/{message}', [AdminController::class, 'destroy'])->middleware('superadmin')->name('messages.destroy');
 
-        Route::get('projects/{project}', [AdminController::class, 'projectShow'])->name('projects.show');
-        Route::post('projects', [AdminController::class, 'projectStore'])->name('projects.store');
-        Route::post('projects/{project}', [AdminController::class, 'projectUpdate'])->name('projects.update');
-        Route::delete('projects/{project}', [AdminController::class, 'projectDestroy'])->middleware('superadmin')->name('projects.destroy');
+        Route::get('portfolios/{portfolio}', [PortfolioController::class, 'adminShow'])->name('portfolios.show');
+        Route::post('portfolios', [PortfolioController::class, 'adminStore'])->name('portfolios.store');
+        Route::post('portfolios/{portfolio}', [PortfolioController::class, 'adminUpdate'])->name('portfolios.update');
+        Route::delete('portfolios/{portfolio}', [PortfolioController::class, 'adminDestroy'])->middleware('superadmin')->name('portfolios.destroy');
 
         Route::get('services/{service}', [AdminController::class, 'serviceShow'])->name('services.show');
         Route::post('services', [AdminController::class, 'serviceStore'])->name('services.store');
@@ -68,10 +70,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('project-categories/{projectCategory}', [AdminController::class, 'projectCategoryUpdate'])->name('project-categories.update');
         Route::delete('project-categories/{projectCategory}', [AdminController::class, 'projectCategoryDestroy'])->middleware('superadmin')->name('project-categories.destroy');
 
-        Route::get('project-items/{projectItem}', [AdminController::class, 'projectItemShow'])->name('project-items.show');
-        Route::post('project-items', [AdminController::class, 'projectItemStore'])->name('project-items.store');
-        Route::post('project-items/{projectItem}', [AdminController::class, 'projectItemUpdate'])->name('project-items.update');
-        Route::delete('project-items/{projectItem}', [AdminController::class, 'projectItemDestroy'])->middleware('superadmin')->name('project-items.destroy');
+        Route::get('projects/{project}', [ProjectsController::class, 'adminShow'])->name('projects.show');
+        Route::post('projects', [ProjectsController::class, 'adminStore'])->name('projects.store');
+        Route::post('projects/{project}', [ProjectsController::class, 'adminUpdate'])->name('projects.update');
+        Route::delete('projects/{project}', [ProjectsController::class, 'adminDestroy'])->middleware('superadmin')->name('projects.destroy');
 
         Route::get('team/{teamMember}', [AdminController::class, 'teamShow'])->name('team.show');
         Route::post('team', [AdminController::class, 'teamStore'])->name('team.store');

@@ -133,9 +133,9 @@
     </div>
 
     {{-- Modal --}}
-    <div id="faqModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div id="faqModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 lg:pl-[17rem]">
         <div class="absolute inset-0 bg-black/60" data-close-modal></div>
-        <div class="relative z-10 w-full max-w-lg rounded-xl bg-white p-6 shadow-2xl">
+        <div class="relative z-10 w-full max-w-none rounded-xl bg-white p-6 shadow-2xl">
             <div class="mb-4 flex items-center justify-between">
                 <h3 id="modalTitle" class="text-sm font-bold text-slate-900">Add FAQ</h3>
                 <button type="button" data-close-modal

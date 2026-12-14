@@ -2,7 +2,7 @@
 
 @section('title', 'Categories | Admin Panel')
 @section('pageTitle', 'Categories')
-@section('pageSubtitle', 'Manage categories used by portfolio, hosting and domain plans')
+@section('pageSubtitle', 'Manage categories used by portfolio, hosting, domain plans and projects')
 
 @section('content')
     <div data-admin-page class="space-y-6">
@@ -118,9 +118,9 @@
     </div>
 
     {{-- Add / Edit modal --}}
-    <div id="categoryModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div id="categoryModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 lg:pl-[17rem]">
         <div class="absolute inset-0 bg-black/60" data-close-modal></div>
-        <div class="relative z-10 w-full max-w-md overflow-hidden rounded-xl bg-white shadow-2xl">
+        <div class="relative z-10 w-full max-w-none overflow-hidden rounded-xl bg-white shadow-2xl">
             <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4">
                 <div>
                     <h3 id="modalTitle" class="text-sm font-bold text-slate-900">Add Category</h3>
@@ -208,12 +208,13 @@
             return d.toLocaleString(undefined, { year: "numeric", month: "short", day: "numeric" });
         };
 
-        const sectionLabels = { web: "Web", hosting: "Hosting", domain: "Domain", "case-study": "Case Studies" };
+        const sectionLabels = { web: "Web", hosting: "Hosting", domain: "Domain", "case-study": "Case Studies", projects: "Projects" };
         const itemCount = (c) => {
             if (c.type === "hosting") return c.hosting_plans_count ?? 0;
             if (c.type === "domain") return c.domain_plans_count ?? 0;
             if (c.type === "case-study") return c.case_studies_count ?? 0;
-            return c.projects_count ?? 0;
+            if (c.type === "projects") return c.projects_count ?? 0;
+            return c.portfolios_count ?? 0;
         };
 
         const loadingState = document.getElementById("loadingState");
@@ -233,7 +234,7 @@
         const statTotal = document.getElementById("statTotal");
         const statShown = document.getElementById("statShown");
 
-        const knownTypes = ["web", "hosting", "domain", "case-study"];
+        const knownTypes = ["web", "hosting", "domain", "case-study", "projects"];
         const requestedType = new URLSearchParams(window.location.search).get("type");
         const forcedType = knownTypes.includes(requestedType) ? requestedType : "web";
 

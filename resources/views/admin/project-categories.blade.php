@@ -77,7 +77,6 @@
                         <thead>
                             <tr class="border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wider text-slate-500">
                                 <th class="px-5 py-3 font-semibold">Category</th>
-                                <th class="px-5 py-3 font-semibold">Slug</th>
                                 <th class="px-5 py-3 font-semibold">Projects</th>
                                 <th class="px-5 py-3 font-semibold">Order</th>
                                 <th class="px-5 py-3 text-right font-semibold">Actions</th>
@@ -116,9 +115,9 @@
     </div>
 
     {{-- Add / Edit modal --}}
-    <div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 lg:pl-[17rem]">
         <div class="absolute inset-0 bg-black/60" data-close-modal></div>
-        <div class="relative z-10 w-full max-w-md overflow-hidden rounded-xl bg-white shadow-2xl">
+        <div class="relative z-10 w-full max-w-none overflow-hidden rounded-xl bg-white shadow-2xl">
             <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4">
                 <div>
                     <h3 id="modalTitle" class="text-sm font-bold text-slate-900">Add Project Category</h3>
@@ -138,23 +137,6 @@
                             class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
                             placeholder="e.g. Web Development">
                         <p id="errorTitle" class="mt-1 hidden text-xs text-red-500"></p>
-                    </div>
-                    <div>
-                        <label for="formSlug" class="mb-1 block text-xs font-semibold text-slate-700">Slug</label>
-                        <input type="text" id="formSlug"
-                            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
-                            placeholder="auto-generated from title">
-                        <p class="mt-1 text-xs text-slate-400">Leave empty to generate from the title automatically.</p>
-                        <p id="errorSlug" class="mt-1 hidden text-xs text-red-500"></p>
-                    </div>
-                    <div>
-                        <label for="formImage" class="mb-1 block text-xs font-semibold text-slate-700">Image <span class="text-red-500">*</span></label>
-                        <input type="file" id="formImage" accept="image/png,image/jpeg,image/jpg,image/webp"
-                            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-brand-blue file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-brand-hover">
-                        <p id="errorImage" class="mt-1 hidden text-xs text-red-500"></p>
-                        <div id="imagePreview" class="mt-3 hidden">
-                            <img id="previewImg" src="" alt="Preview" class="h-36 w-full rounded-lg object-cover">
-                        </div>
                     </div>
                     <div>
                         <label for="formSortOrder" class="mb-1 block text-xs font-semibold text-slate-700">Sort Order</label>
@@ -255,16 +237,13 @@
                 <tr data-sort-id="${c.id}" class="hover:bg-slate-50">
                     <td class="px-5 py-3">
                         <div class="flex items-center gap-3">
-                            ${c.image
-                                ? `<img src="${escapeHtml(c.image)}" alt="" class="size-10 rounded-lg object-cover" onerror="this.remove()">`
-                                : `<span class="flex size-10 items-center justify-center rounded-lg bg-slate-100 text-slate-300"><i class="fa-solid fa-folder"></i></span>`}
+                            <span class="flex size-10 items-center justify-center rounded-lg bg-slate-100 text-slate-300"><i class="fa-solid fa-folder"></i></span>
                             <span class="font-medium text-slate-900">${escapeHtml(c.title)}</span>
                         </div>
                     </td>
-                    <td class="px-5 py-3 text-xs text-slate-500">${escapeHtml(c.slug || "—")}</td>
                     <td class="px-5 py-3">
                         <span class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-700">
-                            ${c.items_count ?? 0}
+                            ${c.projects_count ?? 0}
                         </span>
                     </td>
                     <td class="px-5 py-3 text-slate-500">#${c.sort_order || "—"}</td>
@@ -339,11 +318,7 @@
         const form = document.getElementById("form");
         const formId = document.getElementById("formId");
         const formTitle = document.getElementById("formTitle");
-        const formSlug = document.getElementById("formSlug");
         const formSortOrder = document.getElementById("formSortOrder");
-        const formImage = document.getElementById("formImage");
-        const imagePreview = document.getElementById("imagePreview");
-        const previewImg = document.getElementById("previewImg");
         const formSubmitBtn = document.getElementById("formSubmitBtn");
         const formBtnText = document.getElementById("formBtnText");
         const formSpinner = document.getElementById("formSpinner");
@@ -355,7 +330,7 @@
         };
 
         function clearErrors() {
-            ["errorTitle", "errorSlug", "errorImage", "errorSortOrder"].forEach(id => {
+            ["errorTitle", "errorSortOrder"].forEach(id => {
                 const el = document.getElementById(id);
                 if (!el) return;
                 el.textContent = "";
@@ -365,8 +340,6 @@
 
         function showErrors(errors) {
             if (errors.title) { document.getElementById("errorTitle").textContent = errors.title[0]; show(document.getElementById("errorTitle")); }
-            if (errors.slug) { document.getElementById("errorSlug").textContent = errors.slug[0]; show(document.getElementById("errorSlug")); }
-            if (errors.image) { document.getElementById("errorImage").textContent = errors.image[0]; show(document.getElementById("errorImage")); }
             if (errors.sort_order) { document.getElementById("errorSortOrder").textContent = errors.sort_order[0]; show(document.getElementById("errorSortOrder")); }
         }
 
@@ -375,16 +348,13 @@
             clearErrors();
             setFormSpinner(false);
             formSubmitBtn.disabled = false;
-            hide(imagePreview);
             formId.value = "";
             document.getElementById("modalTitle").textContent = editMode ? "Edit Project Category" : "Add Project Category";
             formBtnText.textContent = editMode ? "Update Category" : "Save Category";
             if (editMode && category) {
                 formId.value = category.id;
                 formTitle.value = category.title || "";
-                formSlug.value = category.slug || "";
                 formSortOrder.value = category.sort_order || "";
-                if (category.image) { previewImg.src = category.image; show(imagePreview); }
             }
             modal.classList.remove("hidden");
             modal.classList.add("flex");
@@ -402,15 +372,6 @@
         modal.addEventListener("click", (e) => { if (e.target.closest("[data-close-modal]")) closeModalFn(); });
         document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModalFn(); });
 
-        formImage.addEventListener("change", (e) => {
-            const file = e.target.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = (ev) => { previewImg.src = ev.target.result; show(imagePreview); };
-                reader.readAsDataURL(file);
-            }
-        });
-
         form.addEventListener("submit", async (e) => {
             e.preventDefault();
             clearErrors();
@@ -420,11 +381,6 @@
                 return;
             }
             const id = formId.value;
-            if (!id && !formImage.files[0]) {
-                document.getElementById("errorImage").textContent = "Image is required.";
-                show(document.getElementById("errorImage"));
-                return;
-            }
 
             formSubmitBtn.disabled = true;
             setFormSpinner(true);
@@ -432,10 +388,7 @@
 
             const fd = new FormData();
             fd.append("title", formTitle.value.trim());
-            if (formSlug.value.trim()) fd.append("slug", formSlug.value.trim());
             if (formSortOrder.value) fd.append("sort_order", formSortOrder.value);
-            if (formImage.files[0]) fd.append("image", formImage.files[0]);
-
             try {
                 const url = id ? `/api/admin/project-categories/${id}` : "/api/admin/project-categories";
                 const headers = { "Accept": "application/json" };

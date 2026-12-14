@@ -18,7 +18,7 @@
                 </h1>
                 <p class="text-lg text-justify md:text-xl text-slate-700 font-medium leading-relaxed">Explore our collection
                     of websites designed and developed for businesses across various industries.</p>
-                <p class="text-lg text-justify md:text-xl text-slate-700 font-medium leading-relaxed mt-2">Each project
+                <p class="text-lg text-justify md:text-xl text-slate-700 font-medium leading-relaxed mt-2">Each portfolio item
                     showcases our commitment to quality, creativity, and delivering results for our clients.</p>
                 <div class="pt-6 border-t border-slate-200/60 flex flex-col items-start gap-3">
                     <p class="text-sky-700 font-semibold text-sm">Need help?</p>
@@ -66,7 +66,7 @@
                 </div>
 
                 <div class="reveal reveal-fade-up grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-                    @foreach ($projects as $item)
+                    @foreach ($portfolios as $item)
                         <a href="{{ $item->url }}" target="_blank" rel="noopener noreferrer"
                             x-show="active === 'all' || active === '{{ $item->category?->name }}'"
                             x-transition:enter="transition ease-out duration-500"

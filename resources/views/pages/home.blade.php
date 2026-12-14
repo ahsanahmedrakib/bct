@@ -1130,8 +1130,8 @@
                 <div class="pt-4 space-y-2">
                     <div
                         class="text-6xl sm:text-7xl font-extrabold tracking-tight text-transparent bg-clip-text bg-linear-to-b from-white/90 to-white/20">
-                        25+</div>
-                    <p class="text-gray-300 font-medium text-base sm:text-lg">Successful IT Projects</p>
+                        {{ $deliveredProjectsCount ?? 0 }}+</div>
+                    <p class="text-gray-300 font-medium text-base sm:text-lg">Successful Delivered Projects</p>
                     <div class="flex items-center space-x-1 pt-1 text-brand-secondary">
                         @for ($i = 0; $i < 5; $i++)
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"

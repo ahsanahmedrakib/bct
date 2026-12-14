@@ -9,7 +9,7 @@
     <meta name="robots" content="noindex, nofollow">
 
     <script>
-        (function () {
+        (function() {
             if (!localStorage.getItem('bct_admin_token')) {
                 window.location.replace(@json(route('admin.login')));
             }
@@ -39,7 +39,9 @@
          The sidebar is static, so the skeleton only covers the content area. --}}
     <style>
         @media (min-width: 1024px) {
-            #adminAuthSkeleton { left: 16rem; }
+            #adminAuthSkeleton {
+                left: 16rem;
+            }
         }
     </style>
     <div id="adminAuthSkeleton" aria-hidden="true"
@@ -78,71 +80,93 @@
                 <a href="{{ route('admin.dashboard-view') }}"
                     class="mt-1 ml-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium {{ request()->routeIs('admin.dashboard-view') ? 'bg-brand-blue text-white' : 'text-slate-200 hover:bg-white/10' }}"
                     data-smooth>
-                    <i class="fa-solid fa-gauge w-5 text-center {{ request()->routeIs('admin.dashboard-view') ? 'text-white' : 'text-brand-blue' }}"></i>
+                    <i
+                        class="fa-solid fa-gauge w-5 text-center {{ request()->routeIs('admin.dashboard-view') ? 'text-white' : 'text-brand-blue' }}"></i>
                     Dashboard
+                </a>
+
+                <p class="mt-4 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Administration
+                </p>
+                <a href="{{ route('admin.admin-users') }}"
+                    class="mt-1 ml-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium {{ request()->routeIs('admin.admin-users') ? 'bg-brand-blue text-white' : 'text-slate-200 hover:bg-white/10' }}"
+                    data-smooth>
+                    <i
+                        class="fa-solid fa-user-shield w-5 text-center {{ request()->routeIs('admin.admin-users') ? 'text-white' : 'text-brand-blue' }}"></i>
+                    Admin Users
                 </a>
 
                 <p class="mt-4 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500">HOMEPAGE</p>
                 <a href="{{ route('admin.hero-slides') }}"
                     class="mt-1 ml-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium {{ request()->routeIs('admin.hero-slides') ? 'bg-brand-blue text-white' : 'text-slate-200 hover:bg-white/10' }}"
                     data-smooth>
-                    <i class="fa-solid fa-image w-5 text-center {{ request()->routeIs('admin.hero-slides') ? 'text-white' : 'text-brand-blue' }}"></i>
+                    <i
+                        class="fa-solid fa-image w-5 text-center {{ request()->routeIs('admin.hero-slides') ? 'text-white' : 'text-brand-blue' }}"></i>
                     Hero Slides
                 </a>
                 <a href="{{ route('admin.marquee') }}"
                     class="mt-0.5 ml-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium {{ request()->routeIs('admin.marquee') ? 'bg-brand-blue text-white' : 'text-slate-200 hover:bg-white/10' }}"
                     data-smooth>
-                    <i class="fa-solid fa-star w-5 text-center {{ request()->routeIs('admin.marquee') ? 'text-white' : 'text-brand-blue' }}"></i>
+                    <i
+                        class="fa-solid fa-star w-5 text-center {{ request()->routeIs('admin.marquee') ? 'text-white' : 'text-brand-blue' }}"></i>
                     Marquee
                 </a>
                 <a href="{{ route('admin.testimonials') }}"
                     class="mt-0.5 ml-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium {{ request()->routeIs('admin.testimonials') ? 'bg-brand-blue text-white' : 'text-slate-200 hover:bg-white/10' }}"
                     data-smooth>
-                    <i class="fa-solid fa-quote-right w-5 text-center {{ request()->routeIs('admin.testimonials') ? 'text-white' : 'text-brand-blue' }}"></i>
+                    <i
+                        class="fa-solid fa-quote-right w-5 text-center {{ request()->routeIs('admin.testimonials') ? 'text-white' : 'text-brand-blue' }}"></i>
                     Testimonials
                 </a>
 
                 @php
-                    $categoryNavActive = fn ($type) => request()->routeIs('admin.categories') && request()->query('type') === $type;
+                    $categoryNavActive = fn($type) => request()->routeIs('admin.categories') &&
+                        request()->query('type') === $type;
                 @endphp
 
                 <p class="mt-4 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500">WEB</p>
                 <a href="{{ route('admin.categories', ['type' => 'web']) }}"
                     class="mt-1 ml-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium {{ $categoryNavActive('web') ? 'bg-brand-blue text-white' : 'text-slate-200 hover:bg-white/10' }}"
                     data-smooth>
-                    <i class="fa-solid fa-tags w-5 text-center {{ $categoryNavActive('web') ? 'text-white' : 'text-brand-blue' }}"></i>
+                    <i
+                        class="fa-solid fa-tags w-5 text-center {{ $categoryNavActive('web') ? 'text-white' : 'text-brand-blue' }}"></i>
                     Portfolio Category
                 </a>
                 <a href="{{ route('admin.portfolio') }}"
                     class="mt-0.5 ml-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium {{ request()->routeIs('admin.portfolio') ? 'bg-brand-blue text-white' : 'text-slate-200 hover:bg-white/10' }}"
                     data-smooth>
-                    <i class="fa-solid fa-folder-open w-5 text-center {{ request()->routeIs('admin.portfolio') ? 'text-white' : 'text-brand-blue' }}"></i>
+                    <i
+                        class="fa-solid fa-folder-open w-5 text-center {{ request()->routeIs('admin.portfolio') ? 'text-white' : 'text-brand-blue' }}"></i>
                     Portfolio
                 </a>
 
-                <p class="mt-4 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500">DOMAIN AND HOSTING</p>
+                <p class="mt-4 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500">DOMAIN AND
+                    HOSTING</p>
                 <a href="{{ route('admin.categories', ['type' => 'hosting']) }}"
                     class="mt-1 ml-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium {{ $categoryNavActive('hosting') ? 'bg-brand-blue text-white' : 'text-slate-200 hover:bg-white/10' }}"
                     data-smooth>
-                    <i class="fa-solid fa-tags w-5 text-center {{ $categoryNavActive('hosting') ? 'text-white' : 'text-brand-blue' }}"></i>
+                    <i
+                        class="fa-solid fa-tags w-5 text-center {{ $categoryNavActive('hosting') ? 'text-white' : 'text-brand-blue' }}"></i>
                     Hosting Category
                 </a>
                 <a href="{{ route('admin.hosting-plans') }}"
                     class="mt-0.5 ml-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium {{ request()->routeIs('admin.hosting-plans') ? 'bg-brand-blue text-white' : 'text-slate-200 hover:bg-white/10' }}"
                     data-smooth>
-                    <i class="fa-solid fa-server w-5 text-center {{ request()->routeIs('admin.hosting-plans') ? 'text-white' : 'text-brand-blue' }}"></i>
+                    <i
+                        class="fa-solid fa-server w-5 text-center {{ request()->routeIs('admin.hosting-plans') ? 'text-white' : 'text-brand-blue' }}"></i>
                     Hosting Plans
                 </a>
                 <a href="{{ route('admin.categories', ['type' => 'domain']) }}"
                     class="mt-2 ml-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium {{ $categoryNavActive('domain') ? 'bg-brand-blue text-white' : 'text-slate-200 hover:bg-white/10' }}"
                     data-smooth>
-                    <i class="fa-solid fa-tags w-5 text-center {{ $categoryNavActive('domain') ? 'text-white' : 'text-brand-blue' }}"></i>
+                    <i
+                        class="fa-solid fa-tags w-5 text-center {{ $categoryNavActive('domain') ? 'text-white' : 'text-brand-blue' }}"></i>
                     Domain Category
                 </a>
                 <a href="{{ route('admin.domain-plans') }}"
                     class="mt-0.5 ml-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium {{ request()->routeIs('admin.domain-plans') ? 'bg-brand-blue text-white' : 'text-slate-200 hover:bg-white/10' }}"
                     data-smooth>
-                    <i class="fa-solid fa-globe w-5 text-center {{ request()->routeIs('admin.domain-plans') ? 'text-white' : 'text-brand-blue' }}"></i>
+                    <i
+                        class="fa-solid fa-globe w-5 text-center {{ request()->routeIs('admin.domain-plans') ? 'text-white' : 'text-brand-blue' }}"></i>
                     Domain Plans
                 </a>
 
@@ -150,69 +174,80 @@
                 <a href="{{ route('admin.pricing-plans') }}"
                     class="mt-1 ml-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium {{ request()->routeIs('admin.pricing-plans') ? 'bg-brand-blue text-white' : 'text-slate-200 hover:bg-white/10' }}"
                     data-smooth>
-                    <i class="fa-solid fa-tags w-5 text-center {{ request()->routeIs('admin.pricing-plans') ? 'text-white' : 'text-brand-blue' }}"></i>
+                    <i
+                        class="fa-solid fa-tags w-5 text-center {{ request()->routeIs('admin.pricing-plans') ? 'text-white' : 'text-brand-blue' }}"></i>
                     Pricing Plans
                 </a>
 
                 <p class="mt-4 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500">PAGES</p>
-                <a href="{{ route('admin.project-categories') }}"
-                    class="mt-1 ml-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium {{ request()->routeIs('admin.project-categories') ? 'bg-brand-blue text-white' : 'text-slate-200 hover:bg-white/10' }}"
+                <a href="{{ route('admin.categories', ['type' => 'projects']) }}"
+                    class="mt-1 ml-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium {{ $categoryNavActive('projects') ? 'bg-brand-blue text-white' : 'text-slate-200 hover:bg-white/10' }}"
                     data-smooth>
-                    <i class="fa-solid fa-folder-tree w-5 text-center {{ request()->routeIs('admin.project-categories') ? 'text-white' : 'text-brand-blue' }}"></i>
+                    <i
+                        class="fa-solid fa-folder-tree w-5 text-center {{ $categoryNavActive('projects') ? 'text-white' : 'text-brand-blue' }}"></i>
                     Project Category
                 </a>
-                <a href="{{ route('admin.project-items') }}"
-                    class="mt-0.5 ml-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium {{ request()->routeIs('admin.project-items') ? 'bg-brand-blue text-white' : 'text-slate-200 hover:bg-white/10' }}"
+                <a href="{{ route('admin.projects') }}"
+                    class="mt-0.5 ml-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium {{ request()->routeIs('admin.projects') ? 'bg-brand-blue text-white' : 'text-slate-200 hover:bg-white/10' }}"
                     data-smooth>
-                    <i class="fa-solid fa-diagram-project w-5 text-center {{ request()->routeIs('admin.project-items') ? 'text-white' : 'text-brand-blue' }}"></i>
+                    <i
+                        class="fa-solid fa-diagram-project w-5 text-center {{ request()->routeIs('admin.projects') ? 'text-white' : 'text-brand-blue' }}"></i>
                     Projects
                 </a>
                 <a href="{{ route('admin.categories', ['type' => 'case-study']) }}"
                     class="mt-2 ml-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium {{ $categoryNavActive('case-study') ? 'bg-brand-blue text-white' : 'text-slate-200 hover:bg-white/10' }}"
                     data-smooth>
-                    <i class="fa-solid fa-tags w-5 text-center {{ $categoryNavActive('case-study') ? 'text-white' : 'text-brand-blue' }}"></i>
+                    <i
+                        class="fa-solid fa-tags w-5 text-center {{ $categoryNavActive('case-study') ? 'text-white' : 'text-brand-blue' }}"></i>
                     Case Study Category
                 </a>
                 <a href="{{ route('admin.case-studies') }}"
                     class="mt-0.5 ml-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium {{ request()->routeIs('admin.case-studies') ? 'bg-brand-blue text-white' : 'text-slate-200 hover:bg-white/10' }}"
                     data-smooth>
-                    <i class="fa-solid fa-diagram-project w-5 text-center {{ request()->routeIs('admin.case-studies') ? 'text-white' : 'text-brand-blue' }}"></i>
+                    <i
+                        class="fa-solid fa-diagram-project w-5 text-center {{ request()->routeIs('admin.case-studies') ? 'text-white' : 'text-brand-blue' }}"></i>
                     Case Studies
                 </a>
                 <a href="{{ route('admin.locations') }}"
                     class="mt-2 ml-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium {{ request()->routeIs('admin.locations') ? 'bg-brand-blue text-white' : 'text-slate-200 hover:bg-white/10' }}"
                     data-smooth>
-                    <i class="fa-solid fa-location-dot w-5 text-center {{ request()->routeIs('admin.locations') ? 'text-white' : 'text-brand-blue' }}"></i>
+                    <i
+                        class="fa-solid fa-location-dot w-5 text-center {{ request()->routeIs('admin.locations') ? 'text-white' : 'text-brand-blue' }}"></i>
                     Our Locations
                 </a>
                 <a href="{{ route('admin.services') }}"
                     class="mt-2 ml-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium {{ request()->routeIs('admin.services') ? 'bg-brand-blue text-white' : 'text-slate-200 hover:bg-white/10' }}"
                     data-smooth>
-                    <i class="fa-solid fa-briefcase w-5 text-center {{ request()->routeIs('admin.services') ? 'text-white' : 'text-brand-blue' }}"></i>
+                    <i
+                        class="fa-solid fa-briefcase w-5 text-center {{ request()->routeIs('admin.services') ? 'text-white' : 'text-brand-blue' }}"></i>
                     Services
                 </a>
                 <a href="{{ route('admin.faqs') }}"
                     class="mt-0.5 ml-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium {{ request()->routeIs('admin.faqs') ? 'bg-brand-blue text-white' : 'text-slate-200 hover:bg-white/10' }}"
                     data-smooth>
-                    <i class="fa-solid fa-circle-question w-5 text-center {{ request()->routeIs('admin.faqs') ? 'text-white' : 'text-brand-blue' }}"></i>
+                    <i
+                        class="fa-solid fa-circle-question w-5 text-center {{ request()->routeIs('admin.faqs') ? 'text-white' : 'text-brand-blue' }}"></i>
                     FAQs
                 </a>
                 <a href="{{ route('admin.team') }}"
                     class="mt-2 ml-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium {{ request()->routeIs('admin.team') ? 'bg-brand-blue text-white' : 'text-slate-200 hover:bg-white/10' }}"
                     data-smooth>
-                    <i class="fa-solid fa-users w-5 text-center {{ request()->routeIs('admin.team') ? 'text-white' : 'text-brand-blue' }}"></i>
+                    <i
+                        class="fa-solid fa-users w-5 text-center {{ request()->routeIs('admin.team') ? 'text-white' : 'text-brand-blue' }}"></i>
                     Team Members
                 </a>
                 <a href="{{ route('admin.gallery') }}"
                     class="mt-0.5 ml-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium {{ request()->routeIs('admin.gallery') ? 'bg-brand-blue text-white' : 'text-slate-200 hover:bg-white/10' }}"
                     data-smooth>
-                    <i class="fa-solid fa-images w-5 text-center {{ request()->routeIs('admin.gallery') ? 'text-white' : 'text-brand-blue' }}"></i>
+                    <i
+                        class="fa-solid fa-images w-5 text-center {{ request()->routeIs('admin.gallery') ? 'text-white' : 'text-brand-blue' }}"></i>
                     Gallery
                 </a>
                 <a href="{{ route('admin.blogs') }}"
                     class="mt-2 ml-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium {{ request()->routeIs('admin.blogs') ? 'bg-brand-blue text-white' : 'text-slate-200 hover:bg-white/10' }}"
                     data-smooth>
-                    <i class="fa-solid fa-newspaper w-5 text-center {{ request()->routeIs('admin.blogs') ? 'text-white' : 'text-brand-blue' }}"></i>
+                    <i
+                        class="fa-solid fa-newspaper w-5 text-center {{ request()->routeIs('admin.blogs') ? 'text-white' : 'text-brand-blue' }}"></i>
                     Blogs
                 </a>
 
@@ -220,24 +255,17 @@
                 <a href="{{ route('admin.footer') }}"
                     class="mt-1 ml-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium {{ request()->routeIs('admin.footer') ? 'bg-brand-blue text-white' : 'text-slate-200 hover:bg-white/10' }}"
                     data-smooth>
-                    <i class="fa-solid fa-shoe-prints w-5 text-center {{ request()->routeIs('admin.footer') ? 'text-white' : 'text-brand-blue' }}"></i>
+                    <i
+                        class="fa-solid fa-shoe-prints w-5 text-center {{ request()->routeIs('admin.footer') ? 'text-white' : 'text-brand-blue' }}"></i>
                     Footer
-                </a>
-
-
-                <p class="mt-4 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Administration</p>
-                <a href="{{ route('admin.admin-users') }}"
-                    class="mt-1 ml-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium {{ request()->routeIs('admin.admin-users') ? 'bg-brand-blue text-white' : 'text-slate-200 hover:bg-white/10' }}"
-                    data-smooth>
-                    <i class="fa-solid fa-user-shield w-5 text-center {{ request()->routeIs('admin.admin-users') ? 'text-white' : 'text-brand-blue' }}"></i>
-                    Admin Users
                 </a>
 
                 <p class="mt-4 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Inbox</p>
                 <a href="{{ route('admin.queries') }}"
                     class="mt-1 ml-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium {{ request()->routeIs('admin.queries') ? 'bg-brand-blue text-white' : 'text-slate-200 hover:bg-white/10' }}"
                     data-smooth>
-                    <i class="fa-solid fa-envelope w-5 text-center {{ request()->routeIs('admin.queries') ? 'text-white' : 'text-brand-blue' }}"></i>
+                    <i
+                        class="fa-solid fa-envelope w-5 text-center {{ request()->routeIs('admin.queries') ? 'text-white' : 'text-brand-blue' }}"></i>
                     Contact Queries
                 </a>
                 <a href="{{ route('admin.login') }}" onclick="event.preventDefault(); window.AdminLogout();"
@@ -282,7 +310,8 @@
                                 <i class="fa-solid fa-user-pen"></i>
                                 My Profile
                             </a>
-                            <a href="{{ route('admin.login') }}" onclick="event.preventDefault(); window.AdminLogout();"
+                            <a href="{{ route('admin.login') }}"
+                                onclick="event.preventDefault(); window.AdminLogout();"
                                 class="flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-red-600 hover:bg-red-50">
                                 <i class="fa-solid fa-arrow-right-from-bracket"></i>
                                 Logout

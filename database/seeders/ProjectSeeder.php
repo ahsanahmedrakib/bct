@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Models\Category;
+use App\Models\ProjectCategory;
 use App\Models\Project;
 use Illuminate\Database\Seeder;
 
@@ -11,31 +11,76 @@ class ProjectSeeder extends Seeder
     public function run(): void
     {
         $projects = [
-            ['title' => 'Rizqin Abd', 'url' => 'https://rizqinabd.com', 'category' => 'Fashion & Retail', 'image' => '/images/web/portfolio/rizqinabd.png'],
-            ['title' => 'Blue Arc Sourcing', 'url' => 'https://bluearcsourcing.net', 'category' => 'Business & Corporate', 'image' => '/images/web/portfolio/bluearcsourcing.png'],
-            ['title' => 'Mahatex BD', 'url' => 'https://mahatexbd.com', 'category' => 'Textile & Garments', 'image' => '/images/web/portfolio/mahatexbd.png'],
-            ['title' => 'Ahead Solar', 'url' => 'https://aheadsolarbd.com', 'category' => 'IT & Engineering', 'image' => '/images/web/portfolio/aheadsolarbd.png'],
-            ['title' => 'Bismillah Computer & Technology', 'url' => 'https://bct.com.bd', 'category' => 'IT & Engineering', 'image' => '/images/web/portfolio/bct.png'],
-            ['title' => 'TS Network', 'url' => 'https://tsnetwork.net.bd', 'category' => 'IT & Engineering', 'image' => '/images/web/portfolio/tsnetwork.png'],
-            ['title' => 'Trax Textile', 'url' => 'https://traxtextile.com', 'category' => 'Textile & Garments', 'image' => '/images/web/portfolio/traxtextile.png'],
-            ['title' => 'Texman BD', 'url' => 'https://texman-bd.com', 'category' => 'Textile & Garments', 'image' => '/images/web/portfolio/texman.png'],
-            ['title' => 'Limbs Engineering', 'url' => 'https://limbsengineering.com', 'category' => 'IT & Engineering', 'image' => '/images/web/portfolio/limbsengineering.png'],
-            ['title' => 'Ignite Global Ltd', 'url' => 'https://ignitegloballtd.com', 'category' => 'Business & Corporate', 'image' => '/images/web/portfolio/ignitegloballtd.png'],
-            ['title' => 'Flatknit Sourcing', 'url' => 'https://flatknitsourcing.com', 'category' => 'Textile & Garments', 'image' => '/images/web/portfolio/flatknitsourcing.png'],
-            ['title' => 'BD Paradise', 'url' => 'https://bdparadise.com', 'category' => 'Healthcare & Hospitality', 'image' => '/images/web/portfolio/bdparadise.png'],
-            ['title' => 'RM Nursing BD', 'url' => 'https://rmnursingbd.com', 'category' => 'Healthcare & Hospitality', 'image' => '/images/web/portfolio/rmnursingbd.png'],
-            ['title' => 'Brand Tex BD', 'url' => 'https://brandtexbd.com', 'category' => 'Textile & Garments', 'image' => '/images/web/portfolio/brandtexbd.png'],
-            ['title' => 'Design Hub BD', 'url' => 'https://designhub-bd.com', 'category' => 'Business & Corporate', 'image' => '/images/web/portfolio/designhubbd.png'],
-            ['title' => 'Lenient Fashion', 'url' => 'https://lenientfashion.com', 'category' => 'Fashion & Retail', 'image' => '/images/web/portfolio/lenientfashion.png'],
+            [
+                'category' => 'Business Websites',
+                'title' => 'Corporate Presence Platform',
+                'description' => 'A fast, responsive corporate website built to showcase services, build trust and generate qualified leads.',
+                'url' => null,
+                'image' => '/images/pages/projects/project-inner1.jpg',
+            ],
+            [
+                'category' => 'Business Websites',
+                'title' => 'Company Profile Redesign',
+                'description' => 'A complete redesign focused on clarity, modern visuals and a smooth browsing experience across devices.',
+                'url' => null,
+                'image' => '/images/pages/projects/project-inner2.jpg',
+            ],
+            [
+                'category' => 'E-Commerce',
+                'title' => 'Online Store Launch',
+                'description' => 'A conversion-focused storefront with secure checkout, product management and order tracking.',
+                'url' => null,
+                'image' => '/images/pages/projects/project-inner3.jpg',
+            ],
+            [
+                'category' => 'E-Commerce',
+                'title' => 'Multi-Vendor Marketplace',
+                'description' => 'A scalable marketplace connecting vendors and buyers with dashboards, payments and reporting.',
+                'url' => null,
+                'image' => '/images/pages/projects/project-inner4.jpg',
+            ],
+            [
+                'category' => 'Corporate Branding',
+                'title' => 'Brand Identity System',
+                'description' => 'Logo, colour palette, typography and guidelines crafted to give the brand a consistent, professional look.',
+                'url' => null,
+                'image' => '/images/pages/projects/project-inner5.jpg',
+            ],
+            [
+                'category' => 'Corporate Branding',
+                'title' => 'Marketing Collateral Suite',
+                'description' => 'Business cards, brochures and social templates designed to extend the brand across every touchpoint.',
+                'url' => null,
+                'image' => '/images/pages/projects/project-inner6.jpg',
+            ],
+            [
+                'category' => 'Web Applications',
+                'title' => 'Custom Admin Dashboard',
+                'description' => 'An internal dashboard that streamlines operations with real-time data, roles and reporting tools.',
+                'url' => null,
+                'image' => '/images/pages/projects/project-inner7.jpg',
+            ],
+            [
+                'category' => 'Web Applications',
+                'title' => 'Service Booking Portal',
+                'description' => 'A booking portal with scheduling, notifications and a clean client-facing experience.',
+                'url' => null,
+                'image' => '/images/pages/projects/project-inner8.jpg',
+            ],
         ];
 
         foreach ($projects as $index => $project) {
-            $category = Category::firstOrCreate(['name' => $project['category'], 'type' => 'web'], ['seed' => true]);
+            $category = ProjectCategory::where('name', $project['category'])->first();
+            if (! $category) {
+                continue;
+            }
+
             Project::firstOrCreate(
                 ['title' => $project['title']],
                 [
+                    'project_category_id' => $category->id,
+                    'description' => $project['description'],
                     'url' => $project['url'],
-                    'category_id' => $category->id,
                     'image' => $project['image'],
                     'seed' => true,
                     'sort_order' => $index + 1,

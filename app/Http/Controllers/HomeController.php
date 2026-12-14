@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\HeroSlide;
 use App\Models\MarqueeItem;
+use App\Models\Portfolio;
+use App\Models\Project;
 use App\Models\Service;
 use App\Models\TeamMember;
 use App\Models\Testimonial;
@@ -69,6 +71,8 @@ class HomeController extends Controller
             ->orderBy('id')
             ->get();
 
-        return view('pages.home', compact('teamMembers', 'heroV2Slides', 'marqueeItems', 'testimonials', 'services'));
+        $deliveredProjectsCount = Portfolio::count() + Project::count();
+
+        return view('pages.home', compact('teamMembers', 'heroV2Slides', 'marqueeItems', 'testimonials', 'services', 'deliveredProjectsCount'));
     }
 }

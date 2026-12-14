@@ -373,7 +373,7 @@
                 if (!res || !res.ok) return;
 
                 const s = res.stats || {};
-                document.getElementById("statProjects").textContent = s.projects ?? "—";
+                document.getElementById("statPortfolios").textContent = s.portfolios ?? "—";
                 document.getElementById("statCategories").textContent = s.categories ?? "—";
                 document.getElementById("statTotal").textContent = s.total ?? "—";
                 document.getElementById("statUnread").textContent = s.unread ?? "—";
@@ -402,11 +402,11 @@
                         : '<p class="px-5 py-10 text-center text-sm text-slate-500">No contact queries yet.</p>';
                 }
 
-                const projects = res.recent_projects || [];
-                const pWrap = document.getElementById("recentProjects");
+                const portfolios = res.recent_portfolios || [];
+                const pWrap = document.getElementById("recentPortfolios");
                 if (pWrap) {
-                    pWrap.innerHTML = projects.length
-                        ? projects
+                    pWrap.innerHTML = portfolios.length
+                        ? portfolios
                               .map(
                                   (p) => `
                     <div class="flex items-center justify-between gap-3 border-b border-slate-100 px-5 py-3 last:border-0">
@@ -420,7 +420,7 @@
                     </div>`
                               )
                               .join("")
-                        : '<p class="px-5 py-10 text-center text-sm text-slate-500">No projects yet.</p>';
+                        : '<p class="px-5 py-10 text-center text-sm text-slate-500">No portfolio items yet.</p>';
                 }
             })();
         }

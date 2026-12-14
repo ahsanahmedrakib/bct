@@ -11,7 +11,9 @@ class Project extends Model
     use HasFactory;
     use HasSlug;
 
-    protected $fillable = ['title', 'slug', 'url', 'description', 'category_id', 'image', 'seed', 'sort_order'];
+    protected $table = 'projects';
+
+    protected $fillable = ['project_category_id', 'title', 'slug', 'image', 'description', 'url', 'seed', 'sort_order'];
 
     protected $casts = [
         'seed' => 'boolean',
@@ -24,6 +26,11 @@ class Project extends Model
 
     public function category()
     {
-        return $this->belongsTo(Category::class);
+        return $this->belongsTo(ProjectCategory::class, 'project_category_id');
+    }
+
+    public function galleryImages()
+    {
+        return $this->hasMany(ProjectGalleryImage::class, 'project_item_id')->orderBy('sort_order')->orderBy('id');
     }
 }

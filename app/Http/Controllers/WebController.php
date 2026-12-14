@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 use App\Models\DomainPlan;
 use App\Models\HostingPlan;
-use App\Models\Project;
 
 class WebController extends Controller
 {
@@ -62,21 +61,4 @@ class WebController extends Controller
         return view('pages.web.ecommerce');
     }
 
-    public function portfolio()
-    {
-        // If admin (non-seed) projects exist, only admin projects are shown
-        // on the public portfolio page. Otherwise the seed projects are shown.
-        $projectQuery = Project::with('category')->orderBy('sort_order')->orderBy('id');
-        if (Project::where('seed', false)->exists()) {
-            $projectQuery->where('seed', false);
-        }
-
-        $projects = $projectQuery->get();
-
-        // Only show categories that belong to the projects actually displayed.
-        $categoryIds = $projects->pluck('category_id')->filter()->unique();
-        $categories = Category::whereIn('id', $categoryIds)->where('type', 'web')->orderBy('sort_order')->orderBy('name')->get();
-
-        return view('pages.web.portfolio', compact('projects', 'categories'));
-    }
 }

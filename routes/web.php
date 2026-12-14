@@ -5,9 +5,8 @@ use Illuminate\Support\Facades\Route;
 // ─── Pages ──────────────────────────────────────────────────────
 Route::get('/about', [App\Http\Controllers\PageController::class, 'about'])->name('pages.about');
 Route::get('/services', [App\Http\Controllers\PageController::class, 'services'])->name('pages.services');
-Route::get('/projects', [App\Http\Controllers\PageController::class, 'projects'])->name('pages.projects');
-Route::get('/projects/{projectCategory:slug}/{projectItem:slug}', [App\Http\Controllers\PageController::class, 'projectShow'])->name('pages.project-show');
-Route::get('/projects/{projectCategory:slug}', [App\Http\Controllers\PageController::class, 'projectCategory'])->name('pages.project-category');
+Route::get('/projects', [App\Http\Controllers\ProjectsController::class, 'index'])->name('pages.projects');
+Route::get('/projects/{project:slug}', [App\Http\Controllers\ProjectsController::class, 'show'])->name('pages.projects.show');
 Route::get('/case-studies', [App\Http\Controllers\PageController::class, 'caseStudies'])->name('pages.case-studies');
 Route::get('/case-studies/{caseStudy:slug}', [App\Http\Controllers\PageController::class, 'caseStudyShow'])->name('pages.case-study-show');
 Route::redirect('/pricing', '/bct-internet#pricing')->name('pages.pricing');
@@ -32,9 +31,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [App\Http\Controllers\AdminController::class, 'dashboardView'])->name('dashboard-view');
     Route::get('/queries', [App\Http\Controllers\AdminController::class, 'queriesView'])->name('queries');
     Route::get('/categories', [App\Http\Controllers\AdminController::class, 'categoryView'])->name('categories');
-    Route::get('/project-categories', [App\Http\Controllers\AdminController::class, 'projectCategoryView'])->name('project-categories');
-    Route::get('/project-items', [App\Http\Controllers\AdminController::class, 'projectItemView'])->name('project-items');
-    Route::get('/portfolio', [App\Http\Controllers\AdminController::class, 'projectView'])->name('portfolio');
+    Route::get('/projects', [App\Http\Controllers\ProjectsController::class, 'adminView'])->name('projects');
+    Route::get('/portfolio', [App\Http\Controllers\PortfolioController::class, 'adminView'])->name('portfolio');
     Route::get('/services', [App\Http\Controllers\AdminController::class, 'serviceView'])->name('services');
     Route::get('/case-studies', [App\Http\Controllers\AdminController::class, 'caseStudyView'])->name('case-studies');
     Route::get('/team', [App\Http\Controllers\AdminController::class, 'teamView'])->name('team');
@@ -51,9 +49,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/marquee', [App\Http\Controllers\AdminController::class, 'marqueeView'])->name('marquee');
     Route::get('/admin-users', [App\Http\Controllers\AdminUserController::class, 'view'])->name('admin-users');
 });
-Route::get('/api/admin/projects', [App\Http\Controllers\AdminController::class, 'projectApiGateway']);
+Route::get('/api/admin/portfolios', [App\Http\Controllers\PortfolioController::class, 'adminGateway']);
 Route::get('/api/admin/project-categories', [App\Http\Controllers\AdminController::class, 'projectCategoryApiGateway']);
-Route::get('/api/admin/project-items', [App\Http\Controllers\AdminController::class, 'projectItemApiGateway']);
+Route::get('/api/admin/projects', [App\Http\Controllers\ProjectsController::class, 'adminGateway']);
 Route::get('/api/admin/categories', [App\Http\Controllers\AdminController::class, 'categoryApiGateway']);
 Route::get('/api/admin/services', [App\Http\Controllers\AdminController::class, 'serviceApiGateway']);
 Route::get('/api/admin/case-studies', [App\Http\Controllers\AdminController::class, 'caseStudyApiGateway']);
@@ -192,7 +190,7 @@ Route::prefix('web')->name('web.')->group(function () {
     Route::get('/development', [App\Http\Controllers\WebController::class, 'development'])->name('development');
     Route::get('/ecommerce', [App\Http\Controllers\WebController::class, 'ecommerce'])->name('ecommerce');
     Route::get('/domain-hosting', [App\Http\Controllers\WebController::class, 'hosting'])->name('domain-hosting');
-    Route::get('/portfolio', [App\Http\Controllers\WebController::class, 'portfolio'])->name('portfolio');
+    Route::get('/portfolio', [App\Http\Controllers\PortfolioController::class, 'index'])->name('portfolio');
     Route::get('/seo', [App\Http\Controllers\WebController::class, 'seo'])->name('seo');
 });
 

@@ -7,8 +7,6 @@ use App\Models\CaseStudy;
 use App\Models\Faq;
 use App\Models\GalleryImage;
 use App\Models\Location;
-use App\Models\ProjectCategory;
-use App\Models\ProjectItem;
 use App\Models\Service;
 use App\Models\TeamMember;
 
@@ -39,74 +37,6 @@ class PageController extends Controller
         })->toArray();
 
         return view('pages.pages.services', compact('services'));
-    }
-
-    public function projects()
-    {
-        $items = $this->visibleProjectItems();
-
-        // First step of the /projects flow: one card per project category.
-        $categories = $this->visibleProjectCategories()
-            ->map(function ($category) use ($items) {
-                $categoryItems = $items->where('project_category_id', $category->id);
-
-                return [
-                    'id' => $category->id,
-                    'title' => $category->title,
-                    'slug' => $category->slug,
-                    'image' => $category->image ?: ($categoryItems->first()->image ?? null),
-                    'count' => $categoryItems->count(),
-                ];
-            })
-            ->values()
-            ->toArray();
-
-        return view('pages.pages.projects', compact('categories'));
-    }
-
-    public function projectCategory(ProjectCategory $projectCategory)
-    {
-        $projects = $this->visibleProjectItems()
-            ->where('project_category_id', $projectCategory->id)
-            ->values();
-
-        return view('pages.pages.project-category', [
-            'category' => $projectCategory,
-            'projects' => $projects,
-        ]);
-    }
-
-    public function projectShow(ProjectCategory $projectCategory, ProjectItem $projectItem)
-    {
-        abort_unless($projectItem->project_category_id === $projectCategory->id, 404);
-        abort_unless($this->visibleProjectItems()->contains('id', $projectItem->id), 404);
-
-        return view('pages.pages.project-show', [
-            'category' => $projectCategory,
-            'project' => $projectItem,
-        ]);
-    }
-
-    private function visibleProjectCategories()
-    {
-        // Admin (non-seed) project categories replace the seed ones.
-        $query = ProjectCategory::orderBy('sort_order')->orderBy('id');
-        if (ProjectCategory::where('seed', false)->exists()) {
-            $query->where('seed', false);
-        }
-
-        return $query->get();
-    }
-
-    private function visibleProjectItems()
-    {
-        // Admin (non-seed) projects replace the seed ones.
-        $query = ProjectItem::orderBy('sort_order')->orderBy('id');
-        if (ProjectItem::where('seed', false)->exists()) {
-            $query->where('seed', false);
-        }
-
-        return $query->get();
     }
 
     public function caseStudies()

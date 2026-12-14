@@ -2,33 +2,47 @@
 
 namespace App\Models;
 
-use App\Models\Concerns\HasSlug;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class ProjectCategory extends Model
 {
     use HasFactory;
-    use HasSlug;
 
-    protected $fillable = ['title', 'slug', 'image', 'seed', 'sort_order'];
+    protected $table = 'categories';
+
+    protected $fillable = ['name', 'title', 'type', 'seed', 'sort_order'];
+
+    protected $appends = ['title'];
 
     protected $casts = [
         'seed' => 'boolean',
     ];
 
-    protected function slugSource(): string
+    protected static function booted(): void
     {
-        return (string) $this->title;
+        static::addGlobalScope('project_category', function (Builder $builder) {
+            $builder->where('type', 'projects');
+        });
+
+        static::creating(function (self $model) {
+            $model->type = 'projects';
+        });
     }
 
-    public function projectItems()
+    public function getTitleAttribute(): ?string
     {
-        return $this->hasMany(ProjectItem::class);
+        return $this->name ?: ($this->attributes['title'] ?? null);
     }
 
-    public function items()
+    public function setTitleAttribute(string $value): void
     {
-        return $this->projectItems();
+        $this->attributes['name'] = $value;
+    }
+
+    public function projects()
+    {
+        return $this->hasMany(Project::class, 'project_category_id');
     }
 }

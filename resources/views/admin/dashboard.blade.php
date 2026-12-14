@@ -17,12 +17,12 @@
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
                 <div class="flex items-center justify-between">
-                    <p class="text-sm font-medium text-slate-500">Total Projects</p>
+                    <p class="text-sm font-medium text-slate-500">Total Portfolio</p>
                     <span class="flex size-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
                         <i class="fa-solid fa-folder-open"></i>
                     </span>
                 </div>
-                <p id="statProjects" class="mt-2 text-2xl font-extrabold text-slate-900">—</p>
+                <p id="statPortfolios" class="mt-2 text-2xl font-extrabold text-slate-900">—</p>
             </div>
             <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
                 <div class="flex items-center justify-between">
@@ -70,7 +70,7 @@
                 </div>
             </div>
 
-            {{-- Recent projects --}}
+            {{-- Recent portfolio --}}
             <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
                 <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4">
                     <h2 class="text-sm font-bold text-slate-900">Recent Portfolio</h2>
@@ -79,7 +79,7 @@
                         Manage <i class="fa-solid fa-arrow-right"></i>
                     </a>
                 </div>
-                <div id="recentProjects">
+                <div id="recentPortfolios">
                     <div class="flex items-center justify-center py-10">
                         <i class="fa-solid fa-circle-notch animate-spin text-xl text-brand-blue"></i>
                     </div>
