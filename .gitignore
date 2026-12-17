@@ -27,5 +27,6 @@ Homestead.json
 Homestead.yaml
 Thumbs.db
 /tests
+tests
 *zip
 tests
