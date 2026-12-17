@@ -13,8 +13,6 @@ class InternetHeroSlide extends Model
         'subtitle',
         'title',
         'description',
-        'link',
-        'button',
         'alt',
         'image',
         'seed',

@@ -2114,8 +2114,6 @@ class AdminController extends Controller
             'subtitle' => 'nullable|string|max:255',
             'title' => 'nullable|string|max:255',
             'description' => 'nullable|string',
-            'link' => 'nullable|string|max:500',
-            'button' => 'nullable|string|max:255',
             'alt' => 'nullable|string|max:255',
             'image' => ($creating ? 'required' : 'nullable').'|image|mimes:png,jpg,jpeg,webp|max:5120',
             'sort_order' => 'nullable|integer|min:1',

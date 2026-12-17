@@ -10,7 +10,7 @@
         <div class="rounded-xl border border-blue-100 bg-blue-50 px-5 py-4 text-sm text-blue-800">
             <i class="fa-solid fa-circle-info mr-1.5"></i>
             Slides you add here appear on the public <strong>/internet</strong> page, above the default seed content.
-            Only the <strong>image</strong> is required — subtitle, title, description, link, button text and alt text
+            Only the <strong>image</strong> is required — subtitle, title, description and alt text
             are all optional (leave them blank for an image-only slide). A wide banner image is recommended.
         </div>
 
@@ -154,13 +154,6 @@
                         <p id="errorTitle" class="mt-1 hidden text-xs text-red-500"></p>
                     </div>
                     <div>
-                        <label for="formLink" class="mb-1 block text-sm font-semibold text-slate-700">Link <span class="font-normal text-slate-400">(button link, shown only with button text — e.g. #pricing or contact)</span></label>
-                        <input type="text" id="formLink"
-                            class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
-                            placeholder="e.g. it-support">
-                        <p id="errorLink" class="mt-1 hidden text-xs text-red-500"></p>
-                    </div>
-                    <div>
                         <label for="formDescription"
                             class="mb-1 block text-sm font-semibold text-slate-700">Description</label>
                         <textarea id="formDescription" rows="3"
@@ -174,13 +167,6 @@
                             class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
                             placeholder="Image alt text for accessibility / SEO">
                         <p id="errorAlt" class="mt-1 hidden text-xs text-red-500"></p>
-                    </div>
-                    <div>
-                        <label for="formButton" class="mb-1 block text-sm font-semibold text-slate-700">Button Text</label>
-                        <input type="text" id="formButton"
-                            class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
-                            placeholder="e.g. View Pricing">
-                        <p id="errorButton" class="mt-1 hidden text-xs text-red-500"></p>
                     </div>
                     <div>
                         <label for="formImage" class="mb-1 block text-sm font-semibold text-slate-700">Image <span
@@ -332,7 +318,6 @@
                         ${s.subtitle ? `<span class="inline-block truncate rounded-full bg-blue-50 px-2.5 py-1 text-[11px] font-semibold text-blue-700">${escapeHtml(s.subtitle)}</span>` : ""}
                         <h3 class="mt-2 text-sm font-bold text-slate-900 line-clamp-2">${escapeHtml(s.title || '(Image only slide)')}</h3>
                         ${s.description ? `<p class="mt-1.5 line-clamp-2 text-xs text-slate-500">${escapeHtml(s.description)}</p>` : ""}
-                        ${s.link ? `<p class="mt-1.5 flex items-center gap-1 truncate text-xs text-blue-600"><i class="fa-solid fa-link text-[10px]"></i>${escapeHtml(s.link)}</p>` : ""}
                         <div class="mt-3 flex items-center gap-1.5 border-t border-slate-100 pt-3">
                             <button type="button" data-action="edit" data-id="${s.id}"
                                 class="flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-[11px] font-semibold text-slate-600 hover:bg-slate-50">
@@ -430,9 +415,7 @@
             const formSubtitle = document.getElementById("formSubtitle");
             const formTitle = document.getElementById("formTitle");
             const formDescription = document.getElementById("formDescription");
-            const formLink = document.getElementById("formLink");
             const formAlt = document.getElementById("formAlt");
-            const formButton = document.getElementById("formButton");
             const formImage = document.getElementById("formImage");
             const formSortOrder = document.getElementById("formSortOrder");
             const imagePreview = document.getElementById("imagePreview");
@@ -449,7 +432,7 @@
             };
 
             function clearErrors() {
-                ["errorSubtitle", "errorTitle", "errorLink", "errorDescription", "errorAlt", "errorButton", "errorImage", "errorSortOrder"].forEach
+                ["errorSubtitle", "errorTitle", "errorDescription", "errorAlt", "errorImage", "errorSortOrder"].forEach
                     (id => {
                         const el = document.getElementById(id);
                         el.textContent = "";
@@ -463,7 +446,7 @@
             }
 
             function showErrors(errors) {
-                ["subtitle", "title", "link", "description", "alt", "button", "image", "sort_order"].forEach((key) => {
+                ["subtitle", "title", "description", "alt", "image", "sort_order"].forEach((key) => {
                     if (errors[key]) {
                         const id = "error" + key.charAt(0).toUpperCase() + key.slice(1);
                         const el = document.getElementById(id);
@@ -492,9 +475,7 @@
                     formSubtitle.value = slide.subtitle || "";
                     formTitle.value = slide.title || "";
                     formDescription.value = slide.description || "";
-                    formLink.value = slide.link || "";
                     formAlt.value = slide.alt || "";
-                    formButton.value = slide.button || "";
                     formSortOrder.value = slide.sort_order || "";
                     if (slide.image) {
                         previewImg.src = slide.image;
@@ -599,10 +580,8 @@
                 fd.append("subtitle", formSubtitle.value.trim());
                 fd.append("title", formTitle.value.trim());
                 fd.append("description", formDescription.value.trim());
-                fd.append("link", formLink.value.trim());
                 if (formImage.files[0]) fd.append("image", formImage.files[0]);
                 fd.append("alt", formAlt.value.trim());
-                fd.append("button", formButton.value.trim());
                 if (formSortOrder.value) fd.append("sort_order", formSortOrder.value);
                 if (id) fd.append("_method", "POST");
 

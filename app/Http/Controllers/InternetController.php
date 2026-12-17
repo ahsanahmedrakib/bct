@@ -50,22 +50,13 @@ class InternetController extends Controller
 
             $slides = $slideQuery->orderBy('sort_order')->orderBy('id')->get();
             if ($slides->isNotEmpty()) {
-                $internetHeroSlides = $slides->map(function ($slide) {
-                    $link = $slide->link ?: null;
-                    if ($link && ! preg_match('~^(https?://|#|mailto:|tel:)~i', $link)) {
-                        $link = url('/' . ltrim($link, '/'));
-                    }
-
-                    return [
-                        'image' => $slide->image,
-                        'alt' => $slide->alt ?: null,
-                        'subtitle' => $slide->subtitle ?: null,
-                        'title' => $slide->title ?: null,
-                        'desc' => $slide->description ?: null,
-                        'link' => $link,
-                        'button' => $slide->button ?: null,
-                    ];
-                })->toArray();
+                $internetHeroSlides = $slides->map(fn ($slide) => [
+                    'image' => $slide->image,
+                    'alt' => $slide->alt ?: null,
+                    'subtitle' => $slide->subtitle ?: null,
+                    'title' => $slide->title ?: null,
+                    'desc' => $slide->description ?: null,
+                ])->toArray();
             }
         }
 
