@@ -100,6 +100,16 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('pricing-plans/{pricingPlan}', [AdminController::class, 'pricingUpdate'])->name('pricing-plans.update');
         Route::delete('pricing-plans/{pricingPlan}', [AdminController::class, 'pricingDestroy'])->middleware('superadmin')->name('pricing-plans.destroy');
 
+        Route::get('coverage/{coverage}', [AdminController::class, 'coverageShow'])->name('coverage.show');
+        Route::post('coverage', [AdminController::class, 'coverageStore'])->name('coverage.store');
+        Route::post('coverage/{coverage}', [AdminController::class, 'coverageUpdate'])->name('coverage.update');
+        Route::delete('coverage/{coverage}', [AdminController::class, 'coverageDestroy'])->middleware('superadmin')->name('coverage.destroy');
+
+        Route::get('internet-hero-slides/{internetHeroSlide}', [AdminController::class, 'internetHeroSlideShow'])->name('internet-hero-slides.show');
+        Route::post('internet-hero-slides', [AdminController::class, 'internetHeroSlideStore'])->name('internet-hero-slides.store');
+        Route::post('internet-hero-slides/{internetHeroSlide}', [AdminController::class, 'internetHeroSlideUpdate'])->name('internet-hero-slides.update');
+        Route::delete('internet-hero-slides/{internetHeroSlide}', [AdminController::class, 'internetHeroSlideDestroy'])->middleware('superadmin')->name('internet-hero-slides.destroy');
+
         Route::get('hosting-plans/{hostingPlan}', [AdminController::class, 'hostingPlanShow'])->name('hosting-plans.show');
         Route::post('hosting-plans', [AdminController::class, 'hostingPlanStore'])->name('hosting-plans.store');
         Route::post('hosting-plans/{hostingPlan}', [AdminController::class, 'hostingPlanUpdate'])->name('hosting-plans.update');

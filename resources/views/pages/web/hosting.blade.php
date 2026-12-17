@@ -52,7 +52,7 @@
         <div class="pointer-events-none absolute -top-20 right-0 size-72 rounded-full bg-blue-100/60 blur-3xl"></div>
         <div class="pointer-events-none absolute -bottom-24 left-0 size-72 rounded-full bg-blue-200/30 blur-3xl"></div>
 
-        <div class="reveal reveal-fade-up relative mx-auto max-w-365 px-6 lg:px-8" x-data="{ active: 'all' }">
+        <div class="reveal reveal-fade-up relative mx-auto max-w-365 px-6 lg:px-8" x-data="{ active: 'all', filtering: false, busy: false, selectCategory(id) { if (this.busy || String(this.active) === String(id)) return; this.busy = true; this.filtering = true; const grid = this.$refs.filterGrid; const startHeight = grid ? grid.offsetHeight : 0; if (grid) { grid.style.height = startHeight + 'px'; grid.style.overflow = 'hidden'; } setTimeout(() => { this.active = id; this.filtering = false; this.$nextTick(() => { if (!grid) { this.busy = false; return; } grid.style.height = 'auto'; const endHeight = grid.offsetHeight; grid.style.height = startHeight + 'px'; void grid.offsetHeight; grid.style.transition = 'height 0.35s ease, opacity 0.25s ease'; grid.style.height = endHeight + 'px'; setTimeout(() => { grid.style.height = ''; grid.style.overflow = ''; grid.style.transition = ''; this.busy = false; }, 360); }); }, 160); } }">
             <div class="mb-12 text-center">
                 <span
                     class="inline-flex items-center gap-2 rounded-full bg-blue-100 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-blue-700">
@@ -64,29 +64,15 @@
             </div>
 
             @if ($domainCategories->count())
-                <div class="mb-12 flex flex-wrap items-center justify-center gap-3">
-                    <button type="button" @click="active = 'all'"
-                        :class="active === 'all' ? 'bg-brand-blue text-white shadow-md' :
-                            'bg-brand-light-bg text-heading hover:bg-brand-blue hover:text-white'"
-                        class="rounded-full px-6 py-2.5 text-sm font-semibold transition-all duration-300">All</button>
-                    @foreach ($domainCategories as $category)
-                        <button type="button" @click="active = '{{ $category->id }}'"
-                            :class="active === '{{ $category->id }}' ? 'bg-brand-blue text-white shadow-md' :
-                                'bg-brand-light-bg text-heading hover:bg-brand-blue hover:text-white'"
-                            class="rounded-full px-6 py-2.5 text-sm font-semibold transition-all duration-300">{{ $category->name }}</button>
-                    @endforeach
-                </div>
+                <x-category-filter :categories="$domainCategories" />
             @endif
 
             @if ($domainPlans->count())
-                <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 transition-all duration-300 ease-out"
+                    x-ref="filterGrid" :class="filtering ? 'opacity-0' : 'opacity-100'">
                     @foreach ($domainPlans as $plan)
-                        <div x-show="active === 'all' || active === '{{ $plan->category_id }}'"
-                            x-transition:enter="transition ease-out duration-500"
-                            x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
-                            x-transition:leave="transition ease-in duration-300"
-                            x-transition:leave-start="opacity-100 scale-100" x-transition:leave-end="opacity-0 scale-95"
-                            class="group relative flex h-full flex-col overflow-hidden rounded-3xl bg-white p-7 shadow-[0_12px_40px_-14px_rgba(21,124,193,0.25)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_26px_50px_-18px_rgba(21,124,193,0.45)] {{ $plan->featured ? 'ring-2 ring-inset ring-brand-blue' : 'ring-1 ring-inset ring-blue-100 hover:ring-blue-300' }}">
+                        <div x-show="active === 'all' || String(active) === '{{ $plan->category_id }}'" x-cloak
+                            class="group relative flex h-full flex-col overflow-hidden rounded-lg bg-white p-7 shadow-[0_12px_40px_-14px_rgba(21,124,193,0.25)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_26px_50px_-18px_rgba(21,124,193,0.45)] {{ $plan->featured ? 'ring-2 ring-inset ring-brand-blue' : 'ring-1 ring-inset ring-blue-100 hover:ring-blue-300' }}">
                             {{-- Accent bar --}}
                             <div class="absolute inset-x-0 top-0 z-10 h-1.5 bg-linear-to-r from-brand-blue via-brand-hover to-brand-active"></div>
                             {{-- Soft hover glow --}}
@@ -169,7 +155,7 @@
                 </div>
             @else
                 <div
-                    class="flex flex-col items-center gap-3 rounded-3xl border-2 border-dashed border-blue-200 bg-blue-50/40 px-8 py-16 text-center">
+                    class="flex flex-col items-center gap-3 rounded-lg border-2 border-dashed border-blue-200 bg-blue-50/40 px-8 py-16 text-center">
                     <i class="fa-solid fa-globe text-4xl text-blue-300"></i>
                     <p class="text-sm font-medium text-blue-300">Domain plans are being updated. Please check back soon.</p>
                     <a href="{{ route('contact') }}"
@@ -305,7 +291,7 @@
         <div class="pointer-events-none absolute -top-20 left-1/2 size-72 -translate-x-1/2 rounded-full bg-blue-100/60 blur-3xl">
         </div>
 
-        <div class="reveal reveal-fade-up relative max-w-365 mx-auto px-6 lg:px-8" x-data="{ active: 'all' }">
+        <div class="reveal reveal-fade-up relative max-w-365 mx-auto px-6 lg:px-8" x-data="{ active: 'all', filtering: false, busy: false, selectCategory(id) { if (this.busy || String(this.active) === String(id)) return; this.busy = true; this.filtering = true; const grid = this.$refs.filterGrid; const startHeight = grid ? grid.offsetHeight : 0; if (grid) { grid.style.height = startHeight + 'px'; grid.style.overflow = 'hidden'; } setTimeout(() => { this.active = id; this.filtering = false; this.$nextTick(() => { if (!grid) { this.busy = false; return; } grid.style.height = 'auto'; const endHeight = grid.offsetHeight; grid.style.height = startHeight + 'px'; void grid.offsetHeight; grid.style.transition = 'height 0.35s ease, opacity 0.25s ease'; grid.style.height = endHeight + 'px'; setTimeout(() => { grid.style.height = ''; grid.style.overflow = ''; grid.style.transition = ''; this.busy = false; }, 360); }); }, 160); } }">
             <div class="mb-12 text-center">
                 <span
                     class="inline-flex items-center gap-2 rounded-full bg-blue-100 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-blue-700">
@@ -317,28 +303,14 @@
             </div>
 
             @if ($hostingCategories->count())
-                <div class="mb-12 flex flex-wrap items-center justify-center gap-3">
-                    <button type="button" @click="active = 'all'"
-                        :class="active === 'all' ? 'bg-brand-blue text-white shadow-md' :
-                            'bg-brand-light-bg text-heading hover:bg-brand-blue hover:text-white'"
-                        class="rounded-full px-6 py-2.5 text-sm font-semibold transition-all duration-300">All</button>
-                    @foreach ($hostingCategories as $category)
-                        <button type="button" @click="active = '{{ $category->id }}'"
-                            :class="active === '{{ $category->id }}' ? 'bg-brand-blue text-white shadow-md' :
-                                'bg-brand-light-bg text-heading hover:bg-brand-blue hover:text-white'"
-                            class="rounded-full px-6 py-2.5 text-sm font-semibold transition-all duration-300">{{ $category->name }}</button>
-                    @endforeach
-                </div>
+                <x-category-filter :categories="$hostingCategories" />
             @endif
 
-            <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 transition-all duration-300 ease-out"
+                x-ref="filterGrid" :class="filtering ? 'opacity-0' : 'opacity-100'">
                 @forelse ($hostingPlans as $plan)
-                    <div x-show="active === 'all' || active === '{{ $plan->category_id }}'"
-                        x-transition:enter="transition ease-out duration-500"
-                        x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
-                        x-transition:leave="transition ease-in duration-300"
-                        x-transition:leave-start="opacity-100 scale-100" x-transition:leave-end="opacity-0 scale-95"
-                        class="group relative flex h-full flex-col overflow-hidden rounded-3xl bg-white p-7 shadow-[0_12px_40px_-14px_rgba(21,124,193,0.25)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_26px_50px_-18px_rgba(21,124,193,0.45)] {{ $plan->featured ? 'ring-2 ring-inset ring-brand-blue' : 'ring-1 ring-inset ring-blue-100 hover:ring-blue-300' }}">
+                    <div x-show="active === 'all' || String(active) === '{{ $plan->category_id }}'" x-cloak
+                        class="group relative flex h-full flex-col overflow-hidden rounded-lg bg-white p-7 shadow-[0_12px_40px_-14px_rgba(21,124,193,0.25)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_26px_50px_-18px_rgba(21,124,193,0.45)] {{ $plan->featured ? 'ring-2 ring-inset ring-brand-blue' : 'ring-1 ring-inset ring-blue-100 hover:ring-blue-300' }}">
                         {{-- Accent bar --}}
                         <div class="absolute inset-x-0 top-0 z-10 h-1.5 bg-linear-to-r from-brand-blue via-brand-hover to-brand-active"></div>
                         {{-- Soft hover glow --}}
@@ -420,7 +392,7 @@
                 @empty
                     <div class="col-span-full text-center">
                         <div
-                            class="rounded-3xl border-2 border-dashed border-blue-200 bg-blue-50/40 px-8 py-16 flex flex-col items-center gap-3">
+                            class="rounded-lg border-2 border-dashed border-blue-200 bg-blue-50/40 px-8 py-16 flex flex-col items-center gap-3">
                             <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
                                 stroke-linejoin="round" class="size-10 text-blue-300">

@@ -10,10 +10,12 @@ class PricingPlan extends Model
     use HasFactory;
 
     protected $fillable = [
+        'category_id',
         'name',
         'price',
         'period',
         'features',
+        'link',
         'featured',
         'seed',
         'sort_order',
@@ -24,4 +26,9 @@ class PricingPlan extends Model
         'featured' => 'boolean',
         'seed' => 'boolean',
     ];
+
+    public function category()
+    {
+        return $this->belongsTo(Category::class);
+    }
 }

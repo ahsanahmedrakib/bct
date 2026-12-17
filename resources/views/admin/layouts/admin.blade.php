@@ -171,12 +171,33 @@
                 </a>
 
                 <p class="mt-4 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500">INTERNET</p>
+                <a href="{{ route('admin.categories', ['type' => 'pricing']) }}"
+                    class="mt-1 ml-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium {{ $categoryNavActive('pricing') ? 'bg-brand-blue text-white' : 'text-slate-200 hover:bg-white/10' }}"
+                    data-smooth>
+                    <i
+                        class="fa-solid fa-tags w-5 text-center {{ $categoryNavActive('pricing') ? 'text-white' : 'text-brand-blue' }}"></i>
+                    Pricing Category
+                </a>
                 <a href="{{ route('admin.pricing-plans') }}"
-                    class="mt-1 ml-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium {{ request()->routeIs('admin.pricing-plans') ? 'bg-brand-blue text-white' : 'text-slate-200 hover:bg-white/10' }}"
+                    class="mt-0.5 ml-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium {{ request()->routeIs('admin.pricing-plans') ? 'bg-brand-blue text-white' : 'text-slate-200 hover:bg-white/10' }}"
                     data-smooth>
                     <i
                         class="fa-solid fa-tags w-5 text-center {{ request()->routeIs('admin.pricing-plans') ? 'text-white' : 'text-brand-blue' }}"></i>
                     Pricing Plans
+                </a>
+                <a href="{{ route('admin.internet-hero-slides') }}"
+                    class="mt-0.5 ml-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium {{ request()->routeIs('admin.internet-hero-slides') ? 'bg-brand-blue text-white' : 'text-slate-200 hover:bg-white/10' }}"
+                    data-smooth>
+                    <i
+                        class="fa-solid fa-image w-5 text-center {{ request()->routeIs('admin.internet-hero-slides') ? 'text-white' : 'text-brand-blue' }}"></i>
+                    Hero Slides
+                </a>
+                <a href="{{ route('admin.coverage') }}"
+                    class="mt-0.5 ml-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium {{ request()->routeIs('admin.coverage') ? 'bg-brand-blue text-white' : 'text-slate-200 hover:bg-white/10' }}"
+                    data-smooth>
+                    <i
+                        class="fa-solid fa-map-location-dot w-5 text-center {{ request()->routeIs('admin.coverage') ? 'text-white' : 'text-brand-blue' }}"></i>
+                    Coverage
                 </a>
 
                 <p class="mt-4 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500">PAGES</p>

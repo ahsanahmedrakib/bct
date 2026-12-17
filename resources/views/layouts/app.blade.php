@@ -173,7 +173,7 @@
     </script>
 </head>
 
-<body class="h-full font-sans antialiased bg-white text-slate-900">
+<body class="min-h-full font-sans antialiased bg-white text-slate-900">
 
     @php
         $megaMenus = [
@@ -998,7 +998,7 @@
 
     {{-- ═══════════ NAVBAR ═══════════ --}}
     <div
-        class="nav-enter w-full bg-white border-b border-brand-subtle-border font-sans selection:bg-brand-blue selection:text-white sticky top-0 z-50 transition-[translate] duration-300 translate-y-0">
+        class="nav-enter w-full bg-white border-b border-brand-subtle-border font-sans selection:bg-brand-blue selection:text-white sticky top-0 z-50">
         <div class="mx-auto px-2 max-w-365 relative">
             <div class="flex items-center justify-between py-2">
                 {{-- Logo --}}

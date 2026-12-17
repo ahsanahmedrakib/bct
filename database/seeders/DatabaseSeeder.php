@@ -34,6 +34,8 @@ class DatabaseSeeder extends Seeder
         $this->call(GalleryImageSeeder::class);
         $this->call(BlogPostSeeder::class);
         $this->call(PricingPlanSeeder::class);
+        $this->call(InternetHeroSlideSeeder::class);
+        $this->call(CoverageAreaSeeder::class);
         $this->call(HostingPlanSeeder::class);
         $this->call(LocationSeeder::class);
         $this->call(FaqSeeder::class);

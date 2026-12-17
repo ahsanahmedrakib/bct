@@ -118,10 +118,10 @@
                         <p id="errorName" class="mt-1 hidden text-xs text-red-500"></p>
                     </div>
                     <div>
-                        <label for="formCategory" class="mb-1 block text-sm font-semibold text-slate-700">Category</label>
+                        <label for="formCategory" class="mb-1 block text-sm font-semibold text-slate-700">Category <span class="text-red-500">*</span></label>
                         <select id="formCategory"
                             class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue">
-                            <option value="">Uncategorized</option>
+                            <option value="">Select a category</option>
                         </select>
                         <p class="mt-1 text-xs text-slate-400">Plans are grouped by category on the public page.</p>
                         <p id="errorCategoryId" class="mt-1 hidden text-xs text-red-500"></p>
@@ -393,14 +393,15 @@
         // ── Validation ───────────────────────────────────────────
         const validationSchema = {
             name: { required: "Plan name is required." },
+            category_id: { required: "Please select a category." },
             price: { required: "Price is required." },
         };
 
-        const fieldEls = { name: formName, price: formPrice };
-        const touched = { name: false, price: false };
+        const fieldEls = { name: formName, category_id: formCategory, price: formPrice };
+        const touched = { name: false, category_id: false, price: false };
 
         const errorEl = (key) =>
-            document.getElementById("error" + key.charAt(0).toUpperCase() + key.slice(1));
+            document.getElementById("error" + key.split("_").map((p) => p.charAt(0).toUpperCase() + p.slice(1)).join(""));
 
         function validateField(key) {
             const el = errorEl(key);
@@ -422,13 +423,13 @@
 
         function validateAll() {
             let valid = true;
-            ["name", "price"].forEach((key) => {
+            ["name", "category_id", "price"].forEach((key) => {
                 if (!validateField(key)) valid = false;
             });
             return valid;
         }
 
-        ["name", "price"].forEach((key) => {
+        ["name", "category_id", "price"].forEach((key) => {
             fieldEls[key].addEventListener("blur", () => {
                 touched[key] = true;
                 validateField(key);
@@ -475,7 +476,7 @@
             const id = formId.value;
             const fd = new FormData();
             fd.append("name", formName.value.trim());
-            if (formCategory.value) fd.append("category_id", formCategory.value);
+            fd.append("category_id", formCategory.value || "");
             fd.append("tagline", formTagline.value.trim());
             if (formPricePrefix.value.trim()) fd.append("price_prefix", formPricePrefix.value.trim());
             fd.append("price", formPrice.value.trim());
@@ -548,7 +549,7 @@
         async function loadCategoryOptions() {
             const res = await api("/categories/options?type=hosting");
             if (res && res.ok) {
-                formCategory.innerHTML = '<option value="">Uncategorized</option>' +
+                formCategory.innerHTML = '<option value="">Select a category</option>' +
                     (res.data || []).map((c) => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join("");
             }
         }

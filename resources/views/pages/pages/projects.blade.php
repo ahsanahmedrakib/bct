@@ -24,27 +24,15 @@
                     <p class="mt-1 text-body-muted">Please check back soon.</p>
                 </div>
             @else
-                <div x-data="{ active: 'all' }">
-                    <div class="reveal reveal-fade-up flex flex-wrap items-center justify-center gap-3 mb-12">
-                        <button @click="active = 'all'"
-                            :class="active === 'all' ? 'bg-brand-blue text-white shadow-md' :
-                                'bg-brand-light-bg text-heading hover:bg-brand-blue hover:text-white'"
-                            class="px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300">All</button>
-                        @foreach ($categories as $category)
-                            <button @click="active = {{ $category->id }}"
-                                :class="active === {{ $category->id }} ? 'bg-brand-blue text-white shadow-md' :
-                                    'bg-brand-light-bg text-heading hover:bg-brand-blue hover:text-white'"
-                                class="px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300">{{ $category->title }}</button>
-                        @endforeach
-                    </div>
+                <div
+                    x-data="{ active: 'all', filtering: false, busy: false, selectCategory(id) { if (this.busy || String(this.active) === String(id)) return; this.busy = true; this.filtering = true; const grid = this.$refs.filterGrid; const startHeight = grid ? grid.offsetHeight : 0; if (grid) { grid.style.height = startHeight + 'px'; grid.style.overflow = 'hidden'; } setTimeout(() => { this.active = id; this.filtering = false; this.$nextTick(() => { if (!grid) { this.busy = false; return; } grid.style.height = 'auto'; const endHeight = grid.offsetHeight; grid.style.height = startHeight + 'px'; void grid.offsetHeight; grid.style.transition = 'height 0.35s ease, opacity 0.25s ease'; grid.style.height = endHeight + 'px'; setTimeout(() => { grid.style.height = ''; grid.style.overflow = ''; grid.style.transition = ''; this.busy = false; }, 360); }); }, 160); } }">
+                    <x-category-filter :categories="$categories" label-key="title"
+                        class="reveal reveal-fade-up flex flex-wrap items-center justify-center gap-3 mb-12" />
 
-                    <div class="reveal reveal-fade-up grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="reveal reveal-fade-up grid sm:grid-cols-2 lg:grid-cols-3 gap-8 transition-all duration-300 ease-out"
+                        x-ref="filterGrid" :class="filtering ? 'opacity-0' : 'opacity-100'">
                         @foreach ($projects as $item)
-                            <div x-show="active === 'all' || active === {{ $item['category_id'] }}"
-                                x-transition:enter="transition ease-out duration-500"
-                                x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
-                                x-transition:leave="transition ease-in duration-300"
-                                x-transition:leave-start="opacity-100 scale-100" x-transition:leave-end="opacity-0 scale-95">
+                            <div x-show="active === 'all' || String(active) === '{{ $item['category_id'] }}'" x-cloak>
                                 @include('partials.media-card', [
                                     'image' => $item['image'],
                                     'title' => $item['title'],

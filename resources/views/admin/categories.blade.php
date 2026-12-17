@@ -2,7 +2,7 @@
 
 @section('title', 'Categories | Admin Panel')
 @section('pageTitle', 'Categories')
-@section('pageSubtitle', 'Manage categories used by portfolio, hosting, domain plans and projects')
+@section('pageSubtitle', 'Manage categories used by portfolio, hosting, domain, pricing plans and projects')
 
 @section('content')
     <div data-admin-page class="space-y-6">
@@ -124,7 +124,7 @@
             <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4">
                 <div>
                     <h3 id="modalTitle" class="text-sm font-bold text-slate-900">Add Category</h3>
-                    <p class="mt-0.5 text-xs text-slate-500">Categories group your portfolio, hosting and domain plans</p>
+                    <p class="mt-0.5 text-xs text-slate-500">Categories group your portfolio, hosting, domain and pricing plans</p>
                 </div>
                 <button type="button" data-close-modal
                     class="flex size-8 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600">
@@ -208,10 +208,11 @@
             return d.toLocaleString(undefined, { year: "numeric", month: "short", day: "numeric" });
         };
 
-        const sectionLabels = { web: "Web", hosting: "Hosting", domain: "Domain", "case-study": "Case Studies", projects: "Projects" };
+        const sectionLabels = { web: "Web", hosting: "Hosting", domain: "Domain", "case-study": "Case Studies", projects: "Projects", pricing: "Pricing" };
         const itemCount = (c) => {
             if (c.type === "hosting") return c.hosting_plans_count ?? 0;
             if (c.type === "domain") return c.domain_plans_count ?? 0;
+            if (c.type === "pricing") return c.pricing_plans_count ?? 0;
             if (c.type === "case-study") return c.case_studies_count ?? 0;
             if (c.type === "projects") return c.projects_count ?? 0;
             return c.portfolios_count ?? 0;
@@ -234,7 +235,7 @@
         const statTotal = document.getElementById("statTotal");
         const statShown = document.getElementById("statShown");
 
-        const knownTypes = ["web", "hosting", "domain", "case-study", "projects"];
+        const knownTypes = ["web", "hosting", "domain", "case-study", "projects", "pricing"];
         const requestedType = new URLSearchParams(window.location.search).get("type");
         const forcedType = knownTypes.includes(requestedType) ? requestedType : "web";
 

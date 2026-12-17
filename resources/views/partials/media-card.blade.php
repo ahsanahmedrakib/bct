@@ -7,7 +7,7 @@
 @endphp
 
 <{{ $tag }} @if ($url) href="{{ $url }}" @endif
-    class="group relative block overflow-hidden rounded-2xl {{ $url ? 'cursor-pointer' : '' }}">
+    class="group relative block overflow-hidden rounded-lg {{ $url ? 'cursor-pointer' : '' }}">
     @if (!empty($imageSrc))
         <img src="{{ $imageSrc }}" alt="{{ $title }}"
             class="w-full h-72 object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy" />

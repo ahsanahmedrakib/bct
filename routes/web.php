@@ -9,7 +9,7 @@ Route::get('/projects', [App\Http\Controllers\ProjectsController::class, 'index'
 Route::get('/projects/{project:slug}', [App\Http\Controllers\ProjectsController::class, 'show'])->name('pages.projects.show');
 Route::get('/case-studies', [App\Http\Controllers\PageController::class, 'caseStudies'])->name('pages.case-studies');
 Route::get('/case-studies/{caseStudy:slug}', [App\Http\Controllers\PageController::class, 'caseStudyShow'])->name('pages.case-study-show');
-Route::redirect('/pricing', '/bct-internet#pricing')->name('pages.pricing');
+Route::redirect('/pricing', '/internet#pricing')->name('pages.pricing');
 Route::get('/team', [App\Http\Controllers\PageController::class, 'team'])->name('pages.team');
 Route::get('/faq', [App\Http\Controllers\PageController::class, 'faq'])->name('pages.faq');
 Route::get('/gallery', [App\Http\Controllers\PageController::class, 'gallery'])->name('pages.gallery');
@@ -40,6 +40,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/gallery', [App\Http\Controllers\AdminController::class, 'galleryView'])->name('gallery');
     Route::get('/blogs', [App\Http\Controllers\AdminController::class, 'blogView'])->name('blogs');
     Route::get('/pricing-plans', [App\Http\Controllers\AdminController::class, 'pricingView'])->name('pricing-plans');
+    Route::get('/internet-hero-slides', [App\Http\Controllers\AdminController::class, 'internetHeroSlideView'])->name('internet-hero-slides');
+    Route::get('/coverage', [App\Http\Controllers\AdminController::class, 'coverageView'])->name('coverage');
     Route::get('/hosting-plans', [App\Http\Controllers\AdminController::class, 'hostingPlanView'])->name('hosting-plans');
     Route::get('/domain-plans', [App\Http\Controllers\AdminController::class, 'domainPlanView'])->name('domain-plans');
     Route::get('/footer', [App\Http\Controllers\AdminController::class, 'footerView'])->name('footer');
@@ -60,6 +62,8 @@ Route::get('/api/admin/hero-slides', [App\Http\Controllers\AdminController::clas
 Route::get('/api/admin/gallery', [App\Http\Controllers\AdminController::class, 'galleryApiGateway']);
 Route::get('/api/admin/blogs', [App\Http\Controllers\AdminController::class, 'blogApiGateway']);
 Route::get('/api/admin/pricing-plans', [App\Http\Controllers\AdminController::class, 'pricingApiGateway']);
+Route::get('/api/admin/internet-hero-slides', [App\Http\Controllers\AdminController::class, 'internetHeroSlideApiGateway']);
+Route::get('/api/admin/coverage', [App\Http\Controllers\AdminController::class, 'coverageApiGateway']);
 Route::get('/api/admin/hosting-plans', [App\Http\Controllers\AdminController::class, 'hostingPlanApiGateway']);
 Route::get('/api/admin/domain-plans', [App\Http\Controllers\AdminController::class, 'domainPlanApiGateway']);
 Route::get('/api/admin/footer', [App\Http\Controllers\AdminController::class, 'footerApiGateway']);
@@ -144,6 +148,7 @@ Route::prefix('voice')->name('voice.')->group(function () {
 Route::get('/internet', [App\Http\Controllers\InternetController::class, 'index'])->name('internet');
 Route::get('/bct-internet', [App\Http\Controllers\InternetController::class, 'bctInternet'])->name('bct-internet');
 Route::prefix('internet')->name('internet.')->group(function () {
+    Route::get('/coverage', [App\Http\Controllers\InternetController::class, 'coverage'])->name('coverage');
     Route::get('/4g-5g-internet', [App\Http\Controllers\InternetController::class, 'fourFiveG'])->name('4g-5g');
     Route::get('/cel-fi', [App\Http\Controllers\InternetController::class, 'celFi'])->name('cel-fi');
     Route::get('/starlink', [App\Http\Controllers\InternetController::class, 'starlink'])->name('starlink');

@@ -105,30 +105,6 @@ document.addEventListener("DOMContentLoaded", function () {
         reveals.forEach((el) => el.classList.add("in-view"));
     }
 
-    // ── Navbar hide on scroll down, show on scroll up ──
-    const navWrapper = document.querySelector(".nav-enter");
-    let lastScrollY = 0;
-    if (navWrapper) {
-        window.addEventListener(
-            "scroll",
-            function () {
-                const y = window.scrollY;
-                if (y < 10) {
-                    navWrapper.classList.remove("-translate-y-full");
-                    navWrapper.classList.add("translate-y-0");
-                } else if (y > lastScrollY + 5) {
-                    navWrapper.classList.add("-translate-y-full");
-                    navWrapper.classList.remove("translate-y-0");
-                } else if (y < lastScrollY - 5) {
-                    navWrapper.classList.remove("-translate-y-full");
-                    navWrapper.classList.add("translate-y-0");
-                }
-                lastScrollY = y;
-            },
-            { passive: true },
-        );
-    }
-
     // ── Mobile nav toggle ──
     const toggleBtn = document.getElementById("mobileToggle");
     const drawer = document.getElementById("mobileDrawer");

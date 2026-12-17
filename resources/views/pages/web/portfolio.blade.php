@@ -50,30 +50,18 @@
                 </h2>
             </div>
 
-            <div x-data="{ active: 'all' }">
+            <div
+                x-data="{ active: 'all', filtering: false, busy: false, selectCategory(id) { if (this.busy || String(this.active) === String(id)) return; this.busy = true; this.filtering = true; const grid = this.$refs.filterGrid; const startHeight = grid ? grid.offsetHeight : 0; if (grid) { grid.style.height = startHeight + 'px'; grid.style.overflow = 'hidden'; } setTimeout(() => { this.active = id; this.filtering = false; this.$nextTick(() => { if (!grid) { this.busy = false; return; } grid.style.height = 'auto'; const endHeight = grid.offsetHeight; grid.style.height = startHeight + 'px'; void grid.offsetHeight; grid.style.transition = 'height 0.35s ease, opacity 0.25s ease'; grid.style.height = endHeight + 'px'; setTimeout(() => { grid.style.height = ''; grid.style.overflow = ''; grid.style.transition = ''; this.busy = false; }, 360); }); }, 160); } }">
                 {{-- Filter Buttons --}}
-                <div class="reveal reveal-fade-up flex flex-wrap items-center justify-center gap-3 mb-12">
-                    <button @click="active = 'all'"
-                        :class="active === 'all' ? 'bg-brand-blue text-white shadow-md' :
-                            'bg-brand-light-bg text-heading hover:bg-brand-blue hover:text-white'"
-                        class="px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300">All</button>
-                    @foreach ($categories as $category)
-                        <button @click="active = '{{ $category->name }}'"
-                            :class="active === '{{ $category->name }}' ? 'bg-brand-blue text-white shadow-md' :
-                                'bg-brand-light-bg text-heading hover:bg-brand-blue hover:text-white'"
-                            class="px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300">{{ $category->name }}</button>
-                    @endforeach
-                </div>
+                <x-category-filter :categories="$categories" value-key="name"
+                    class="reveal reveal-fade-up flex flex-wrap items-center justify-center gap-3 mb-12" />
 
-                <div class="reveal reveal-fade-up grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="reveal reveal-fade-up grid sm:grid-cols-2 lg:grid-cols-3 gap-8 transition-all duration-300 ease-out"
+                    x-ref="filterGrid" :class="filtering ? 'opacity-0' : 'opacity-100'">
                     @foreach ($portfolios as $item)
                         <a href="{{ $item->url }}" target="_blank" rel="noopener noreferrer"
-                            x-show="active === 'all' || active === '{{ $item->category?->name }}'"
-                            x-transition:enter="transition ease-out duration-500"
-                            x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
-                            x-transition:leave="transition ease-in duration-300"
-                            x-transition:leave-start="opacity-100 scale-100" x-transition:leave-end="opacity-0 scale-95"
-                            class="group relative overflow-hidden rounded-2xl cursor-pointer">
+                            x-show="active === 'all' || String(active) === '{{ $item->category?->name }}'" x-cloak
+                            class="group relative overflow-hidden rounded-lg cursor-pointer">
                             <img src="{{ $item->image }}" alt="{{ $item->title }}"
                                 class="w-full h-72 object-cover group-hover:scale-110 transition-transform duration-500" />
                             <div

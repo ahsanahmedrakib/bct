@@ -30,6 +30,11 @@ class Category extends Model
         return $this->hasMany(DomainPlan::class);
     }
 
+    public function pricingPlans()
+    {
+        return $this->hasMany(PricingPlan::class);
+    }
+
     public function caseStudies()
     {
         return $this->hasMany(CaseStudy::class);

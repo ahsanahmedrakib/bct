@@ -6,12 +6,14 @@ use App\Models\Category;
 use App\Models\BlogPost;
 use App\Models\CaseStudy;
 use App\Models\ContactMessage;
+use App\Models\CoverageArea;
 use App\Models\DomainPlan;
 use App\Models\FooterLink;
 use App\Models\FooterSetting;
 use App\Models\GalleryImage;
 use App\Models\HeroSlide;
 use App\Models\HostingPlan;
+use App\Models\InternetHeroSlide;
 use App\Models\Location;
 use App\Models\Faq;
 use App\Models\MarqueeItem;
@@ -24,6 +26,7 @@ use App\Models\TeamMember;
 use App\Models\Testimonial;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 
@@ -48,7 +51,23 @@ class AdminController extends Controller
      */
     private function categoryTypes(): array
     {
-        return ['web', 'hosting', 'domain', 'case-study', 'projects'];
+        return ['web', 'hosting', 'domain', 'case-study', 'projects', 'pricing'];
+    }
+
+    /**
+     * Relations to count for a category. The pricing_plans.category_id
+     * relation is only counted once its column exists, so the categories
+     * pages keep working on servers where the live SQL has not run yet.
+     */
+    private function categoryCountRelations(): array
+    {
+        $relations = ['portfolios', 'hostingPlans', 'domainPlans', 'caseStudies', 'projects'];
+
+        if (Schema::hasColumn('pricing_plans', 'category_id')) {
+            $relations[] = 'pricingPlans';
+        }
+
+        return $relations;
     }
 
     /**
@@ -187,7 +206,7 @@ class AdminController extends Controller
 
     public function categoryIndex(Request $request)
     {
-        $query = Category::where('seed', false)->withCount(['portfolios', 'hostingPlans', 'domainPlans', 'caseStudies', 'projects']);
+        $query = Category::where('seed', false)->withCount($this->categoryCountRelations());
 
         if ($request->filled('search')) {
             $query->where('name', 'like', "%{$request->search}%");
@@ -238,7 +257,7 @@ class AdminController extends Controller
 
         return response()->json([
             'success' => true,
-            'data' => $category->loadCount(['portfolios', 'hostingPlans', 'domainPlans', 'caseStudies', 'projects']),
+            'data' => $category->loadCount($this->categoryCountRelations()),
         ]);
     }
 
@@ -253,7 +272,7 @@ class AdminController extends Controller
                 'required', 'string', 'max:255',
                 Rule::unique('categories', 'name')->where(fn ($q) => $q->where('type', $type)),
             ],
-            'type' => 'nullable|string|in:web,hosting,domain,case-study,projects',
+            'type' => 'nullable|string|in:web,hosting,domain,case-study,projects,pricing',
             'sort_order' => 'nullable|integer|min:1',
         ], [
             'name.required' => 'Category name is required.',
@@ -301,7 +320,7 @@ class AdminController extends Controller
                     ->where(fn ($q) => $q->where('type', $type))
                     ->ignore($category->id),
             ],
-            'type' => 'nullable|string|in:web,hosting,domain,case-study,projects',
+            'type' => 'nullable|string|in:web,hosting,domain,case-study,projects,pricing',
             'sort_order' => 'nullable|integer|min:1',
         ], [
             'name.required' => 'Category name is required.',
@@ -341,6 +360,7 @@ class AdminController extends Controller
         $inUse = $category->portfolios()->count()
             + $category->hostingPlans()->count()
             + $category->domainPlans()->count()
+            + (Schema::hasColumn('pricing_plans', 'category_id') ? $category->pricingPlans()->count() : 0)
             + $category->caseStudies()->count()
             + $category->projects()->count();
 
@@ -1874,6 +1894,14 @@ class AdminController extends Controller
     {
         $query = PricingPlan::where('seed', false);
 
+        if (Schema::hasColumn('pricing_plans', 'category_id')) {
+            $query->with('category');
+
+            if ($request->filled('category_id')) {
+                $query->where('category_id', $request->category_id);
+            }
+        }
+
         $plans = $query->orderBy('sort_order')->orderBy('id')->get();
 
         return response()->json([
@@ -1885,15 +1913,20 @@ class AdminController extends Controller
     public function pricingStore(Request $request)
     {
         $validator = Validator::make($request->all(), [
+            'category_id' => ['required', 'integer', Rule::exists('categories', 'id')->where('type', 'pricing')],
+            'link' => 'nullable|string|max:1000',
             'name' => 'required|string|max:255',
             'price' => 'required|string|max:255',
-            'period' => 'nullable|string|max:255',
+            'period' => ['nullable', 'string', Rule::in(['/Monthly', '/Yearly', 'Monthly', 'Yearly', 'monthly', 'yearly'])],
             'features' => 'nullable|string',
             'featured' => 'nullable|boolean',
             'sort_order' => 'nullable|integer|min:1',
         ], [
+            'category_id.required' => 'Please select a category.',
+            'category_id.exists' => 'Selected category is invalid.',
             'name.required' => 'Plan name is required.',
             'price.required' => 'Price is required.',
+            'period.in' => 'Please select Monthly or Yearly.',
         ]);
 
         if ($validator->fails()) {
@@ -1924,6 +1957,10 @@ class AdminController extends Controller
             ], 403);
         }
 
+        if (Schema::hasColumn('pricing_plans', 'category_id')) {
+            $pricingPlan->load('category');
+        }
+
         return response()->json([
             'success' => true,
             'data' => $pricingPlan,
@@ -1940,15 +1977,20 @@ class AdminController extends Controller
         }
 
         $validator = Validator::make($request->all(), [
+            'category_id' => ['required', 'integer', Rule::exists('categories', 'id')->where('type', 'pricing')],
+            'link' => 'nullable|string|max:1000',
             'name' => 'required|string|max:255',
             'price' => 'required|string|max:255',
-            'period' => 'nullable|string|max:255',
+            'period' => ['nullable', 'string', Rule::in(['/Monthly', '/Yearly', 'Monthly', 'Yearly', 'monthly', 'yearly'])],
             'features' => 'nullable|string',
             'featured' => 'nullable|boolean',
             'sort_order' => 'nullable|integer|min:1',
         ], [
+            'category_id.required' => 'Please select a category.',
+            'category_id.exists' => 'Selected category is invalid.',
             'name.required' => 'Plan name is required.',
             'price.required' => 'Price is required.',
+            'period.in' => 'Please select Monthly or Yearly.',
         ]);
 
         if ($validator->fails()) {
@@ -1986,13 +2028,223 @@ class AdminController extends Controller
 
     private function buildPricingData(array $data): array
     {
+        // Until the live SQL adds pricing_plans.category_id / link, drop
+        // those fields so plan create/update keep working.
+        if (! Schema::hasColumn('pricing_plans', 'category_id')) {
+            unset($data['category_id']);
+        }
+
+        if (! Schema::hasColumn('pricing_plans', 'link')) {
+            unset($data['link']);
+        }
+
         $data['featured'] = isset($data['featured']) && $data['featured'];
+
+        // Normalize the billing period to the canonical /Monthly or /Yearly.
+        if (array_key_exists('period', $data)) {
+            $period = is_string($data['period'] ?? null) ? trim($data['period']) : '';
+            if ($period === '') {
+                $data['period'] = null;
+            } elseif (stripos($period, 'year') !== false) {
+                $data['period'] = '/Yearly';
+            } elseif (stripos($period, 'month') !== false) {
+                $data['period'] = '/Monthly';
+            }
+        }
+
         if (isset($data['features']) && is_string($data['features'])) {
             $lines = array_filter(array_map('trim', explode("\n", $data['features'])), fn ($line) => $line !== '');
             $data['features'] = array_values($lines);
         }
 
         return $data;
+    }
+
+    // ── Internet Hero Slides CRUD ────────────────────────────
+
+    public function internetHeroSlideApiGateway(Request $request)
+    {
+        if ($request->expectsJson()) {
+            if (auth('admin')->check()) {
+                return $this->internetHeroSlideIndex($request);
+            }
+
+            return response()->json([
+                'message' => 'Unauthenticated.',
+            ], 401);
+        }
+
+        return $this->internetHeroSlideView();
+    }
+
+    public function internetHeroSlideView()
+    {
+        return view('admin.internet-hero-slides');
+    }
+
+    public function internetHeroSlideIndex(Request $request)
+    {
+        $query = InternetHeroSlide::where('seed', false);
+
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->where(function ($q) use ($search) {
+                $q->where('title', 'like', "%{$search}%")
+                    ->orWhere('subtitle', 'like', "%{$search}%");
+            });
+        }
+
+        $slides = $query->orderBy('sort_order')->orderBy('id')->paginate($this->perPage($request));
+
+        return response()->json([
+            'success' => true,
+            'data' => $slides->items(),
+            'pagination' => [
+                'total' => $slides->total(),
+                'per_page' => $slides->perPage(),
+                'current_page' => $slides->currentPage(),
+                'last_page' => $slides->lastPage(),
+            ],
+        ]);
+    }
+
+    private function internetHeroSlideRules(bool $creating): array
+    {
+        return [
+            'subtitle' => 'nullable|string|max:255',
+            'title' => 'nullable|string|max:255',
+            'description' => 'nullable|string',
+            'link' => 'nullable|string|max:500',
+            'button' => 'nullable|string|max:255',
+            'alt' => 'nullable|string|max:255',
+            'image' => ($creating ? 'required' : 'nullable').'|image|mimes:png,jpg,jpeg,webp|max:5120',
+            'sort_order' => 'nullable|integer|min:1',
+        ];
+    }
+
+    private function moveInternetHeroSlideImage(\Illuminate\Http\UploadedFile $file): string
+    {
+        $directory = public_path('images/internet/hero-slides');
+        if (! file_exists($directory)) {
+            mkdir($directory, 0755, true);
+        }
+
+        $filename = time().'_'.preg_replace('/\s+/', '_', strtolower(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME))).'.'.$file->getClientOriginalExtension();
+        $file->move($directory, $filename);
+
+        return '/images/internet/hero-slides/'.$filename;
+    }
+
+    private function deleteInternetHeroSlideImage(?string $image): void
+    {
+        if ($image && str_starts_with($image, '/images/internet/hero-slides/') && file_exists(public_path($image))) {
+            unlink(public_path($image));
+        }
+    }
+
+    public function internetHeroSlideStore(Request $request)
+    {
+        $validator = Validator::make($request->all(), $this->internetHeroSlideRules(true), [
+            'image.required' => 'Slide image is required.',
+            'image.image' => 'File must be an image.',
+            'image.mimes' => 'Image must be PNG, JPG, JPEG, or WebP.',
+            'image.max' => 'Image must not exceed 5MB.',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'success' => false,
+                'errors' => $validator->errors(),
+            ], 422);
+        }
+
+        $data = $validator->validated();
+        $data['seed'] = false;
+
+        if ($request->hasFile('image')) {
+            $data['image'] = $this->moveInternetHeroSlideImage($request->file('image'));
+        }
+
+        $slide = InternetHeroSlide::create($data);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Internet hero slide created successfully.',
+            'data' => $slide,
+        ], 201);
+    }
+
+    public function internetHeroSlideShow(InternetHeroSlide $internetHeroSlide)
+    {
+        if ($internetHeroSlide->seed) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Seed internet hero slides cannot be managed.',
+            ], 403);
+        }
+
+        return response()->json([
+            'success' => true,
+            'data' => $internetHeroSlide,
+        ]);
+    }
+
+    public function internetHeroSlideUpdate(Request $request, InternetHeroSlide $internetHeroSlide)
+    {
+        if ($internetHeroSlide->seed) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Seed internet hero slides cannot be managed.',
+            ], 403);
+        }
+
+        $validator = Validator::make($request->all(), $this->internetHeroSlideRules(false), [
+            'image.image' => 'File must be an image.',
+            'image.mimes' => 'Image must be PNG, JPG, JPEG, or WebP.',
+            'image.max' => 'Image must not exceed 5MB.',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'success' => false,
+                'errors' => $validator->errors(),
+            ], 422);
+        }
+
+        $data = $validator->validated();
+
+        if ($request->hasFile('image')) {
+            $this->deleteInternetHeroSlideImage($internetHeroSlide->image);
+            $data['image'] = $this->moveInternetHeroSlideImage($request->file('image'));
+        } else {
+            unset($data['image']);
+        }
+
+        $internetHeroSlide->update($data);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Internet hero slide updated successfully.',
+            'data' => $internetHeroSlide,
+        ]);
+    }
+
+    public function internetHeroSlideDestroy(InternetHeroSlide $internetHeroSlide)
+    {
+        if ($internetHeroSlide->seed) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Seed internet hero slides cannot be managed.',
+            ], 403);
+        }
+
+        $this->deleteInternetHeroSlideImage($internetHeroSlide->image);
+        $internetHeroSlide->delete();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Internet hero slide deleted successfully.',
+        ]);
     }
 
     // ── Hosting Plans CRUD ─────────────────────────────────
@@ -2039,7 +2291,7 @@ class AdminController extends Controller
     public function hostingPlanStore(Request $request)
     {
         $validator = Validator::make($request->all(), [
-            'category_id' => ['nullable', 'integer', Rule::exists('categories', 'id')->where('type', 'hosting')],
+            'category_id' => ['required', 'integer', Rule::exists('categories', 'id')->where('type', 'hosting')],
             'name' => 'required|string|max:255',
             'tagline' => 'nullable|string|max:255',
             'price' => 'required|string|max:255',
@@ -2050,6 +2302,8 @@ class AdminController extends Controller
             'featured' => 'nullable|boolean',
             'sort_order' => 'nullable|integer|min:1',
         ], [
+            'category_id.required' => 'Please select a category.',
+            'category_id.exists' => 'Selected category is invalid.',
             'name.required' => 'Plan name is required.',
             'price.required' => 'Price is required.',
         ]);
@@ -2098,7 +2352,7 @@ class AdminController extends Controller
         }
 
         $validator = Validator::make($request->all(), [
-            'category_id' => ['nullable', 'integer', Rule::exists('categories', 'id')->where('type', 'hosting')],
+            'category_id' => ['required', 'integer', Rule::exists('categories', 'id')->where('type', 'hosting')],
             'name' => 'required|string|max:255',
             'tagline' => 'nullable|string|max:255',
             'price' => 'required|string|max:255',
@@ -2109,6 +2363,8 @@ class AdminController extends Controller
             'featured' => 'nullable|boolean',
             'sort_order' => 'nullable|integer|min:1',
         ], [
+            'category_id.required' => 'Please select a category.',
+            'category_id.exists' => 'Selected category is invalid.',
             'name.required' => 'Plan name is required.',
             'price.required' => 'Price is required.',
         ]);
@@ -2201,7 +2457,7 @@ class AdminController extends Controller
     public function domainPlanStore(Request $request)
     {
         $validator = Validator::make($request->all(), [
-            'category_id' => ['nullable', 'integer', Rule::exists('categories', 'id')->where('type', 'domain')],
+            'category_id' => ['required', 'integer', Rule::exists('categories', 'id')->where('type', 'domain')],
             'name' => 'required|string|max:255',
             'tagline' => 'nullable|string|max:255',
             'price' => 'required|string|max:255',
@@ -2212,6 +2468,8 @@ class AdminController extends Controller
             'featured' => 'nullable|boolean',
             'sort_order' => 'nullable|integer|min:1',
         ], [
+            'category_id.required' => 'Please select a category.',
+            'category_id.exists' => 'Selected category is invalid.',
             'name.required' => 'Plan name is required.',
             'price.required' => 'Price is required.',
         ]);
@@ -2260,7 +2518,7 @@ class AdminController extends Controller
         }
 
         $validator = Validator::make($request->all(), [
-            'category_id' => ['nullable', 'integer', Rule::exists('categories', 'id')->where('type', 'domain')],
+            'category_id' => ['required', 'integer', Rule::exists('categories', 'id')->where('type', 'domain')],
             'name' => 'required|string|max:255',
             'tagline' => 'nullable|string|max:255',
             'price' => 'required|string|max:255',
@@ -2271,6 +2529,8 @@ class AdminController extends Controller
             'featured' => 'nullable|boolean',
             'sort_order' => 'nullable|integer|min:1',
         ], [
+            'category_id.required' => 'Please select a category.',
+            'category_id.exists' => 'Selected category is invalid.',
             'name.required' => 'Plan name is required.',
             'price.required' => 'Price is required.',
         ]);
@@ -3128,6 +3388,154 @@ class AdminController extends Controller
         ]);
     }
 
+    // ── Internet Coverage Areas CRUD ─────────────────────────
+
+    public function coverageApiGateway(Request $request)
+    {
+        if ($request->expectsJson()) {
+            if (auth('admin')->check()) {
+                return $this->coverageIndex($request);
+            }
+
+            return response()->json([
+                'message' => 'Unauthenticated.',
+            ], 401);
+        }
+
+        return $this->coverageView();
+    }
+
+    public function coverageView()
+    {
+        return view('admin.coverage');
+    }
+
+    public function coverageIndex(Request $request)
+    {
+        $query = CoverageArea::where('seed', false);
+
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                    ->orWhere('region', 'like', "%{$search}%");
+            });
+        }
+
+        $areas = $query->orderBy('sort_order')->orderBy('id')->get();
+
+        return response()->json([
+            'success' => true,
+            'data' => $areas,
+        ]);
+    }
+
+    public function coverageStore(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'region' => 'required|string|max:255',
+            'name' => 'required|string|max:255',
+            'sort_order' => 'nullable|integer|min:1',
+        ], [
+            'region.required' => 'Region is required.',
+            'name.required' => 'Area name is required.',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'success' => false,
+                'errors' => $validator->errors(),
+            ], 422);
+        }
+
+        $area = CoverageArea::create([
+            'region' => $request->region,
+            'name' => $request->name,
+            'sort_order' => (int) $request->input('sort_order', 0),
+            'seed' => false,
+        ]);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Coverage area created successfully.',
+            'data' => $area,
+        ], 201);
+    }
+
+    public function coverageShow(CoverageArea $coverage)
+    {
+        if ($coverage->seed) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Seed coverage areas cannot be managed.',
+            ], 403);
+        }
+
+        return response()->json([
+            'success' => true,
+            'data' => $coverage,
+        ]);
+    }
+
+    public function coverageUpdate(Request $request, CoverageArea $coverage)
+    {
+        if ($coverage->seed) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Seed coverage areas cannot be managed.',
+            ], 403);
+        }
+
+        $validator = Validator::make($request->all(), [
+            'region' => 'required|string|max:255',
+            'name' => 'required|string|max:255',
+            'sort_order' => 'nullable|integer|min:1',
+        ], [
+            'region.required' => 'Region is required.',
+            'name.required' => 'Area name is required.',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'success' => false,
+                'errors' => $validator->errors(),
+            ], 422);
+        }
+
+        $data = [
+            'region' => $request->region,
+            'name' => $request->name,
+        ];
+        if ($request->filled('sort_order')) {
+            $data['sort_order'] = (int) $request->input('sort_order');
+        }
+
+        $coverage->update($data);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Coverage area updated successfully.',
+            'data' => $coverage,
+        ]);
+    }
+
+    public function coverageDestroy(CoverageArea $coverage)
+    {
+        if ($coverage->seed) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Seed coverage areas cannot be managed.',
+            ], 403);
+        }
+
+        $coverage->delete();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Coverage area deleted successfully.',
+        ]);
+    }
+
     // ── Drag & drop ordering ──────────────────────────────────
 
     /**
@@ -3161,12 +3569,14 @@ class AdminController extends Controller
             'case-studies' => CaseStudy::class,
             'team' => TeamMember::class,
             'hero-slides' => HeroSlide::class,
+            'internet-hero-slides' => InternetHeroSlide::class,
             'gallery' => GalleryImage::class,
             'blogs' => BlogPost::class,
             'pricing-plans' => PricingPlan::class,
             'hosting-plans' => HostingPlan::class,
             'domain-plans' => DomainPlan::class,
             'locations' => Location::class,
+            'coverage' => CoverageArea::class,
             'faqs' => Faq::class,
             'testimonials' => Testimonial::class,
             'marquee' => MarqueeItem::class,
