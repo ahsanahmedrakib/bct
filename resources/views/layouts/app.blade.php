@@ -25,15 +25,17 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="@yield('og_title', 'Bismillah Computer & Technology | IT Solutions')">
     <meta property="og:description" content="@yield('og_description', 'Enterprise IT solutions, cloud services, cyber security, voice & internet solutions in Bangladesh.')">
-    <meta property="og:image" content="@yield('og_image', asset('/og-image.png'))">
-    <meta property="og:url" content="@yield('og_url', url('/'))">
+    <meta property="og:image" content="@yield('og_image', asset('/og-image.jpg'))">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="@yield('og_url', url()->current())">
     <meta property="og:site_name" content="Bismillah Computer & Technology">
 
     {{-- Twitter Card --}}
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="@yield('twitter_title', 'Bismillah Computer & Technology | IT Solutions')">
     <meta name="twitter:description" content="@yield('twitter_description', 'Enterprise IT solutions, cloud services, cyber security, voice & internet solutions in Bangladesh.')">
-    <meta name="twitter:image" content="@yield('twitter_image', asset('/og-image.png'))">
+    <meta name="twitter:image" content="@yield('twitter_image', asset('/og-image.jpg'))">
 
     {{-- Schema.org JSON-LD --}}
     @php
