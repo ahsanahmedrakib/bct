@@ -7,12 +7,11 @@ use App\Models\BlogPost;
 use App\Models\CaseStudy;
 use App\Models\ContactMessage;
 use App\Models\CoverageArea;
-use App\Models\DomainPlan;
+use App\Models\DomainHostingPlan;
 use App\Models\FooterLink;
 use App\Models\FooterSetting;
 use App\Models\GalleryImage;
 use App\Models\HeroSlide;
-use App\Models\HostingPlan;
 use App\Models\InternetHeroSlide;
 use App\Models\Location;
 use App\Models\Faq;
@@ -51,7 +50,7 @@ class AdminController extends Controller
      */
     private function categoryTypes(): array
     {
-        return ['web', 'hosting', 'domain', 'case-study', 'projects', 'pricing'];
+        return ['web', 'domain-hosting', 'case-study', 'projects', 'pricing'];
     }
 
     /**
@@ -61,7 +60,7 @@ class AdminController extends Controller
      */
     private function categoryCountRelations(): array
     {
-        $relations = ['portfolios', 'hostingPlans', 'domainPlans', 'caseStudies', 'projects'];
+        $relations = ['portfolios', 'domainHostingPlans', 'caseStudies', 'projects'];
 
         if (Schema::hasColumn('pricing_plans', 'category_id')) {
             $relations[] = 'pricingPlans';
@@ -272,7 +271,7 @@ class AdminController extends Controller
                 'required', 'string', 'max:255',
                 Rule::unique('categories', 'name')->where(fn ($q) => $q->where('type', $type)),
             ],
-            'type' => 'nullable|string|in:web,hosting,domain,case-study,projects,pricing',
+            'type' => 'nullable|string|in:web,domain-hosting,case-study,projects,pricing',
             'sort_order' => 'nullable|integer|min:1',
         ], [
             'name.required' => 'Category name is required.',
@@ -320,7 +319,7 @@ class AdminController extends Controller
                     ->where(fn ($q) => $q->where('type', $type))
                     ->ignore($category->id),
             ],
-            'type' => 'nullable|string|in:web,hosting,domain,case-study,projects,pricing',
+            'type' => 'nullable|string|in:web,domain-hosting,case-study,projects,pricing',
             'sort_order' => 'nullable|integer|min:1',
         ], [
             'name.required' => 'Category name is required.',
@@ -358,8 +357,7 @@ class AdminController extends Controller
         }
 
         $inUse = $category->portfolios()->count()
-            + $category->hostingPlans()->count()
-            + $category->domainPlans()->count()
+            + $category->domainHostingPlans()->count()
             + (Schema::hasColumn('pricing_plans', 'category_id') ? $category->pricingPlans()->count() : 0)
             + $category->caseStudies()->count()
             + $category->projects()->count();
@@ -2245,13 +2243,13 @@ class AdminController extends Controller
         ]);
     }
 
-    // ── Hosting Plans CRUD ─────────────────────────────────
+    // ── Domain & Hosting Plans CRUD ─────────────────────────
 
-    public function hostingPlanApiGateway(Request $request)
+    public function domainHostingPlanApiGateway(Request $request)
     {
         if ($request->expectsJson()) {
             if (auth('admin')->check()) {
-                return $this->hostingPlanIndex($request);
+                return $this->domainHostingPlanIndex($request);
             }
 
             return response()->json([
@@ -2259,17 +2257,17 @@ class AdminController extends Controller
             ], 401);
         }
 
-        return $this->hostingPlanView();
+        return $this->domainHostingPlanView();
     }
 
-    public function hostingPlanView()
+    public function domainHostingPlanView()
     {
-        return view('admin.hosting-plans');
+        return view('admin.domain-hosting-plans');
     }
 
-    public function hostingPlanIndex(Request $request)
+    public function domainHostingPlanIndex(Request $request)
     {
-        $query = HostingPlan::where('seed', false)->with('category');
+        $query = DomainHostingPlan::where('seed', false)->with('category');
 
         if ($request->filled('category_id')) {
             $query->where('category_id', $request->category_id);
@@ -2286,10 +2284,10 @@ class AdminController extends Controller
         ]);
     }
 
-    public function hostingPlanStore(Request $request)
+    public function domainHostingPlanStore(Request $request)
     {
         $validator = Validator::make($request->all(), [
-            'category_id' => ['required', 'integer', Rule::exists('categories', 'id')->where('type', 'hosting')],
+            'category_id' => ['required', 'integer', Rule::exists('categories', 'id')->where('type', 'domain-hosting')],
             'name' => 'required|string|max:255',
             'tagline' => 'nullable|string|max:255',
             'price' => 'required|string|max:255',
@@ -2313,44 +2311,44 @@ class AdminController extends Controller
             ], 422);
         }
 
-        $data = $this->buildHostingPlanData($validator->validated());
+        $data = $this->buildDomainHostingPlanData($validator->validated());
         $data['seed'] = false;
 
-        $plan = HostingPlan::create($data);
+        $plan = DomainHostingPlan::create($data);
 
         return response()->json([
             'success' => true,
-            'message' => 'Hosting plan created successfully.',
+            'message' => 'Domain & hosting plan created successfully.',
             'data' => $plan,
         ], 201);
     }
 
-    public function hostingPlanShow(HostingPlan $hostingPlan)
+    public function domainHostingPlanShow(DomainHostingPlan $domainHostingPlan)
     {
-        if ($hostingPlan->seed) {
+        if ($domainHostingPlan->seed) {
             return response()->json([
                 'success' => false,
-                'message' => 'Seed hosting plans cannot be managed.',
+                'message' => 'Seed domain & hosting plans cannot be managed.',
             ], 403);
         }
 
         return response()->json([
             'success' => true,
-            'data' => $hostingPlan,
+            'data' => $domainHostingPlan,
         ]);
     }
 
-    public function hostingPlanUpdate(Request $request, HostingPlan $hostingPlan)
+    public function domainHostingPlanUpdate(Request $request, DomainHostingPlan $domainHostingPlan)
     {
-        if ($hostingPlan->seed) {
+        if ($domainHostingPlan->seed) {
             return response()->json([
                 'success' => false,
-                'message' => 'Seed hosting plans cannot be managed.',
+                'message' => 'Seed domain & hosting plans cannot be managed.',
             ], 403);
         }
 
         $validator = Validator::make($request->all(), [
-            'category_id' => ['required', 'integer', Rule::exists('categories', 'id')->where('type', 'hosting')],
+            'category_id' => ['required', 'integer', Rule::exists('categories', 'id')->where('type', 'domain-hosting')],
             'name' => 'required|string|max:255',
             'tagline' => 'nullable|string|max:255',
             'price' => 'required|string|max:255',
@@ -2374,199 +2372,33 @@ class AdminController extends Controller
             ], 422);
         }
 
-        $hostingPlan->update($this->buildHostingPlanData($validator->validated()));
+        $domainHostingPlan->update($this->buildDomainHostingPlanData($validator->validated()));
 
         return response()->json([
             'success' => true,
-            'message' => 'Hosting plan updated successfully.',
-            'data' => $hostingPlan,
+            'message' => 'Domain & hosting plan updated successfully.',
+            'data' => $domainHostingPlan,
         ]);
     }
 
-    public function hostingPlanDestroy(HostingPlan $hostingPlan)
+    public function domainHostingPlanDestroy(DomainHostingPlan $domainHostingPlan)
     {
-        if ($hostingPlan->seed) {
+        if ($domainHostingPlan->seed) {
             return response()->json([
                 'success' => false,
-                'message' => 'Seed hosting plans cannot be managed.',
+                'message' => 'Seed domain & hosting plans cannot be managed.',
             ], 403);
         }
 
-        $hostingPlan->delete();
+        $domainHostingPlan->delete();
 
         return response()->json([
             'success' => true,
-            'message' => 'Hosting plan deleted successfully.',
+            'message' => 'Domain & hosting plan deleted successfully.',
         ]);
     }
 
-    private function buildHostingPlanData(array $data): array
-    {
-        $data['featured'] = isset($data['featured']) && $data['featured'];
-        if (isset($data['features']) && is_string($data['features'])) {
-            $lines = array_filter(array_map('trim', explode("\n", $data['features'])), fn ($line) => $line !== '');
-            $data['features'] = array_values($lines);
-        }
-
-        return $data;
-    }
-
-    // ── Domain Plans CRUD ─────────────────────────────────
-
-    public function domainPlanApiGateway(Request $request)
-    {
-        if ($request->expectsJson()) {
-            if (auth('admin')->check()) {
-                return $this->domainPlanIndex($request);
-            }
-
-            return response()->json([
-                'message' => 'Unauthenticated.',
-            ], 401);
-        }
-
-        return $this->domainPlanView();
-    }
-
-    public function domainPlanView()
-    {
-        return view('admin.domain-plans');
-    }
-
-    public function domainPlanIndex(Request $request)
-    {
-        $query = DomainPlan::where('seed', false)->with('category');
-
-        if ($request->filled('category_id')) {
-            $query->where('category_id', $request->category_id);
-        }
-
-        $plans = $query
-            ->orderBy('sort_order')
-            ->orderBy('id')
-            ->get();
-
-        return response()->json([
-            'success' => true,
-            'data' => $plans,
-        ]);
-    }
-
-    public function domainPlanStore(Request $request)
-    {
-        $validator = Validator::make($request->all(), [
-            'category_id' => ['required', 'integer', Rule::exists('categories', 'id')->where('type', 'domain')],
-            'name' => 'required|string|max:255',
-            'tagline' => 'nullable|string|max:255',
-            'price' => 'required|string|max:255',
-            'price_prefix' => 'nullable|string|max:100',
-            'period' => 'nullable|string|max:100',
-            'features' => 'nullable|string',
-            'link' => 'nullable|string|max:1000',
-            'featured' => 'nullable|boolean',
-            'sort_order' => 'nullable|integer|min:1',
-        ], [
-            'category_id.required' => 'Please select a category.',
-            'category_id.exists' => 'Selected category is invalid.',
-            'name.required' => 'Plan name is required.',
-            'price.required' => 'Price is required.',
-        ]);
-
-        if ($validator->fails()) {
-            return response()->json([
-                'success' => false,
-                'errors' => $validator->errors(),
-            ], 422);
-        }
-
-        $data = $this->buildDomainPlanData($validator->validated());
-        $data['seed'] = false;
-
-        $plan = DomainPlan::create($data);
-
-        return response()->json([
-            'success' => true,
-            'message' => 'Domain plan created successfully.',
-            'data' => $plan,
-        ], 201);
-    }
-
-    public function domainPlanShow(DomainPlan $domainPlan)
-    {
-        if ($domainPlan->seed) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Seed domain plans cannot be managed.',
-            ], 403);
-        }
-
-        return response()->json([
-            'success' => true,
-            'data' => $domainPlan,
-        ]);
-    }
-
-    public function domainPlanUpdate(Request $request, DomainPlan $domainPlan)
-    {
-        if ($domainPlan->seed) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Seed domain plans cannot be managed.',
-            ], 403);
-        }
-
-        $validator = Validator::make($request->all(), [
-            'category_id' => ['required', 'integer', Rule::exists('categories', 'id')->where('type', 'domain')],
-            'name' => 'required|string|max:255',
-            'tagline' => 'nullable|string|max:255',
-            'price' => 'required|string|max:255',
-            'price_prefix' => 'nullable|string|max:100',
-            'period' => 'nullable|string|max:100',
-            'features' => 'nullable|string',
-            'link' => 'nullable|string|max:1000',
-            'featured' => 'nullable|boolean',
-            'sort_order' => 'nullable|integer|min:1',
-        ], [
-            'category_id.required' => 'Please select a category.',
-            'category_id.exists' => 'Selected category is invalid.',
-            'name.required' => 'Plan name is required.',
-            'price.required' => 'Price is required.',
-        ]);
-
-        if ($validator->fails()) {
-            return response()->json([
-                'success' => false,
-                'errors' => $validator->errors(),
-            ], 422);
-        }
-
-        $domainPlan->update($this->buildDomainPlanData($validator->validated()));
-
-        return response()->json([
-            'success' => true,
-            'message' => 'Domain plan updated successfully.',
-            'data' => $domainPlan,
-        ]);
-    }
-
-    public function domainPlanDestroy(DomainPlan $domainPlan)
-    {
-        if ($domainPlan->seed) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Seed domain plans cannot be managed.',
-            ], 403);
-        }
-
-        $domainPlan->delete();
-
-        return response()->json([
-            'success' => true,
-            'message' => 'Domain plan deleted successfully.',
-        ]);
-    }
-
-    private function buildDomainPlanData(array $data): array
+    private function buildDomainHostingPlanData(array $data): array
     {
         $data['featured'] = isset($data['featured']) && $data['featured'];
         if (isset($data['features']) && is_string($data['features'])) {
@@ -3571,8 +3403,7 @@ class AdminController extends Controller
             'gallery' => GalleryImage::class,
             'blogs' => BlogPost::class,
             'pricing-plans' => PricingPlan::class,
-            'hosting-plans' => HostingPlan::class,
-            'domain-plans' => DomainPlan::class,
+            'domain-hosting-plans' => DomainHostingPlan::class,
             'locations' => Location::class,
             'coverage' => CoverageArea::class,
             'faqs' => Faq::class,

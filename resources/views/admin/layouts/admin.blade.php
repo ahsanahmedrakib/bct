@@ -141,33 +141,19 @@
 
                 <p class="mt-4 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500">DOMAIN AND
                     HOSTING</p>
-                <a href="{{ route('admin.categories', ['type' => 'hosting']) }}"
-                    class="mt-1 ml-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium {{ $categoryNavActive('hosting') ? 'bg-brand-blue text-white' : 'text-slate-200 hover:bg-white/10' }}"
+                <a href="{{ route('admin.categories', ['type' => 'domain-hosting']) }}"
+                    class="mt-1 ml-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium {{ $categoryNavActive('domain-hosting') ? 'bg-brand-blue text-white' : 'text-slate-200 hover:bg-white/10' }}"
                     data-smooth>
                     <i
-                        class="fa-solid fa-tags w-5 text-center {{ $categoryNavActive('hosting') ? 'text-white' : 'text-brand-blue' }}"></i>
-                    Hosting Category
+                        class="fa-solid fa-tags w-5 text-center {{ $categoryNavActive('domain-hosting') ? 'text-white' : 'text-brand-blue' }}"></i>
+                    Domain &amp; Hosting Category
                 </a>
-                <a href="{{ route('admin.hosting-plans') }}"
-                    class="mt-0.5 ml-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium {{ request()->routeIs('admin.hosting-plans') ? 'bg-brand-blue text-white' : 'text-slate-200 hover:bg-white/10' }}"
+                <a href="{{ route('admin.domain-hosting-plans') }}"
+                    class="mt-0.5 ml-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium {{ request()->routeIs('admin.domain-hosting-plans') ? 'bg-brand-blue text-white' : 'text-slate-200 hover:bg-white/10' }}"
                     data-smooth>
                     <i
-                        class="fa-solid fa-server w-5 text-center {{ request()->routeIs('admin.hosting-plans') ? 'text-white' : 'text-brand-blue' }}"></i>
-                    Hosting Plans
-                </a>
-                <a href="{{ route('admin.categories', ['type' => 'domain']) }}"
-                    class="mt-2 ml-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium {{ $categoryNavActive('domain') ? 'bg-brand-blue text-white' : 'text-slate-200 hover:bg-white/10' }}"
-                    data-smooth>
-                    <i
-                        class="fa-solid fa-tags w-5 text-center {{ $categoryNavActive('domain') ? 'text-white' : 'text-brand-blue' }}"></i>
-                    Domain Category
-                </a>
-                <a href="{{ route('admin.domain-plans') }}"
-                    class="mt-0.5 ml-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium {{ request()->routeIs('admin.domain-plans') ? 'bg-brand-blue text-white' : 'text-slate-200 hover:bg-white/10' }}"
-                    data-smooth>
-                    <i
-                        class="fa-solid fa-globe w-5 text-center {{ request()->routeIs('admin.domain-plans') ? 'text-white' : 'text-brand-blue' }}"></i>
-                    Domain Plans
+                        class="fa-solid fa-globe w-5 text-center {{ request()->routeIs('admin.domain-hosting-plans') ? 'text-white' : 'text-brand-blue' }}"></i>
+                    Domain &amp; Hosting Plans
                 </a>
 
                 <p class="mt-4 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500">INTERNET</p>

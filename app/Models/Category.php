@@ -20,14 +20,9 @@ class Category extends Model
         return $this->hasMany(Portfolio::class);
     }
 
-    public function hostingPlans()
+    public function domainHostingPlans()
     {
-        return $this->hasMany(HostingPlan::class);
-    }
-
-    public function domainPlans()
-    {
-        return $this->hasMany(DomainPlan::class);
+        return $this->hasMany(DomainHostingPlan::class);
     }
 
     public function pricingPlans()

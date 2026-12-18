@@ -42,8 +42,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/pricing-plans', [App\Http\Controllers\AdminController::class, 'pricingView'])->name('pricing-plans');
     Route::get('/internet-hero-slides', [App\Http\Controllers\AdminController::class, 'internetHeroSlideView'])->name('internet-hero-slides');
     Route::get('/coverage', [App\Http\Controllers\AdminController::class, 'coverageView'])->name('coverage');
-    Route::get('/hosting-plans', [App\Http\Controllers\AdminController::class, 'hostingPlanView'])->name('hosting-plans');
-    Route::get('/domain-plans', [App\Http\Controllers\AdminController::class, 'domainPlanView'])->name('domain-plans');
+    Route::get('/domain-hosting-plans', [App\Http\Controllers\AdminController::class, 'domainHostingPlanView'])->name('domain-hosting-plans');
     Route::get('/footer', [App\Http\Controllers\AdminController::class, 'footerView'])->name('footer');
     Route::get('/locations', [App\Http\Controllers\AdminController::class, 'locationView'])->name('locations');
     Route::get('/faqs', [App\Http\Controllers\AdminController::class, 'faqView'])->name('faqs');
@@ -64,8 +63,7 @@ Route::get('/api/admin/blogs', [App\Http\Controllers\AdminController::class, 'bl
 Route::get('/api/admin/pricing-plans', [App\Http\Controllers\AdminController::class, 'pricingApiGateway']);
 Route::get('/api/admin/internet-hero-slides', [App\Http\Controllers\AdminController::class, 'internetHeroSlideApiGateway']);
 Route::get('/api/admin/coverage', [App\Http\Controllers\AdminController::class, 'coverageApiGateway']);
-Route::get('/api/admin/hosting-plans', [App\Http\Controllers\AdminController::class, 'hostingPlanApiGateway']);
-Route::get('/api/admin/domain-plans', [App\Http\Controllers\AdminController::class, 'domainPlanApiGateway']);
+Route::get('/api/admin/domain-hosting-plans', [App\Http\Controllers\AdminController::class, 'domainHostingPlanApiGateway']);
 Route::get('/api/admin/footer', [App\Http\Controllers\AdminController::class, 'footerApiGateway']);
 Route::get('/api/admin/locations', [App\Http\Controllers\AdminController::class, 'locationApiGateway']);
 Route::get('/api/admin/faqs', [App\Http\Controllers\AdminController::class, 'faqApiGateway']);

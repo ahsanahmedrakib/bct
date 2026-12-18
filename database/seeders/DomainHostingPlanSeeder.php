@@ -2,10 +2,10 @@
 
 namespace Database\Seeders;
 
-use App\Models\HostingPlan;
+use App\Models\DomainHostingPlan;
 use Illuminate\Database\Seeder;
 
-class HostingPlanSeeder extends Seeder
+class DomainHostingPlanSeeder extends Seeder
 {
     public function run(): void
     {
@@ -61,7 +61,7 @@ class HostingPlanSeeder extends Seeder
         ];
 
         foreach ($plans as $index => $plan) {
-            HostingPlan::firstOrCreate(
+            DomainHostingPlan::firstOrCreate(
                 ['name' => $plan['name']],
                 [
                     'tagline' => $plan['tagline'],

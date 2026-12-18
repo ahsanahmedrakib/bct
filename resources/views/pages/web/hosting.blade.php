@@ -47,34 +47,64 @@
 
     <x-domain-search tall />
 
-    {{-- ==================== DOMAIN PLANS ==================== --}}
-    <section class="relative overflow-hidden bg-slate-50 py-16 lg:py-24">
+    {{-- ==================== DOMAIN & HOSTING PLANS ==================== --}}
+    <section class="relative overflow-hidden bg-slate-50 pb-16 lg:pb-24">
         <div class="pointer-events-none absolute -top-20 right-0 size-72 rounded-full bg-blue-100/60 blur-3xl"></div>
         <div class="pointer-events-none absolute -bottom-24 left-0 size-72 rounded-full bg-blue-200/30 blur-3xl"></div>
 
-        <div class="reveal reveal-fade-up relative mx-auto max-w-365 px-6 lg:px-8" x-data="{ active: 'all', filtering: false, busy: false, selectCategory(id) { if (this.busy || String(this.active) === String(id)) return; this.busy = true; this.filtering = true; const grid = this.$refs.filterGrid; const startHeight = grid ? grid.offsetHeight : 0; if (grid) { grid.style.height = startHeight + 'px'; grid.style.overflow = 'hidden'; } setTimeout(() => { this.active = id; this.filtering = false; this.$nextTick(() => { if (!grid) { this.busy = false; return; } grid.style.height = 'auto'; const endHeight = grid.offsetHeight; grid.style.height = startHeight + 'px'; void grid.offsetHeight; grid.style.transition = 'height 0.35s ease, opacity 0.25s ease'; grid.style.height = endHeight + 'px'; setTimeout(() => { grid.style.height = ''; grid.style.overflow = ''; grid.style.transition = ''; this.busy = false; }, 360); }); }, 160); } }">
+        <div class="reveal reveal-fade-up relative mx-auto max-w-365 px-6 lg:px-8" x-data="{
+            active: '{{ $categories->isNotEmpty() ? $categories->first()->id : 'all' }}',
+            filtering: false,
+            busy: false,
+            selectCategory(id) {
+                if (this.busy || String(this.active) === String(id)) return;
+                this.busy = true;
+                this.filtering = true;
+                const grid = this.$refs.filterGrid;
+                const startHeight = grid ? grid.offsetHeight : 0;
+                if (grid) {
+                    grid.style.height = startHeight + 'px';
+                    grid.style.overflow = 'hidden';
+                }
+                setTimeout(() => {
+                    this.active = id;
+                    this.filtering = false;
+                    this.$nextTick(() => {
+                        if (!grid) { this.busy = false; return; } grid.style.height = 'auto';
+                        const endHeight = grid.offsetHeight;
+                        grid.style.height = startHeight + 'px';
+                        void grid.offsetHeight;
+                        grid.style.transition = 'height 0.35s ease, opacity 0.25s ease';
+                        grid.style.height = endHeight + 'px';
+                        setTimeout(() => {
+                            grid.style.height = '';
+                            grid.style.overflow = '';
+                            grid.style.transition = '';
+                            this.busy = false;
+                        }, 360);
+                    });
+                }, 160);
+            }
+        }">
             <div class="mb-12 text-center">
-                <span
-                    class="inline-flex items-center gap-2 rounded-full bg-blue-100 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-blue-700">
-                    <i class="fa-solid fa-globe text-[11px]"></i> Domains
-                </span>
-                <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-blue-900 sm:text-4xl">Reliable Domain Plans</h2>
-                <p class="mx-auto mt-3 max-w-xl text-slate-600">Register your perfect domain from our range of extensions,
-                    backed by reliable infrastructure and local support.</p>
+                <h2 class="mt-1 text-xl font-extrabold tracking-tight text-blue-900 sm:text-4xl">Find your perfect deals
+                </h2>
             </div>
 
-            @if ($domainCategories->count())
-                <x-category-filter :categories="$domainCategories" />
+            @if ($categories->count())
+                <x-category-filter :categories="$categories" :show-all="false" />
             @endif
 
-            @if ($domainPlans->count())
+            @if ($plans->count())
                 <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 transition-all duration-300 ease-out"
                     x-ref="filterGrid" :class="filtering ? 'opacity-0' : 'opacity-100'">
-                    @foreach ($domainPlans as $plan)
+                    @foreach ($plans as $plan)
                         <div x-show="active === 'all' || String(active) === '{{ $plan->category_id }}'" x-cloak
-                            class="group relative flex h-full flex-col overflow-hidden rounded-lg bg-white p-7 shadow-[0_12px_40px_-14px_rgba(21,124,193,0.25)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_26px_50px_-18px_rgba(21,124,193,0.45)] {{ $plan->featured ? 'ring-2 ring-inset ring-brand-blue' : 'ring-1 ring-inset ring-blue-100 hover:ring-blue-300' }}">
+                            class="group relative flex h-full flex-col overflow-hidden rounded-lg border-2 bg-white p-7 shadow-[0_12px_40px_-14px_rgba(21,124,193,0.25)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_26px_50px_-18px_rgba(21,124,193,0.45)] {{ $plan->featured ? 'border-brand-blue' : 'border-blue-300 hover:border-brand-blue' }}">
                             {{-- Accent bar --}}
-                            <div class="absolute inset-x-0 top-0 z-10 h-1.5 bg-linear-to-r from-brand-blue via-brand-hover to-brand-active"></div>
+                            <div
+                                class="absolute inset-x-0 top-0 z-10 h-1.5 bg-linear-to-r from-brand-blue via-brand-hover to-brand-active">
+                            </div>
                             {{-- Soft hover glow --}}
                             <div
                                 class="pointer-events-none absolute -right-10 -top-10 size-32 rounded-full bg-brand-blue/0 blur-2xl transition-all duration-300 group-hover:bg-brand-blue/20">
@@ -157,7 +187,7 @@
                 <div
                     class="flex flex-col items-center gap-3 rounded-lg border-2 border-dashed border-blue-200 bg-blue-50/40 px-8 py-16 text-center">
                     <i class="fa-solid fa-globe text-4xl text-blue-300"></i>
-                    <p class="text-sm font-medium text-blue-300">Domain plans are being updated. Please check back soon.</p>
+                    <p class="text-sm font-medium text-blue-300">Plans are being updated. Please check back soon.</p>
                     <a href="{{ route('contact') }}"
                         class="text-sm font-medium text-blue-600 transition-colors hover:text-blue-800">Contact us for a
                         custom quote</a>
@@ -286,132 +316,6 @@
         </div>
     </section>
 
-    {{-- ==================== HOSTING PLANS ==================== --}}
-    <section class="relative overflow-hidden py-16 lg:py-24 bg-white">
-        <div class="pointer-events-none absolute -top-20 left-1/2 size-72 -translate-x-1/2 rounded-full bg-blue-100/60 blur-3xl">
-        </div>
-
-        <div class="reveal reveal-fade-up relative max-w-365 mx-auto px-6 lg:px-8" x-data="{ active: 'all', filtering: false, busy: false, selectCategory(id) { if (this.busy || String(this.active) === String(id)) return; this.busy = true; this.filtering = true; const grid = this.$refs.filterGrid; const startHeight = grid ? grid.offsetHeight : 0; if (grid) { grid.style.height = startHeight + 'px'; grid.style.overflow = 'hidden'; } setTimeout(() => { this.active = id; this.filtering = false; this.$nextTick(() => { if (!grid) { this.busy = false; return; } grid.style.height = 'auto'; const endHeight = grid.offsetHeight; grid.style.height = startHeight + 'px'; void grid.offsetHeight; grid.style.transition = 'height 0.35s ease, opacity 0.25s ease'; grid.style.height = endHeight + 'px'; setTimeout(() => { grid.style.height = ''; grid.style.overflow = ''; grid.style.transition = ''; this.busy = false; }, 360); }); }, 160); } }">
-            <div class="mb-12 text-center">
-                <span
-                    class="inline-flex items-center gap-2 rounded-full bg-blue-100 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-blue-700">
-                    <i class="fa-solid fa-server text-[11px]"></i> Hosting
-                </span>
-                <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-blue-900 sm:text-4xl">Reliable Hosting Plans</h2>
-                <p class="mx-auto mt-3 max-w-xl text-slate-600">Fast, secure and dependable hosting built on reliable
-                    infrastructure to keep your website online 24/7.</p>
-            </div>
-
-            @if ($hostingCategories->count())
-                <x-category-filter :categories="$hostingCategories" />
-            @endif
-
-            <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 transition-all duration-300 ease-out"
-                x-ref="filterGrid" :class="filtering ? 'opacity-0' : 'opacity-100'">
-                @forelse ($hostingPlans as $plan)
-                    <div x-show="active === 'all' || String(active) === '{{ $plan->category_id }}'" x-cloak
-                        class="group relative flex h-full flex-col overflow-hidden rounded-lg bg-white p-7 shadow-[0_12px_40px_-14px_rgba(21,124,193,0.25)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_26px_50px_-18px_rgba(21,124,193,0.45)] {{ $plan->featured ? 'ring-2 ring-inset ring-brand-blue' : 'ring-1 ring-inset ring-blue-100 hover:ring-blue-300' }}">
-                        {{-- Accent bar --}}
-                        <div class="absolute inset-x-0 top-0 z-10 h-1.5 bg-linear-to-r from-brand-blue via-brand-hover to-brand-active"></div>
-                        {{-- Soft hover glow --}}
-                        <div
-                            class="pointer-events-none absolute -right-10 -top-10 size-32 rounded-full bg-brand-blue/0 blur-2xl transition-all duration-300 group-hover:bg-brand-blue/20">
-                        </div>
-
-                        @if ($plan->featured)
-                            <span
-                                class="absolute top-5 right-5 inline-flex items-center gap-1 rounded-full bg-amber-500 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white shadow-lg shadow-amber-500/30">
-                                <i class="fa-solid fa-star text-[8px]"></i> Popular
-                            </span>
-                        @endif
-
-                        <div class="relative mb-3 flex items-center gap-3">
-                            <span
-                                class="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-linear-to-br from-brand-blue to-brand-active text-white shadow-lg shadow-brand-blue/25">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                    fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                                    stroke-linejoin="round">
-                                    <rect width="20" height="8" x="2" y="2" rx="2" ry="2" />
-                                    <rect width="20" height="8" x="2" y="14" rx="2" ry="2" />
-                                    <line x1="6" x2="6.01" y1="6" y2="6" />
-                                    <line x1="6" x2="6.01" y1="18" y2="18" />
-                                </svg>
-                            </span>
-                            <div class="min-w-0">
-                                <h3 class="truncate text-xl font-bold text-slate-900">{{ $plan->name }}</h3>
-                                @if ($plan->category)
-                                    <span
-                                        class="text-[11px] font-semibold uppercase tracking-wider text-brand-blue">{{ $plan->category->name }}</span>
-                                @endif
-                            </div>
-                        </div>
-
-                        @if ($plan->tagline)
-                            <p class="relative text-sm text-slate-500">{{ $plan->tagline }}</p>
-                        @endif
-
-                        <div class="relative mt-4 mb-5 flex items-end gap-1">
-                            @if ($plan->price_prefix)
-                                <span
-                                    class="pb-1.5 text-xs font-semibold uppercase tracking-wide text-slate-500">{{ $plan->price_prefix }}</span>
-                            @endif
-                            <span
-                                class="text-4xl font-extrabold tracking-tight text-transparent bg-clip-text bg-linear-to-r from-brand-blue to-brand-active">{{ $plan->price }}</span>
-                            @if ($plan->period)
-                                <span class="pb-1.5 text-sm font-medium text-slate-500">{{ $plan->period }}</span>
-                            @endif
-                        </div>
-
-                        <div class="relative mb-5 h-px bg-linear-to-r from-blue-200 via-blue-100 to-transparent"></div>
-
-                        @if (!empty($plan->features))
-                            <ul class="relative mb-7 flex-1 space-y-3">
-                                @foreach ($plan->features as $feature)
-                                    <li class="flex items-start">
-                                        <span
-                                            class="mr-2.5 mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-blue-100 text-brand-blue">
-                                            <svg class="size-3" xmlns="http://www.w3.org/2000/svg" fill="none"
-                                                viewBox="0 0 24 24" stroke-width="3" stroke="currentColor">
-                                                <path stroke-linecap="round" stroke-linejoin="round"
-                                                    d="M4.5 12.75l6 6 9-13.5" />
-                                            </svg>
-                                        </span>
-                                        <span class="text-sm text-slate-600">{{ $feature }}</span>
-                                    </li>
-                                @endforeach
-                            </ul>
-                        @endif
-
-                        <a href="{{ $plan->link ?: route('contact') }}"
-                            class="relative mt-auto flex items-center justify-center gap-2 rounded-full bg-linear-to-r from-brand-blue to-brand-hover px-8 py-3 text-center text-sm font-semibold text-white shadow-lg shadow-brand-blue/25 transition-all duration-300 hover:from-brand-hover hover:to-brand-active hover:-translate-y-0.5 hover:shadow-xl">
-                            Learn More
-                            <i
-                                class="fa-solid fa-arrow-right text-[10px] transition-transform duration-300 group-hover:translate-x-1"></i>
-                        </a>
-                    </div>
-                @empty
-                    <div class="col-span-full text-center">
-                        <div
-                            class="rounded-lg border-2 border-dashed border-blue-200 bg-blue-50/40 px-8 py-16 flex flex-col items-center gap-3">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                                stroke-linejoin="round" class="size-10 text-blue-300">
-                                <rect width="20" height="8" x="2" y="2" rx="2" ry="2"></rect>
-                                <rect width="20" height="8" x="2" y="14" rx="2" ry="2"></rect>
-                                <line x1="6" x2="6.01" y1="6" y2="6"></line>
-                                <line x1="6" x2="6.01" y1="18" y2="18"></line>
-                            </svg>
-                            <p class="text-blue-300 font-medium text-sm">Hosting plans are being updated. Please check back
-                                soon.</p>
-                            <a href="{{ route('contact') }}"
-                                class="text-blue-600 font-medium text-sm hover:text-blue-800 transition-colors">Contact
-                                us for a custom quote</a>
-                        </div>
-                    </div>
-                @endforelse
-            </div>
-        </div>
-    </section>
 
     {{-- ==================== DOMAIN & HOSTING MADE SIMPLE ==================== --}}
     <section class="py-16 lg:py-24 bg-white">

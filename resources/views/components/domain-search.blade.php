@@ -9,9 +9,9 @@
 
 @php
     $id = 'domain-search-'.\Illuminate\Support\Str::random(6);
-    $sectionPadding = $tall ? 'py-24 md:py-32' : 'py-14 md:py-20';
-    $bgHeight = $tall ? 'h-[40rem] sm:h-[48rem] lg:h-[56rem]' : 'h-[28rem] sm:h-[36rem] lg:h-[44rem]';
-    $sectionMinHeight = $tall ? 'min-h-[40rem] sm:min-h-[48rem] lg:min-h-[56rem]' : 'min-h-[28rem] sm:min-h-[36rem] lg:min-h-[44rem]';
+    $sectionPadding = $tall ? 'py-12 md:py-16' : 'py-14 md:py-20';
+    $bgHeight = $tall ? 'h-[22rem] sm:h-[26rem] lg:h-[30rem]' : 'h-[28rem] sm:h-[36rem] lg:h-[44rem]';
+    $sectionMinHeight = $tall ? 'min-h-[22rem] sm:min-h-[26rem] lg:min-h-[30rem]' : 'min-h-[28rem] sm:min-h-[36rem] lg:min-h-[44rem]';
 @endphp
 
 <style>

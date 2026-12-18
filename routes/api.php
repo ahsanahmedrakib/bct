@@ -110,15 +110,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('internet-hero-slides/{internetHeroSlide}', [AdminController::class, 'internetHeroSlideUpdate'])->name('internet-hero-slides.update');
         Route::delete('internet-hero-slides/{internetHeroSlide}', [AdminController::class, 'internetHeroSlideDestroy'])->middleware('superadmin')->name('internet-hero-slides.destroy');
 
-        Route::get('hosting-plans/{hostingPlan}', [AdminController::class, 'hostingPlanShow'])->name('hosting-plans.show');
-        Route::post('hosting-plans', [AdminController::class, 'hostingPlanStore'])->name('hosting-plans.store');
-        Route::post('hosting-plans/{hostingPlan}', [AdminController::class, 'hostingPlanUpdate'])->name('hosting-plans.update');
-        Route::delete('hosting-plans/{hostingPlan}', [AdminController::class, 'hostingPlanDestroy'])->middleware('superadmin')->name('hosting-plans.destroy');
-
-        Route::get('domain-plans/{domainPlan}', [AdminController::class, 'domainPlanShow'])->name('domain-plans.show');
-        Route::post('domain-plans', [AdminController::class, 'domainPlanStore'])->name('domain-plans.store');
-        Route::post('domain-plans/{domainPlan}', [AdminController::class, 'domainPlanUpdate'])->name('domain-plans.update');
-        Route::delete('domain-plans/{domainPlan}', [AdminController::class, 'domainPlanDestroy'])->middleware('superadmin')->name('domain-plans.destroy');
+        Route::get('domain-hosting-plans/{domainHostingPlan}', [AdminController::class, 'domainHostingPlanShow'])->name('domain-hosting-plans.show');
+        Route::post('domain-hosting-plans', [AdminController::class, 'domainHostingPlanStore'])->name('domain-hosting-plans.store');
+        Route::post('domain-hosting-plans/{domainHostingPlan}', [AdminController::class, 'domainHostingPlanUpdate'])->name('domain-hosting-plans.update');
+        Route::delete('domain-hosting-plans/{domainHostingPlan}', [AdminController::class, 'domainHostingPlanDestroy'])->middleware('superadmin')->name('domain-hosting-plans.destroy');
 
         Route::post('footer', [AdminController::class, 'footerUpdate'])->name('footer.update');
         Route::post('footer/navigation/{footerLink}', [AdminController::class, 'footerNavigationToggle'])->name('footer.navigation.toggle');

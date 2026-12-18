@@ -1,15 +1,15 @@
 @extends('admin.layouts.admin')
 
-@section('title', 'Hosting Plans | Admin Panel')
-@section('pageTitle', 'Hosting Plans')
-@section('pageSubtitle', 'Manage the plans shown under Hosting Plans on the public hosting page')
+@section('title', 'Domain & Hosting Plans | Admin Panel')
+@section('pageTitle', 'Domain & Hosting Plans')
+@section('pageSubtitle', 'Manage the plans shown under Domain & Hosting on the public domain & hosting page')
 
 @section('content')
     <div data-admin-page class="space-y-6">
         {{-- Info banner --}}
         <div class="rounded-xl border border-blue-100 bg-blue-50 px-5 py-4 text-sm text-blue-800">
             <i class="fa-solid fa-circle-info mr-1.5"></i>
-            Plans you add here appear under the Hosting Plans section of the public hosting page. When you have
+            Plans you add here appear under the Domain & Hosting Plans section of the public domain & hosting page. When you have
             plans in the database, only your plans are shown — the default seed content is hidden.
         </div>
 
@@ -19,7 +19,7 @@
                 <div class="flex items-center justify-between">
                     <p class="text-sm font-medium text-slate-500">Total Plans</p>
                     <span class="flex size-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
-                        <i class="fa-solid fa-server"></i>
+                        <i class="fa-solid fa-globe"></i>
                     </span>
                 </div>
                 <p id="statTotal" class="mt-2 text-2xl font-extrabold text-slate-900">—</p>
@@ -47,7 +47,7 @@
         {{-- Plans list --}}
         <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
             <div class="flex flex-col gap-3 border-b border-slate-200 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
-                <h2 class="text-sm font-bold text-slate-900">Your Hosting Plans</h2>
+                <h2 class="text-sm font-bold text-slate-900">Your Domain & Hosting Plans</h2>
                 <div class="flex items-center gap-2">
                     <button id="refreshBtn" type="button"
                         class="flex items-center gap-2 rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">
@@ -63,13 +63,13 @@
             {{-- Loading state --}}
             <div id="loadingState" class="flex flex-col items-center justify-center py-16">
                 <i class="fa-solid fa-circle-notch animate-spin text-3xl text-brand-blue"></i>
-                <p class="mt-3 text-sm text-slate-500">Loading hosting plans...</p>
+                <p class="mt-3 text-sm text-slate-500">Loading domain & hosting plans...</p>
             </div>
 
             {{-- Empty state --}}
             <div id="emptyState" class="hidden flex flex-col items-center justify-center py-16">
-                <i class="fa-solid fa-server text-4xl text-slate-300"></i>
-                <p class="mt-3 text-sm font-medium text-slate-500">No hosting plans added yet</p>
+                <i class="fa-solid fa-globe text-4xl text-slate-300"></i>
+                <p class="mt-3 text-sm font-medium text-slate-500">No plans added yet</p>
                 <button id="emptyAddBtn" type="button"
                     class="mt-4 rounded-lg bg-brand-blue px-4 py-2 text-xs font-semibold text-white hover:bg-brand-hover">
                     <i class="fa-solid fa-plus mr-1"></i> Add Your First Plan
@@ -114,7 +114,7 @@
                         <label for="formName" class="mb-1 block text-sm font-semibold text-slate-700">Plan Name <span class="text-red-500">*</span></label>
                         <input type="text" id="formName"
                             class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
-                            placeholder="e.g. VPS Hosting">
+                            placeholder="e.g. .com Domain">
                         <p id="errorName" class="mt-1 hidden text-xs text-red-500"></p>
                     </div>
                     <div>
@@ -130,7 +130,7 @@
                         <label for="formTagline" class="mb-1 block text-sm font-semibold text-slate-700">Tagline</label>
                         <input type="text" id="formTagline"
                             class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
-                            placeholder="e.g. Outgrown shared hosting? Try a VPS.">
+                            placeholder="e.g. The classic choice for businesses.">
                         <p id="errorTagline" class="mt-1 hidden text-xs text-red-500"></p>
                     </div>
                     <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -300,7 +300,7 @@
             const controller = new AbortController();
             const timeoutId = setTimeout(() => controller.abort(), 30000);
             try {
-                const listRes = await api(`/hosting-plans`, { signal: controller.signal });
+                const listRes = await api(`/domain-hosting-plans`, { signal: controller.signal });
 
                 if (listRes && listRes.ok) {
                     state.data = listRes.data || [];
@@ -316,7 +316,7 @@
             } catch (e) {
                 setLoading(false);
                 show(errorState);
-                document.getElementById("errorMsg").textContent = "Could not load hosting plans. Please try again.";
+                document.getElementById("errorMsg").textContent = "Could not load plans. Please try again.";
             } finally {
                 clearTimeout(timeoutId);
             }
@@ -491,7 +491,7 @@
             const timeoutId = setTimeout(() => controller.abort(), 30000);
 
             try {
-                const url = id ? `/api/admin/hosting-plans/${id}` : "/api/admin/hosting-plans";
+                const url = id ? `/api/admin/domain-hosting-plans/${id}` : "/api/admin/domain-hosting-plans";
                 const headers = { "Accept": "application/json" };
                 if (token()) headers["Authorization"] = "Bearer " + token();
 
@@ -504,7 +504,7 @@
                     return;
                 }
 
-                showToast(data.message || "Hosting plan saved.");
+                showToast(data.message || "Plan saved.");
                 closeModalFn();
                 formSubmitBtn.disabled = false;
                 setFormSpinner(false);
@@ -531,15 +531,15 @@
             const action = btn.dataset.action;
 
             if (action === "edit") {
-                const res = await api(`/hosting-plans/${id}`);
+                const res = await api(`/domain-hosting-plans/${id}`);
                 if (res && res.ok) openModal(true, res.data);
             }
 
             if (action === "delete") {
-                if (!confirm("Delete this hosting plan permanently?")) return;
-                const res = await api(`/hosting-plans/${id}`, { method: "DELETE" });
+                if (!confirm("Delete this plan permanently?")) return;
+                const res = await api(`/domain-hosting-plans/${id}`, { method: "DELETE" });
                 if (res && res.ok) {
-                    showToast(res.message || "Hosting plan deleted.");
+                    showToast(res.message || "Plan deleted.");
                     await loadPlans();
                 }
             }
@@ -547,7 +547,7 @@
 
         // ── Category dropdown ────────────────────────────────────
         async function loadCategoryOptions() {
-            const res = await api("/categories/options?type=hosting");
+            const res = await api("/categories/options?type=domain-hosting");
             if (res && res.ok) {
                 formCategory.innerHTML = '<option value="">Select a category</option>' +
                     (res.data || []).map((c) => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join("");
@@ -557,7 +557,7 @@
         // ── Init ────────────────────────────────────────────────
         document.addEventListener("DOMContentLoaded", () => {
             window.BctAdminSortable?.(plansGrid, {
-                resource: "hosting-plans",
+                resource: "domain-hosting-plans",
                 reload: loadPlans,
             });
         });
