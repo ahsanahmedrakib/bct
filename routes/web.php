@@ -43,6 +43,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/pricing-plans', [App\Http\Controllers\AdminController::class, 'pricingView'])->name('pricing-plans');
     Route::get('/internet-hero-slides', [App\Http\Controllers\AdminController::class, 'internetHeroSlideView'])->name('internet-hero-slides');
     Route::get('/coverage', [App\Http\Controllers\AdminController::class, 'coverageView'])->name('coverage');
+    Route::get('/ftp-servers', [App\Http\Controllers\AdminController::class, 'ftpServerView'])->name('ftp-servers');
     Route::get('/domain-hosting-plans', [App\Http\Controllers\AdminController::class, 'domainHostingPlanView'])->name('domain-hosting-plans');
     Route::get('/footer', [App\Http\Controllers\AdminController::class, 'footerView'])->name('footer');
     Route::get('/locations', [App\Http\Controllers\AdminController::class, 'locationView'])->name('locations');
@@ -65,6 +66,7 @@ Route::get('/api/admin/blogs', [App\Http\Controllers\AdminController::class, 'bl
 Route::get('/api/admin/pricing-plans', [App\Http\Controllers\AdminController::class, 'pricingApiGateway']);
 Route::get('/api/admin/internet-hero-slides', [App\Http\Controllers\AdminController::class, 'internetHeroSlideApiGateway']);
 Route::get('/api/admin/coverage', [App\Http\Controllers\AdminController::class, 'coverageApiGateway']);
+Route::get('/api/admin/ftp-servers', [App\Http\Controllers\AdminController::class, 'ftpServerApiGateway']);
 Route::get('/api/admin/domain-hosting-plans', [App\Http\Controllers\AdminController::class, 'domainHostingPlanApiGateway']);
 Route::get('/api/admin/footer', [App\Http\Controllers\AdminController::class, 'footerApiGateway']);
 Route::get('/api/admin/locations', [App\Http\Controllers\AdminController::class, 'locationApiGateway']);
@@ -149,6 +151,7 @@ Route::get('/internet', [App\Http\Controllers\InternetController::class, 'index'
 Route::get('/bct-internet', [App\Http\Controllers\InternetController::class, 'bctInternet'])->name('bct-internet');
 Route::prefix('internet')->name('internet.')->group(function () {
     Route::get('/coverage', [App\Http\Controllers\InternetController::class, 'coverage'])->name('coverage');
+    Route::get('/ftp', [App\Http\Controllers\InternetController::class, 'ftp'])->name('ftp');
     Route::get('/4g-5g-internet', [App\Http\Controllers\InternetController::class, 'fourFiveG'])->name('4g-5g');
     Route::get('/cel-fi', [App\Http\Controllers\InternetController::class, 'celFi'])->name('cel-fi');
     Route::get('/starlink', [App\Http\Controllers\InternetController::class, 'starlink'])->name('starlink');

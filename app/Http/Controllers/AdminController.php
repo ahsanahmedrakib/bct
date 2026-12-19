@@ -10,6 +10,7 @@ use App\Models\CoverageArea;
 use App\Models\DomainHostingPlan;
 use App\Models\FooterLink;
 use App\Models\FooterSetting;
+use App\Models\FtpServer;
 use App\Models\GalleryImage;
 use App\Models\HeroSlide;
 use App\Models\Icon;
@@ -3571,6 +3572,167 @@ class AdminController extends Controller
         ]);
     }
 
+    // ── FTP / Media Servers CRUD ──────────────────────────────
+
+    public function ftpServerApiGateway(Request $request)
+    {
+        if ($request->expectsJson()) {
+            if (auth('admin')->check()) {
+                return $this->ftpServerIndex($request);
+            }
+
+            return response()->json([
+                'message' => 'Unauthenticated.',
+            ], 401);
+        }
+
+        return $this->ftpServerView();
+    }
+
+    public function ftpServerView()
+    {
+        return view('admin.ftp-servers');
+    }
+
+    public function ftpServerIndex(Request $request)
+    {
+        $query = FtpServer::where('seed', false);
+
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                    ->orWhere('url', 'like', "%{$search}%")
+                    ->orWhere('type', 'like', "%{$search}%");
+            });
+        }
+
+        $servers = $query->orderBy('sort_order')->orderBy('id')->get();
+
+        return response()->json([
+            'success' => true,
+            'data' => $servers,
+        ]);
+    }
+
+    public function ftpServerStore(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'name' => 'required|string|max:255',
+            'url' => 'required|string|max:255|url',
+            'type' => 'required|string|max:50',
+            'description' => 'nullable|string|max:255',
+            'sort_order' => 'nullable|integer|min:1',
+        ], [
+            'name.required' => 'Server name is required.',
+            'url.required' => 'Server URL is required.',
+            'url.url' => 'Server URL must be a valid link (e.g. http://10.10.10.3/).',
+            'type.required' => 'Server type is required.',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'success' => false,
+                'errors' => $validator->errors(),
+            ], 422);
+        }
+
+        $server = FtpServer::create([
+            'name' => $request->name,
+            'url' => $request->url,
+            'type' => $request->type,
+            'description' => $request->description,
+            'sort_order' => (int) $request->input('sort_order', 0),
+            'seed' => false,
+        ]);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'FTP server created successfully.',
+            'data' => $server,
+        ], 201);
+    }
+
+    public function ftpServerShow(FtpServer $ftpServer)
+    {
+        if ($ftpServer->seed) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Seed FTP servers cannot be managed.',
+            ], 403);
+        }
+
+        return response()->json([
+            'success' => true,
+            'data' => $ftpServer,
+        ]);
+    }
+
+    public function ftpServerUpdate(Request $request, FtpServer $ftpServer)
+    {
+        if ($ftpServer->seed) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Seed FTP servers cannot be managed.',
+            ], 403);
+        }
+
+        $validator = Validator::make($request->all(), [
+            'name' => 'required|string|max:255',
+            'url' => 'required|string|max:255|url',
+            'type' => 'required|string|max:50',
+            'description' => 'nullable|string|max:255',
+            'sort_order' => 'nullable|integer|min:1',
+        ], [
+            'name.required' => 'Server name is required.',
+            'url.required' => 'Server URL is required.',
+            'url.url' => 'Server URL must be a valid link (e.g. http://10.10.10.3/).',
+            'type.required' => 'Server type is required.',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'success' => false,
+                'errors' => $validator->errors(),
+            ], 422);
+        }
+
+        $data = [
+            'name' => $request->name,
+            'url' => $request->url,
+            'type' => $request->type,
+            'description' => $request->description,
+        ];
+        if ($request->filled('sort_order')) {
+            $data['sort_order'] = (int) $request->input('sort_order');
+        }
+
+        $ftpServer->update($data);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'FTP server updated successfully.',
+            'data' => $ftpServer,
+        ]);
+    }
+
+    public function ftpServerDestroy(FtpServer $ftpServer)
+    {
+        if ($ftpServer->seed) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Seed FTP servers cannot be managed.',
+            ], 403);
+        }
+
+        $ftpServer->delete();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'FTP server deleted successfully.',
+        ]);
+    }
+
     // ── Drag & drop ordering ──────────────────────────────────
 
     /**
@@ -3612,6 +3774,7 @@ class AdminController extends Controller
             'domain-hosting-plans' => DomainHostingPlan::class,
             'locations' => Location::class,
             'coverage' => CoverageArea::class,
+            'ftp-servers' => FtpServer::class,
             'faqs' => Faq::class,
             'testimonials' => Testimonial::class,
             'marquee' => MarqueeItem::class,

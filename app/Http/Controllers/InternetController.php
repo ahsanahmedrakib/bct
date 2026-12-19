@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Models\CoverageArea;
+use App\Models\FtpServer;
 use App\Models\InternetHeroSlide;
 use App\Models\PricingPlan;
 use Illuminate\Support\Facades\Schema;
@@ -85,6 +86,24 @@ class InternetController extends Controller
     public function bctInternet()
     {
         return view('pages.internet.bct-internet');
+    }
+
+    public function ftp()
+    {
+        // Admin (non-seed) servers replace the seed servers when present.
+        $servers = collect();
+        if (Schema::hasTable('ftp_servers')) {
+            $query = FtpServer::query();
+            if (FtpServer::where('seed', false)->exists()) {
+                $query->where('seed', false);
+            }
+
+            $servers = $query->orderBy('sort_order')->orderBy('id')->get();
+        }
+
+        $groups = $servers->groupBy('type');
+
+        return view('pages.internet.ftp', compact('servers', 'groups'));
     }
 
     public function nbn()
