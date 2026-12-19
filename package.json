@@ -3,8 +3,8 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "build": "vite build",
-        "start": "concurrently -k \"php artisan serve --host=127.0.0.1 --port=8000\" \"vite\""
+        "start": "concurrently -k \"php artisan serve --host=127.0.0.1 --port=8000\" \"vite\"",
+        "build": "vite build"
     },
     "devDependencies": {
         "@tailwindcss/vite": "^4.3.3",
