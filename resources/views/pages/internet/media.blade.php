@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'FTP & Media Server - Bismillah Computer & Technology')
-@section('description', 'Browse the BCT FTP and TV media servers. Access movie, series and live TV libraries available to BCT internet subscribers.')
+@section('title', 'Media Server - Bismillah Computer & Technology')
+@section('description', 'Browse the BCT media servers. Access movie, series and live TV libraries available to BCT internet subscribers.')
 
 @section('content')
 
@@ -11,16 +11,16 @@
             class="reveal reveal-fade-up max-w-365 mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-24 items-center relative z-10">
             <div class="space-y-8 order-2 lg:order-1">
                 <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.1]">
-                    FTP &amp; Media
+                    Media
                     <span class="text-blue-600 block mt-2">Server</span>
                 </h1>
                 <p class="text-lg text-justify md:text-xl text-slate-700 font-medium leading-relaxed">Movies, series and
-                    live TV in one place. Browse every BCT FTP and TV server - free for our internet subscribers, with no
+                    live TV in one place. Browse every BCT media server - free for our internet subscribers, with no
                     buffering and no extra cost.</p>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 md:w-3/4 w-full">
                     <a href="#servers"
                         class="group flex cursor-pointer items-center justify-between px-6 py-4 bg-navy text-white text-sm font-semibold rounded-xl shadow-md hover:bg-navy-active hover:-translate-y-0.5 hover:shadow-lg transition-all">
-                        FTP & TV Servers
+                        Media Servers
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor" class="size-4 ml-2 transition-transform group-hover:translate-x-1">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
@@ -43,7 +43,7 @@
                 </div>
             </div>
             <div class="flex justify-center lg:justify-end order-1 lg:order-2">
-                <img src="/images/internet/ftp.png" alt="FTP and media servers hosted in the BCT cloud" height="400"
+                <img src="/images/internet/ftp.png" alt="Media servers hosted in the BCT cloud" height="400"
                     width="600" class="rounded-lg w-full max-w-md lg:max-w-none" loading="eager">
             </div>
         </div>
@@ -55,13 +55,6 @@
             </svg>
         </div>
     </section>
-
-    @php
-        $typeLabels = ['ftp' => 'FTP Server', 'tv' => 'TV Server'];
-        $typeIcons = ['ftp' => 'fa-server', 'tv' => 'fa-tv'];
-        $typeLabel = fn ($type) => $typeLabels[$type] ?? Str::headline($type);
-        $typeIcon = fn ($type) => $typeIcons[$type] ?? 'fa-network-wired';
-    @endphp
 
     <section id="servers" class="bg-slate-50 py-16 lg:py-24 scroll-mt-24">
         <div class="mx-auto max-w-365 px-4 sm:px-6 lg:px-8">
@@ -75,39 +68,31 @@
                         help</a>
                 </div>
             @else
-                <div class="space-y-14">
-                    @foreach ($groups as $type => $items)
-                        <div>
-                            <div class="mb-6 flex flex-wrap items-center gap-3 border-l-4 border-brand-blue pl-4">
-                                <h2 class="text-2xl font-extrabold tracking-tight text-blue-900 md:text-3xl">
-                                    {{ $typeLabel($type) }}s</h2>
-                                <span
-                                    class="rounded-full bg-brand-blue/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-blue">{{ $items->count() }}</span>
-                            </div>
+                <div class="mb-6 flex flex-wrap items-center gap-3 border-l-4 border-brand-blue pl-4">
+                    <h2 class="text-2xl font-extrabold tracking-tight text-blue-900 md:text-3xl">Media Servers</h2>
+                    <span
+                        class="rounded-full bg-brand-blue/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-blue">{{ $servers->count() }}</span>
+                </div>
 
-                            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                                @foreach ($items as $server)
-                                    <a href="{{ $server->url }}" target="_blank" rel="noopener noreferrer"
-                                        class="group relative flex flex-col overflow-hidden rounded-xl border-2 border-brand-blue bg-white p-5 shadow-[0_8px_24px_-12px_rgba(21,124,193,0.25)] transition-all duration-300 hover:-translate-y-1 hover:border-brand-secondary hover:shadow-[0_18px_38px_-14px_rgba(218,56,37,0.35)]">
-                                        <div class="flex items-start justify-between gap-3">
-                                            <span
-                                                class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-brand-blue to-brand-active text-white shadow-md shadow-brand-blue/25 transition-all duration-300 group-hover:from-brand-secondary group-hover:to-brand-secondary-hover group-hover:shadow-brand-secondary/30">
-                                                <i class="fa-solid {{ $typeIcon($server->type) }}"></i>
-                                            </span>
-                                            <span
-                                                class="rounded-full bg-blue-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-brand-blue transition-colors group-hover:bg-brand-secondary/10 group-hover:text-brand-secondary">{{ $typeLabel($server->type) }}</span>
-                                        </div>
-                                        <h3 class="mt-4 text-lg font-bold text-heading">{{ $server->name }}</h3>
-                                        <p class="mt-1 truncate text-xs font-medium text-body-muted"
-                                            title="{{ $server->url }}">{{ $server->url }}</p>
-                                        @if ($server->description)
-                                            <p class="mt-2 line-clamp-2 text-sm leading-relaxed text-body-muted">
-                                                {{ $server->description }}</p>
-                                        @endif
-                                    </a>
-                                @endforeach
+                <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                    @foreach ($servers as $server)
+                        <a href="{{ $server->url }}" target="_blank" rel="noopener noreferrer"
+                            class="group relative flex flex-col overflow-hidden rounded-xl border-2 border-brand-blue bg-white p-5 shadow-[0_8px_24px_-12px_rgba(21,124,193,0.25)] transition-all duration-300 hover:-translate-y-1 hover:border-brand-secondary hover:shadow-[0_18px_38px_-14px_rgba(218,56,37,0.35)]">
+                            <div class="flex items-start justify-between gap-3">
+                                <span
+                                    class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-brand-blue to-brand-active text-white shadow-md shadow-brand-blue/25 transition-all duration-300 group-hover:from-brand-secondary group-hover:to-brand-secondary-hover group-hover:shadow-brand-secondary/30">
+                                    <i class="fa-solid fa-server"></i>
+                                </span>
+                                <span
+                                    class="rounded-full bg-blue-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-brand-blue transition-colors group-hover:bg-brand-secondary/10 group-hover:text-brand-secondary">Media
+                                    Server</span>
                             </div>
-                        </div>
+                            <h3 class="mt-4 text-lg font-bold text-heading">{{ $server->name }}</h3>
+                            @if ($server->description)
+                                <p class="mt-2 line-clamp-2 text-sm leading-relaxed text-body-muted">
+                                    {{ $server->description }}</p>
+                            @endif
+                        </a>
                     @endforeach
                 </div>
             @endif

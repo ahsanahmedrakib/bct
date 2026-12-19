@@ -290,12 +290,12 @@
                         class="fa-solid fa-map-location-dot w-5 text-center {{ request()->routeIs('admin.coverage') ? 'text-white' : 'text-brand-blue' }}"></i>
                     Coverage
                 </a>
-                <a href="{{ route('admin.ftp-servers') }}"
-                    class="mt-0.5 ml-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium {{ request()->routeIs('admin.ftp-servers') ? 'bg-brand-blue text-white' : 'text-slate-200 hover:bg-white/10' }}"
+                <a href="{{ route('admin.media-servers') }}"
+                    class="mt-0.5 ml-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium {{ request()->routeIs('admin.media-servers') ? 'bg-brand-blue text-white' : 'text-slate-200 hover:bg-white/10' }}"
                     data-smooth>
                     <i
-                        class="fa-solid fa-server w-5 text-center {{ request()->routeIs('admin.ftp-servers') ? 'text-white' : 'text-brand-blue' }}"></i>
-                    FTP &amp; Media Servers
+                        class="fa-solid fa-server w-5 text-center {{ request()->routeIs('admin.media-servers') ? 'text-white' : 'text-brand-blue' }}"></i>
+                    Media Server
                 </a>
 
                 <p class="mt-4 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500">PAGES</p>

@@ -1,20 +1,20 @@
 @extends('admin.layouts.admin')
 
-@section('title', 'FTP & Media Servers | Admin Panel')
-@section('pageTitle', 'FTP & Media Servers')
-@section('pageSubtitle', 'Manage the servers listed on the public /internet/ftp page')
+@section('title', 'Media Servers | Admin Panel')
+@section('pageTitle', 'Media Servers')
+@section('pageSubtitle', 'Manage the servers listed on the public /internet/media page')
 
 @section('content')
     <div data-admin-page class="space-y-6">
         {{-- Info banner --}}
         <div class="rounded-xl border border-blue-100 bg-blue-50 px-5 py-4 text-sm text-blue-800">
             <i class="fa-solid fa-circle-info mr-1.5"></i>
-            Servers you add here appear on the public FTP &amp; Media Server page. When you have servers in the
+            Servers you add here appear on the public Media Server page. When you have servers in the
             database, only your servers are shown — the default seed content is hidden.
         </div>
 
         {{-- Stats cards --}}
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div class="grid grid-cols-1 gap-4 sm:max-w-xs">
             <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
                 <div class="flex items-center justify-between">
                     <p class="text-sm font-medium text-slate-500">Total Servers</p>
@@ -24,30 +24,12 @@
                 </div>
                 <p id="statTotal" class="mt-2 text-2xl font-extrabold text-slate-900">—</p>
             </div>
-            <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-                <div class="flex items-center justify-between">
-                    <p class="text-sm font-medium text-slate-500">FTP Servers</p>
-                    <span class="flex size-9 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
-                        <i class="fa-solid fa-hard-drive"></i>
-                    </span>
-                </div>
-                <p id="statFtp" class="mt-2 text-2xl font-extrabold text-slate-900">—</p>
-            </div>
-            <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-                <div class="flex items-center justify-between">
-                    <p class="text-sm font-medium text-slate-500">TV Servers</p>
-                    <span class="flex size-9 items-center justify-center rounded-lg bg-purple-50 text-purple-600">
-                        <i class="fa-solid fa-tv"></i>
-                    </span>
-                </div>
-                <p id="statTv" class="mt-2 text-2xl font-extrabold text-slate-900">—</p>
-            </div>
         </div>
 
         {{-- Servers list --}}
         <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
             <div class="flex flex-col gap-3 border-b border-slate-200 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
-                <h2 class="text-sm font-bold text-slate-900">Your FTP &amp; Media Servers</h2>
+                <h2 class="text-sm font-bold text-slate-900">Your Media Servers</h2>
                 <div class="flex items-center gap-2">
                     <button id="refreshBtn" type="button"
                         class="flex items-center gap-2 rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">
@@ -100,7 +82,7 @@
             <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4">
                 <div>
                     <h3 id="modalTitle" class="text-sm font-bold text-slate-900">Add Server</h3>
-                    <p class="mt-0.5 text-xs text-slate-500">Servers are grouped by type on the public page</p>
+                    <p class="mt-0.5 text-xs text-slate-500">All servers are shown as media servers on the public page</p>
                 </div>
                 <button type="button" data-close-modal
                     class="flex size-8 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600">
@@ -114,7 +96,7 @@
                         <label for="formName" class="mb-1 block text-sm font-semibold text-slate-700">Server Name <span class="text-red-500">*</span></label>
                         <input type="text" id="formName"
                             class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
-                            placeholder="e.g. FTP-1">
+                            placeholder="e.g. Media-1">
                         <p id="errorName" class="mt-1 hidden text-xs text-red-500"></p>
                     </div>
                     <div>
@@ -124,15 +106,6 @@
                             placeholder="e.g. http://10.10.10.3/">
                         <p class="mt-1 text-xs text-slate-400">Full link including http:// or https://</p>
                         <p id="errorUrl" class="mt-1 hidden text-xs text-red-500"></p>
-                    </div>
-                    <div>
-                        <label for="formType" class="mb-1 block text-sm font-semibold text-slate-700">Server Type <span class="text-red-500">*</span></label>
-                        <select id="formType"
-                            class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue">
-                            <option value="ftp">FTP Server</option>
-                            <option value="tv">TV Server</option>
-                        </select>
-                        <p id="errorType" class="mt-1 hidden text-xs text-red-500"></p>
                     </div>
                     <div>
                         <label for="formDescription" class="mb-1 block text-sm font-semibold text-slate-700">Description</label>
@@ -203,14 +176,6 @@
             return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
         };
 
-        const typeMeta = (type) => {
-            const map = {
-                ftp: { label: "FTP Server", icon: "fa-hard-drive", badge: "bg-blue-50 text-blue-700" },
-                tv: { label: "TV Server", icon: "fa-tv", badge: "bg-purple-50 text-purple-700" },
-            };
-            return map[type] || { label: type, icon: "fa-network-wired", badge: "bg-slate-100 text-slate-700" };
-        };
-
         const loadingState = document.getElementById("loadingState");
         const emptyState = document.getElementById("emptyState");
         const errorState = document.getElementById("errorState");
@@ -221,8 +186,6 @@
         const addServerBtn = document.getElementById("addServerBtn");
         const emptyAddBtn = document.getElementById("emptyAddBtn");
         const statTotal = document.getElementById("statTotal");
-        const statFtp = document.getElementById("statFtp");
-        const statTv = document.getElementById("statTv");
 
         let state = { data: [] };
 
@@ -241,15 +204,13 @@
             if (!state.data.length) { hide(gridWrap); show(emptyState); return; }
 
             serversGrid.innerHTML = state.data.map((server) => {
-                const meta = typeMeta(server.type);
                 return `
                 <div data-sort-id="${server.id}" class="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm hover:shadow-md transition-shadow">
                     <div class="flex flex-1 flex-col p-4">
                         <div class="flex items-start justify-between gap-2">
                             <span class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
-                                <i class="fa-solid ${meta.icon}"></i>
+                                <i class="fa-solid fa-server"></i>
                             </span>
-                            <span class="rounded-full px-2.5 py-0.5 text-[10px] font-semibold ${meta.badge}">${escapeHtml(meta.label)}</span>
                         </div>
                         <h3 class="mt-3 text-sm font-bold text-slate-900 truncate">${escapeHtml(server.name)}</h3>
                         <a href="${escapeHtml(server.url)}" target="_blank" rel="noopener noreferrer"
@@ -275,13 +236,11 @@
             const controller = new AbortController();
             const timeoutId = setTimeout(() => controller.abort(), 30000);
             try {
-                const listRes = await api(`/ftp-servers`, { signal: controller.signal });
+                const listRes = await api(`/media-servers`, { signal: controller.signal });
 
                 if (listRes && listRes.ok) {
                     state.data = listRes.data || [];
                     statTotal.textContent = state.data.length;
-                    statFtp.textContent = state.data.filter((s) => s.type === "ftp").length;
-                    statTv.textContent = state.data.filter((s) => s.type === "tv").length;
 
                     renderGrid();
                     setLoading(false);
@@ -306,7 +265,6 @@
         const formId = document.getElementById("formId");
         const formName = document.getElementById("formName");
         const formUrl = document.getElementById("formUrl");
-        const formType = document.getElementById("formType");
         const formDescription = document.getElementById("formDescription");
         const formSortOrder = document.getElementById("formSortOrder");
         const formSubmitBtn = document.getElementById("formSubmitBtn");
@@ -332,7 +290,6 @@
                 formId.value = server.id;
                 formName.value = server.name || "";
                 formUrl.value = server.url || "";
-                formType.value = server.type || "ftp";
                 formDescription.value = server.description || "";
                 formSortOrder.value = server.sort_order || "";
             }
@@ -358,11 +315,10 @@
         const validationSchema = {
             name: { required: "Server name is required." },
             url: { required: "Server URL is required." },
-            type: { required: "Server type is required." },
         };
 
-        const fieldEls = { name: formName, url: formUrl, type: formType };
-        const touched = { name: false, url: false, type: false };
+        const fieldEls = { name: formName, url: formUrl };
+        const touched = { name: false, url: false };
 
         const errorEl = (key) =>
             document.getElementById("error" + key.charAt(0).toUpperCase() + key.slice(1));
@@ -387,13 +343,13 @@
 
         function validateAll() {
             let valid = true;
-            ["name", "url", "type"].forEach((key) => {
+            ["name", "url"].forEach((key) => {
                 if (!validateField(key)) valid = false;
             });
             return valid;
         }
 
-        ["name", "url", "type"].forEach((key) => {
+        ["name", "url"].forEach((key) => {
             fieldEls[key].addEventListener("blur", () => {
                 touched[key] = true;
                 validateField(key);
@@ -404,7 +360,7 @@
         });
 
         function clearErrors() {
-            ["errorName", "errorUrl", "errorType", "errorDescription", "errorSortOrder"].forEach(id => {
+            ["errorName", "errorUrl", "errorDescription", "errorSortOrder"].forEach(id => {
                 const el = document.getElementById(id);
                 el.textContent = "";
                 hide(el);
@@ -417,7 +373,7 @@
         }
 
         function showErrors(errors) {
-            ["name", "url", "type", "description", "sort_order"].forEach((key) => {
+            ["name", "url", "description", "sort_order"].forEach((key) => {
                 if (errors[key]) {
                     const id = "error" + key.split("_").map((p) => p.charAt(0).toUpperCase() + p.slice(1)).join("");
                     const el = document.getElementById(id);
@@ -441,7 +397,6 @@
             const fd = new FormData();
             fd.append("name", formName.value.trim());
             fd.append("url", formUrl.value.trim());
-            fd.append("type", formType.value);
             fd.append("description", formDescription.value.trim());
             if (formSortOrder.value) fd.append("sort_order", formSortOrder.value);
             if (id) fd.append("_method", "POST");
@@ -450,7 +405,7 @@
             const timeoutId = setTimeout(() => controller.abort(), 30000);
 
             try {
-                const url = id ? `/api/admin/ftp-servers/${id}` : "/api/admin/ftp-servers";
+                const url = id ? `/api/admin/media-servers/${id}` : "/api/admin/media-servers";
                 const headers = { "Accept": "application/json" };
                 if (token()) headers["Authorization"] = "Bearer " + token();
 
@@ -490,13 +445,13 @@
             const action = btn.dataset.action;
 
             if (action === "edit") {
-                const res = await api(`/ftp-servers/${id}`);
+                const res = await api(`/media-servers/${id}`);
                 if (res && res.ok) openModal(true, res.data);
             }
 
             if (action === "delete") {
                 if (!confirm("Delete this server permanently?")) return;
-                const res = await api(`/ftp-servers/${id}`, { method: "DELETE" });
+                const res = await api(`/media-servers/${id}`, { method: "DELETE" });
                 if (res && res.ok) {
                     showToast(res.message || "Server deleted.");
                     await loadServers();
@@ -507,7 +462,7 @@
         // ── Init ────────────────────────────────────────────────
         document.addEventListener("DOMContentLoaded", () => {
             window.BctAdminSortable?.(serversGrid, {
-                resource: "ftp-servers",
+                resource: "media-servers",
                 reload: loadServers,
             });
         });

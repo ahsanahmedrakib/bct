@@ -111,10 +111,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('coverage/{coverage}', [AdminController::class, 'coverageUpdate'])->name('coverage.update');
         Route::delete('coverage/{coverage}', [AdminController::class, 'coverageDestroy'])->middleware('superadmin')->name('coverage.destroy');
 
-        Route::get('ftp-servers/{ftpServer}', [AdminController::class, 'ftpServerShow'])->name('ftp-servers.show');
-        Route::post('ftp-servers', [AdminController::class, 'ftpServerStore'])->name('ftp-servers.store');
-        Route::post('ftp-servers/{ftpServer}', [AdminController::class, 'ftpServerUpdate'])->name('ftp-servers.update');
-        Route::delete('ftp-servers/{ftpServer}', [AdminController::class, 'ftpServerDestroy'])->middleware('superadmin')->name('ftp-servers.destroy');
+        Route::get('media-servers/{mediaServer}', [AdminController::class, 'mediaServerShow'])->name('media-servers.show');
+        Route::post('media-servers', [AdminController::class, 'mediaServerStore'])->name('media-servers.store');
+        Route::post('media-servers/{mediaServer}', [AdminController::class, 'mediaServerUpdate'])->name('media-servers.update');
+        Route::delete('media-servers/{mediaServer}', [AdminController::class, 'mediaServerDestroy'])->middleware('superadmin')->name('media-servers.destroy');
 
         Route::get('internet-hero-slides/{internetHeroSlide}', [AdminController::class, 'internetHeroSlideShow'])->name('internet-hero-slides.show');
         Route::post('internet-hero-slides', [AdminController::class, 'internetHeroSlideStore'])->name('internet-hero-slides.store');

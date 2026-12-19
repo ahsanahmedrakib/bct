@@ -3572,13 +3572,13 @@ class AdminController extends Controller
         ]);
     }
 
-    // ── FTP / Media Servers CRUD ──────────────────────────────
+    // ── Media Servers CRUD ──────────────────────────────
 
-    public function ftpServerApiGateway(Request $request)
+    public function mediaServerApiGateway(Request $request)
     {
         if ($request->expectsJson()) {
             if (auth('admin')->check()) {
-                return $this->ftpServerIndex($request);
+                return $this->mediaServerIndex($request);
             }
 
             return response()->json([
@@ -3586,15 +3586,15 @@ class AdminController extends Controller
             ], 401);
         }
 
-        return $this->ftpServerView();
+        return $this->mediaServerView();
     }
 
-    public function ftpServerView()
+    public function mediaServerView()
     {
-        return view('admin.ftp-servers');
+        return view('admin.media-servers');
     }
 
-    public function ftpServerIndex(Request $request)
+    public function mediaServerIndex(Request $request)
     {
         $query = FtpServer::where('seed', false);
 
@@ -3602,8 +3602,7 @@ class AdminController extends Controller
             $search = $request->search;
             $query->where(function ($q) use ($search) {
                 $q->where('name', 'like', "%{$search}%")
-                    ->orWhere('url', 'like', "%{$search}%")
-                    ->orWhere('type', 'like', "%{$search}%");
+                    ->orWhere('url', 'like', "%{$search}%");
             });
         }
 
@@ -3615,19 +3614,17 @@ class AdminController extends Controller
         ]);
     }
 
-    public function ftpServerStore(Request $request)
+    public function mediaServerStore(Request $request)
     {
         $validator = Validator::make($request->all(), [
             'name' => 'required|string|max:255',
             'url' => 'required|string|max:255|url',
-            'type' => 'required|string|max:50',
             'description' => 'nullable|string|max:255',
             'sort_order' => 'nullable|integer|min:1',
         ], [
             'name.required' => 'Server name is required.',
             'url.required' => 'Server URL is required.',
             'url.url' => 'Server URL must be a valid link (e.g. http://10.10.10.3/).',
-            'type.required' => 'Server type is required.',
         ]);
 
         if ($validator->fails()) {
@@ -3640,7 +3637,6 @@ class AdminController extends Controller
         $server = FtpServer::create([
             'name' => $request->name,
             'url' => $request->url,
-            'type' => $request->type,
             'description' => $request->description,
             'sort_order' => (int) $request->input('sort_order', 0),
             'seed' => false,
@@ -3648,46 +3644,44 @@ class AdminController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'FTP server created successfully.',
+            'message' => 'Media server created successfully.',
             'data' => $server,
         ], 201);
     }
 
-    public function ftpServerShow(FtpServer $ftpServer)
+    public function mediaServerShow(FtpServer $mediaServer)
     {
-        if ($ftpServer->seed) {
+        if ($mediaServer->seed) {
             return response()->json([
                 'success' => false,
-                'message' => 'Seed FTP servers cannot be managed.',
+                'message' => 'Seed media servers cannot be managed.',
             ], 403);
         }
 
         return response()->json([
             'success' => true,
-            'data' => $ftpServer,
+            'data' => $mediaServer,
         ]);
     }
 
-    public function ftpServerUpdate(Request $request, FtpServer $ftpServer)
+    public function mediaServerUpdate(Request $request, FtpServer $mediaServer)
     {
-        if ($ftpServer->seed) {
+        if ($mediaServer->seed) {
             return response()->json([
                 'success' => false,
-                'message' => 'Seed FTP servers cannot be managed.',
+                'message' => 'Seed media servers cannot be managed.',
             ], 403);
         }
 
         $validator = Validator::make($request->all(), [
             'name' => 'required|string|max:255',
             'url' => 'required|string|max:255|url',
-            'type' => 'required|string|max:50',
             'description' => 'nullable|string|max:255',
             'sort_order' => 'nullable|integer|min:1',
         ], [
             'name.required' => 'Server name is required.',
             'url.required' => 'Server URL is required.',
             'url.url' => 'Server URL must be a valid link (e.g. http://10.10.10.3/).',
-            'type.required' => 'Server type is required.',
         ]);
 
         if ($validator->fails()) {
@@ -3700,36 +3694,35 @@ class AdminController extends Controller
         $data = [
             'name' => $request->name,
             'url' => $request->url,
-            'type' => $request->type,
             'description' => $request->description,
         ];
         if ($request->filled('sort_order')) {
             $data['sort_order'] = (int) $request->input('sort_order');
         }
 
-        $ftpServer->update($data);
+        $mediaServer->update($data);
 
         return response()->json([
             'success' => true,
-            'message' => 'FTP server updated successfully.',
-            'data' => $ftpServer,
+            'message' => 'Media server updated successfully.',
+            'data' => $mediaServer,
         ]);
     }
 
-    public function ftpServerDestroy(FtpServer $ftpServer)
+    public function mediaServerDestroy(FtpServer $mediaServer)
     {
-        if ($ftpServer->seed) {
+        if ($mediaServer->seed) {
             return response()->json([
                 'success' => false,
-                'message' => 'Seed FTP servers cannot be managed.',
+                'message' => 'Seed media servers cannot be managed.',
             ], 403);
         }
 
-        $ftpServer->delete();
+        $mediaServer->delete();
 
         return response()->json([
             'success' => true,
-            'message' => 'FTP server deleted successfully.',
+            'message' => 'Media server deleted successfully.',
         ]);
     }
 
@@ -3774,7 +3767,7 @@ class AdminController extends Controller
             'domain-hosting-plans' => DomainHostingPlan::class,
             'locations' => Location::class,
             'coverage' => CoverageArea::class,
-            'ftp-servers' => FtpServer::class,
+            'media-servers' => FtpServer::class,
             'faqs' => Faq::class,
             'testimonials' => Testimonial::class,
             'marquee' => MarqueeItem::class,

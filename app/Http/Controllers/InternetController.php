@@ -88,7 +88,7 @@ class InternetController extends Controller
         return view('pages.internet.bct-internet');
     }
 
-    public function ftp()
+    public function media()
     {
         // Admin (non-seed) servers replace the seed servers when present.
         $servers = collect();
@@ -101,9 +101,7 @@ class InternetController extends Controller
             $servers = $query->orderBy('sort_order')->orderBy('id')->get();
         }
 
-        $groups = $servers->groupBy('type');
-
-        return view('pages.internet.ftp', compact('servers', 'groups'));
+        return view('pages.internet.media', compact('servers'));
     }
 
     public function nbn()
