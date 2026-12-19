@@ -24,7 +24,7 @@
 
             <div class="reveal reveal-fade-up overflow-hidden rounded-2xl border border-brand-subtle-border bg-white shadow-sm">
                 @if ($project->image)
-                    <div class="relative max-h-[28rem] overflow-hidden bg-brand-light-bg">
+                    <div class="relative max-h-112 overflow-hidden bg-brand-light-bg">
                         <img src="{{ asset($project->image) }}" alt="{{ $project->title }}"
                             class="w-full object-cover" />
                     </div>
@@ -85,7 +85,7 @@
     </section>
 
     @if ($project->galleryImages->isNotEmpty())
-        <div id="projectGalleryLightbox" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/90 p-4">
+        <div id="projectGalleryLightbox" class="fixed inset-0 z-100 hidden items-center justify-center bg-black/90 p-4">
             <button type="button" id="projectGalleryClose"
                 class="absolute right-4 top-4 inline-flex size-11 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20"
                 aria-label="Close">

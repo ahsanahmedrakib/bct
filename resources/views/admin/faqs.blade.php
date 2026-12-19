@@ -72,7 +72,7 @@
         </div>
 
         {{-- Empty state --}}
-        <div id="emptyState" class="hidden flex flex-col items-center justify-center py-16">
+        <div id="emptyState" data-display="flex" class="hidden flex-col items-center justify-center py-16">
             <i class="fa-solid fa-circle-question text-4xl text-slate-300"></i>
             <p class="mt-3 text-sm font-medium text-slate-500">No FAQs added yet</p>
             <button id="emptyAddBtn" type="button"
@@ -81,7 +81,7 @@
             </button>
         </div>
 
-        <div id="errorState" class="hidden flex flex-col items-center justify-center py-16">
+        <div id="errorState" data-display="flex" class="hidden flex-col items-center justify-center py-16">
             <i class="fa-solid fa-triangle-exclamation text-4xl text-red-300"></i>
             <p id="errorMsg" class="mt-3 text-sm font-medium text-red-600"></p>
             <button id="retryBtn" type="button"
@@ -133,7 +133,7 @@
     </div>
 
     {{-- Modal --}}
-    <div id="faqModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 lg:pl-[17rem]">
+    <div id="faqModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 lg:pl-68">
         <div class="absolute inset-0 bg-black/60" data-close-modal></div>
         <div class="relative z-10 w-full max-w-none rounded-xl bg-white p-6 shadow-2xl">
             <div class="mb-4 flex items-center justify-between">
@@ -218,8 +218,8 @@
                 spinner: $('faqSpinner'), btnText: $('faqBtnText'),
             };
 
-            const show = (e) => e && e.classList.remove('hidden');
-            const hide = (e) => e && e.classList.add('hidden');
+            const show = (e) => { if (!e) return; e.classList.remove('hidden'); if (e.dataset.display) e.classList.add(e.dataset.display); };
+            const hide = (e) => { if (!e) return; e.classList.add('hidden'); if (e.dataset.display) e.classList.remove(e.dataset.display); };
 
             function setStatTotal(n) { el.statTotal.textContent = n; }
             function setStatWithAnswer(n) { el.statWithAnswer.textContent = n; }

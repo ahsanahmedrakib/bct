@@ -14,3 +14,8 @@
 
 ## General
 - Follow existing conventions (Laravel, blade layouts, `resources/js/admin.js` as the shared admin script).
+
+## Tailwind CSS
+- ALWAYS use canonical Tailwind utility classes. Never use an arbitrary value when a canonical equivalent exists (e.g. `lg:pl-68` not `lg:pl-[17rem]`, `h-88` not `h-[22rem]`, `max-h-120` not `max-h-[30rem]`, `z-100` not `z-[100]`).
+- Never put conflicting utilities on the same element (e.g. `hidden` together with `flex`/`grid`/`block`). Toggle display classes from JavaScript instead (e.g. `hidden` + `data-display="flex"`).
+- Keep arbitrary values only when there is no canonical equivalent (e.g. `text-[11px]`, `rounded-[20px]`, `stroke-[2.5]`).

@@ -10,8 +10,8 @@
 @php
     $id = 'domain-search-'.\Illuminate\Support\Str::random(6);
     $sectionPadding = $tall ? 'py-12 md:py-16' : 'py-14 md:py-20';
-    $bgHeight = $tall ? 'h-[22rem] sm:h-[26rem] lg:h-[30rem]' : 'h-[28rem] sm:h-[36rem] lg:h-[44rem]';
-    $sectionMinHeight = $tall ? 'min-h-[22rem] sm:min-h-[26rem] lg:min-h-[30rem]' : 'min-h-[28rem] sm:min-h-[36rem] lg:min-h-[44rem]';
+    $bgHeight = $tall ? 'h-88 sm:h-104 lg:h-120' : 'h-112 sm:h-144 lg:h-176';
+    $sectionMinHeight = $tall ? 'min-h-88 sm:min-h-104 lg:min-h-120' : 'min-h-112 sm:min-h-144 lg:min-h-176';
 @endphp
 
 <style>

@@ -62,7 +62,7 @@
     <section class="py-20 px-4 sm:px-6 lg:px-8 max-w-365 mx-auto">
         <div class="reveal reveal-fade-up">
             <h2 class="text-3xl text-center font-bold text-blue-900 mb-6">State of the Art</h2>
-            <p class="text-slate-600 text-center max-w-3xl mx-auto mb-12 text-justify">Supporting configurations that are
+            <p class="text-slate-600 max-w-3xl mx-auto mb-12 text-justify">Supporting configurations that are
                 perfect for small to medium-sized buildings, operator approved, unconditionally network safe, and offers the
                 flexibility to support various 2G/3G/4G and 5G cellular networks.</p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">

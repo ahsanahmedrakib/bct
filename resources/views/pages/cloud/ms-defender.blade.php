@@ -429,7 +429,7 @@
                 ];
             @endphp
             <div
-                class="reveal reveal-fade-up bg-white border-2 border-blue-100 rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.04)] overflow-x-auto">
+                class="reveal reveal-fade-up bg-white border-2 border-blue-100 rounded-xl overflow-y-hidden shadow-[0_8px_30px_rgb(0,0,0,0.04)] overflow-x-auto">
                 <table class="w-full min-w-200">
                     <thead>
                         <tr class="bg-brand-blue text-white">

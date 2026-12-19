@@ -325,15 +325,15 @@
         <div
             class="reveal reveal-fade-up grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-12 items-center justify-items-center">
             <img src="/images/web/wp.png" alt="WordPress"
-                class="h-auto w-auto object-contain h-16 opacity-60 hover:opacity-100 transition">
+                class="w-auto object-contain h-16 opacity-60 hover:opacity-100 transition">
             <img src="/images/web/cpanel.png" alt="cPanel"
-                class="h-auto w-auto object-contain h-16 opacity-60 hover:opacity-100 transition">
+                class="w-auto object-contain h-16 opacity-60 hover:opacity-100 transition">
             <img src="/images/web/yoast.png" alt="Yoast"
-                class="h-auto w-auto object-contain h-16 opacity-60 hover:opacity-100 transition">
+                class="w-auto object-contain h-16 opacity-60 hover:opacity-100 transition">
             <img src="/images/web/synergy.png" alt="Synergy"
-                class="h-auto w-auto object-contain h-16 opacity-60 hover:opacity-100 transition">
+                class="w-auto object-contain h-16 opacity-60 hover:opacity-100 transition">
             <img src="/images/web/cloudfare.png" alt="Cloudflare"
-                class="h-auto w-auto object-contain h-16 opacity-60 hover:opacity-100 transition">
+                class="w-auto object-contain h-16 opacity-60 hover:opacity-100 transition">
         </div>
     </section>
 @endsection

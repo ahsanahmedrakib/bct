@@ -67,7 +67,7 @@
             </div>
 
             {{-- Empty state --}}
-            <div id="emptyState" class="hidden flex flex-col items-center justify-center py-16">
+            <div id="emptyState" data-display="flex" class="hidden flex-col items-center justify-center py-16">
                 <i class="fa-solid fa-images text-4xl text-slate-300"></i>
                 <p class="mt-3 text-sm font-medium text-slate-500">No gallery images added yet</p>
                 <button id="emptyAddBtn" type="button"
@@ -121,7 +121,7 @@
     </div>
 
     {{-- Create / Edit Modal --}}
-    <div id="imageModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 lg:pl-[17rem]">
+    <div id="imageModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 lg:pl-68">
         <div class="absolute inset-0 bg-black/60" data-close-modal></div>
         <div class="relative z-10 w-full max-w-none overflow-hidden rounded-xl bg-white shadow-2xl">
             <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4">
@@ -229,8 +229,8 @@
 
         let state = { page: 1, size: 10, data: [], total: 0 };
 
-        const show = (el) => el.classList.remove("hidden");
-        const hide = (el) => el.classList.add("hidden");
+        const show = (el) => { el.classList.remove("hidden"); if (el.dataset.display) el.classList.add(el.dataset.display); };
+        const hide = (el) => { el.classList.add("hidden"); if (el.dataset.display) el.classList.remove(el.dataset.display); };
 
         function setLoading(loading) {
             if (loading) { show(loadingState); hide(emptyState); hide(errorState); hide(gridWrap); return; }

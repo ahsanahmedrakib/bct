@@ -30,7 +30,7 @@
             <article
                 class="reveal reveal-fade-up overflow-hidden rounded-2xl border border-brand-subtle-border bg-white shadow-sm">
                 @if ($caseStudy->image)
-                    <div class="relative max-h-[30rem] overflow-hidden bg-brand-light-bg">
+                    <div class="relative max-h-120 overflow-hidden bg-brand-light-bg">
                         <img src="{{ asset($caseStudy->image) }}" alt="{{ $caseStudy->title }}"
                             class="w-full object-cover" />
                     </div>

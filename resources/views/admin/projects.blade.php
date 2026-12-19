@@ -118,7 +118,7 @@
     </div>
 
     {{-- Add / Edit modal --}}
-    <div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 lg:pl-[17rem]">
+    <div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 lg:pl-68">
         <div class="absolute inset-0 bg-black/60" data-close-modal></div>
         <div class="relative z-10 w-full max-w-none overflow-hidden rounded-xl bg-white shadow-2xl">
             <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4">
@@ -185,8 +185,8 @@
                         <input type="file" id="formGallery" multiple accept="image/png,image/jpeg,image/jpg,image/webp"
                             class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-brand-blue file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-brand-hover">
                         <p class="mt-1 text-xs text-slate-400">Up to 10 images total, maximum 5MB each. Existing images can be viewed or removed.</p>
-                        <div id="galleryExisting" class="mt-3 hidden flex flex-wrap gap-3"></div>
-                        <div id="galleryPreview" class="mt-3 hidden flex flex-wrap gap-3"></div>
+                        <div id="galleryExisting" data-display="flex" class="mt-3 hidden flex-wrap gap-3"></div>
+                        <div id="galleryPreview" data-display="flex" class="mt-3 hidden flex-wrap gap-3"></div>
                         <p id="errorGallery" class="mt-1 hidden text-xs text-red-500"></p>
                     </div>
                     <div>
@@ -274,8 +274,8 @@
         let state = { page: 1, size: 10, data: [] };
         let categories = [];
 
-        const show = (el) => el.classList.remove("hidden");
-        const hide = (el) => el.classList.add("hidden");
+        const show = (el) => { el.classList.remove("hidden"); if (el.dataset.display) el.classList.add(el.dataset.display); };
+        const hide = (el) => { el.classList.add("hidden"); if (el.dataset.display) el.classList.remove(el.dataset.display); };
 
         function setLoading(loading) {
             if (loading) { show(loadingState); hide(emptyState); hide(errorState); hide(gridWrap); return; }

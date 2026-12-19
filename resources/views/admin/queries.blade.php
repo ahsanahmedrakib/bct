@@ -62,7 +62,7 @@
             </div>
 
             {{-- Empty state --}}
-            <div id="emptyState" class="hidden flex flex-col items-center justify-center py-16">
+            <div id="emptyState" data-display="flex" class="hidden flex-col items-center justify-center py-16">
                 <i class="fa-solid fa-inbox text-4xl text-slate-300"></i>
                 <p class="mt-3 text-sm font-medium text-slate-500">No contact queries yet</p>
             </div>
@@ -126,7 +126,7 @@
     </div>
 
     {{-- View message modal --}}
-    <div id="messageModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 lg:pl-[17rem]">
+    <div id="messageModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 lg:pl-68">
         <div class="absolute inset-0 bg-black/60" data-close-modal></div>
         <div class="relative z-10 w-full max-w-none overflow-hidden rounded-xl bg-white shadow-2xl">
             <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4">
