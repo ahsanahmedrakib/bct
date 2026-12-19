@@ -167,12 +167,24 @@
                     </div>
                     <div>
                         <label for="formAvatar" class="mb-1 block text-sm font-semibold text-slate-700">Photo</label>
-                        <input type="file" id="formAvatar" accept="image/png,image/jpeg,image/jpg,image/webp,image/jfif"
-                            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-brand-blue file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-brand-hover">
-                        <p id="errorAvatar" class="mt-1 hidden text-xs text-red-500"></p>
-                        <div id="avatarPreview" class="mt-3 hidden">
-                            <img id="previewImg" src="" alt="Preview"
-                                class="size-20 rounded-full border border-slate-200 object-cover shadow-sm">
+                        <div class="mt-1 flex items-start gap-4">
+                            <div
+                                class="upload-box relative size-24 shrink-0 overflow-hidden rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 transition-colors hover:border-brand-blue">
+                                <input type="file" id="formAvatar" accept="image/png,image/jpeg,image/jpg,image/webp,image/jfif"
+                                    class="absolute inset-0 z-20 size-full cursor-pointer opacity-0">
+                                <div
+                                    class="upload-placeholder pointer-events-none flex size-full flex-col items-center justify-center gap-1 text-slate-400">
+                                    <i class="fa-solid fa-plus text-lg"></i>
+                                    <span class="text-[10px] font-bold uppercase tracking-wide">Upload</span>
+                                </div>
+                                <div id="avatarPreview" class="upload-preview absolute inset-0 hidden">
+                                    <img id="previewImg" src="" alt="Preview" class="size-full object-cover">
+                                </div>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <p class="text-xs text-slate-400">Click the box to add or replace the photo. PNG, JPG, WebP or JFIF.</p>
+                                <p id="errorAvatar" class="mt-1 hidden text-xs text-red-500"></p>
+                            </div>
                         </div>
                     </div>
                     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">

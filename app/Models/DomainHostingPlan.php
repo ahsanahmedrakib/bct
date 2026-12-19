@@ -13,6 +13,7 @@ class DomainHostingPlan extends Model
 
     protected $fillable = [
         'category_id',
+        'icon_id',
         'name',
         'tagline',
         'price',
@@ -20,6 +21,7 @@ class DomainHostingPlan extends Model
         'period',
         'features',
         'link',
+        'button_text',
         'featured',
         'seed',
         'sort_order',
@@ -34,5 +36,10 @@ class DomainHostingPlan extends Model
     public function category()
     {
         return $this->belongsTo(Category::class);
+    }
+
+    public function icon()
+    {
+        return $this->belongsTo(Icon::class);
     }
 }

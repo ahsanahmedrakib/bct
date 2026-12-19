@@ -21,7 +21,7 @@ class WebController extends Controller
     {
         // If admin (non-seed) plans exist, only admin plans are shown on
         // the public domain & hosting page. Otherwise the seed plans are shown.
-        $query = DomainHostingPlan::with('category');
+        $query = DomainHostingPlan::with(['category', 'icon']);
         if (DomainHostingPlan::where('seed', false)->exists()) {
             $query->where('seed', false);
         }

@@ -54,7 +54,11 @@
         <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
             <div class="flex flex-col gap-3 border-b border-slate-200 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
                 <h2 class="text-sm font-bold text-slate-900">Your Case Studies</h2>
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                    <select id="filterCategory"
+                        class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-blue/40">
+                        <option value="">All Categories</option>
+                    </select>
                     <button id="refreshBtn" type="button"
                         class="flex items-center gap-2 rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">
                         <i class="fa-solid fa-rotate"></i> Refresh
@@ -181,11 +185,24 @@
                     </div>
                     <div>
                         <label for="formImage" class="mb-1 block text-xs font-semibold text-slate-700">Cover Image <span id="imageRequired" class="text-red-500">*</span></label>
-                        <input type="file" id="formImage" accept="image/png,image/jpeg,image/jpg,image/webp"
-                            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-brand-blue file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-brand-hover">
-                        <p id="errorImage" class="mt-1 hidden text-xs text-red-500"></p>
-                        <div id="imagePreview" class="mt-3 hidden">
-                            <img id="previewImg" src="" alt="Preview" class="h-40 rounded-lg object-cover">
+                        <div class="mt-1 flex items-start gap-4">
+                            <div
+                                class="upload-box relative size-24 shrink-0 overflow-hidden rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 transition-colors hover:border-brand-blue">
+                                <input type="file" id="formImage" accept="image/png,image/jpeg,image/jpg,image/webp"
+                                    class="absolute inset-0 z-20 size-full cursor-pointer opacity-0">
+                                <div
+                                    class="upload-placeholder pointer-events-none flex size-full flex-col items-center justify-center gap-1 text-slate-400">
+                                    <i class="fa-solid fa-plus text-lg"></i>
+                                    <span class="text-[10px] font-bold uppercase tracking-wide">Upload</span>
+                                </div>
+                                <div id="imagePreview" class="upload-preview absolute inset-0 hidden">
+                                    <img id="previewImg" src="" alt="Preview" class="size-full object-cover">
+                                </div>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <p class="text-xs text-slate-400">Click the box to add or replace the image. PNG, JPG or WebP.</p>
+                                <p id="errorImage" class="mt-1 hidden text-xs text-red-500"></p>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -255,6 +272,7 @@
         const prevPage = document.getElementById("prevPage");
         const nextPage = document.getElementById("nextPage");
         const pageSize = document.getElementById("pageSize");
+        const filterCategory = document.getElementById("filterCategory");
         const refreshBtn = document.getElementById("refreshBtn");
         const retryBtn = document.getElementById("retryBtn");
         const addCaseStudyBtn = document.getElementById("addCaseStudyBtn");
@@ -280,18 +298,18 @@
             if (!state.data.length) { hide(gridWrap); show(emptyState); return; }
 
             caseStudiesGrid.innerHTML = state.data.map(c => `
-                <div data-sort-id="${c.id}" class="group rounded-xl border border-slate-200 bg-white overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                <div data-sort-id="${c.id}" class="group flex flex-col rounded-xl border border-slate-200 bg-white overflow-hidden shadow-sm hover:shadow-md transition-shadow">
                     <div class="relative h-48 overflow-hidden bg-slate-100">
                         <span class="absolute right-2 top-2 z-10 rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-semibold text-white">#${escapeHtml(c.sort_order || "—")}</span>
                         ${c.image
                             ? `<img src="${escapeHtml(c.image)}" alt="${escapeHtml(c.title)}" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.remove()">`
                             : `<div class="flex h-full w-full items-center justify-center bg-slate-100 text-slate-300"><i class="fa-solid fa-diagram-project text-4xl"></i></div>`}
                     </div>
-                    <div class="p-4">
+                    <div class="flex flex-1 flex-col p-4">
                         <span class="inline-block rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-700">${escapeHtml(c.category_name || "")}</span>
                         <h3 class="mt-2 text-sm font-bold text-slate-900 truncate">${escapeHtml(c.title)}</h3>
                         <p class="mt-1 line-clamp-2 text-xs text-slate-500">${escapeHtml(stripHtml(c.description).slice(0, 140))}</p>
-                        <div class="mt-3 flex items-center gap-1.5 border-t border-slate-100 pt-3">
+                        <div class="mt-auto flex items-center gap-1.5 border-t border-slate-100 pt-3">
                             <button type="button" data-action="edit" data-id="${c.id}"
                                 class="flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-[11px] font-semibold text-slate-600 hover:bg-slate-50">
                                 <i class="fa-solid fa-pen-to-square text-[10px]"></i> Edit
@@ -326,7 +344,9 @@
         async function loadCaseStudies() {
             setLoading(true);
             try {
-                const listRes = await api(`/case-studies?page=${state.page}&per_page=${state.size}`);
+                const query = `?page=${state.page}&per_page=${state.size}` +
+                    (filterCategory && filterCategory.value ? `&category_id=${encodeURIComponent(filterCategory.value)}` : "");
+                const listRes = await api(`/case-studies${query}`);
 
                 if (listRes && listRes.ok) {
                     state.data = listRes.data || [];
@@ -349,6 +369,7 @@
 
         refreshBtn.addEventListener("click", loadCaseStudies);
         retryBtn.addEventListener("click", loadCaseStudies);
+        filterCategory.addEventListener("change", () => { state.page = 1; loadCaseStudies(); });
         pageSize.addEventListener("change", () => { state.size = Number(pageSize.value); state.page = 1; loadCaseStudies(); });
         prevPage.addEventListener("click", () => { if (state.page > 1) { state.page--; loadCaseStudies(); } });
         nextPage.addEventListener("click", () => { state.page++; loadCaseStudies(); });
@@ -543,16 +564,21 @@
         }
 
         function populateCategoryDropdown() {
+            const options = categoryOptions.map(c =>
+                `<option value="${c.id}">${escapeHtml(c.name)}</option>`
+            ).join("");
+
+            const currentFilter = filterCategory.value;
+            filterCategory.innerHTML = '<option value="">All Categories</option>' + options;
+            filterCategory.value = currentFilter;
+
             if (!categoryOptions.length) {
                 formCategory.innerHTML = '<option value="">No categories yet — add one first</option>';
                 formCategory.disabled = true;
                 return;
             }
             formCategory.disabled = false;
-            formCategory.innerHTML = '<option value="">Select a category</option>' +
-                categoryOptions.map(c =>
-                    `<option value="${c.id}">${escapeHtml(c.name)}</option>`
-                ).join("");
+            formCategory.innerHTML = '<option value="">Select a category</option>' + options;
         }
 
         loadCategoryOptions();

@@ -70,6 +70,7 @@ class DomainHostingPlanSeeder extends Seeder
                     'period' => $plan['period'],
                     'features' => $plan['features'],
                     'link' => $plan['link'],
+                    'button_text' => 'Get Started',
                     'featured' => $plan['featured'],
                     'seed' => true,
                     'sort_order' => $index + 1,

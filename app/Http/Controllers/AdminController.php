@@ -12,6 +12,7 @@ use App\Models\FooterLink;
 use App\Models\FooterSetting;
 use App\Models\GalleryImage;
 use App\Models\HeroSlide;
+use App\Models\Icon;
 use App\Models\InternetHeroSlide;
 use App\Models\Location;
 use App\Models\Faq;
@@ -1515,6 +1516,192 @@ class AdminController extends Controller
         return $slug;
     }
 
+    // ── Icons CRUD ─────────────────────────────────────────
+
+    public function iconApiGateway(Request $request)
+    {
+        if ($request->expectsJson()) {
+            if (auth('admin')->check()) {
+                return $this->iconIndex($request);
+            }
+
+            return response()->json([
+                'message' => 'Unauthenticated.',
+            ], 401);
+        }
+
+        return $this->iconView();
+    }
+
+    public function iconView()
+    {
+        return view('admin.icons');
+    }
+
+    public function iconIndex(Request $request)
+    {
+        $icons = Icon::where('seed', false)
+            ->withCount('domainHostingPlans')
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->paginate($this->perPage($request));
+
+        return response()->json([
+            'success' => true,
+            'data' => $icons->items(),
+            'pagination' => [
+                'total' => $icons->total(),
+                'per_page' => $icons->perPage(),
+                'current_page' => $icons->currentPage(),
+                'last_page' => $icons->lastPage(),
+            ],
+        ]);
+    }
+
+    public function iconOptions()
+    {
+        return response()->json([
+            'success' => true,
+            'data' => Icon::where('seed', false)
+                ->orderBy('sort_order')
+                ->orderBy('title')
+                ->get(['id', 'title', 'image']),
+        ]);
+    }
+
+    public function iconStore(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'title' => 'required|string|max:255',
+            'image' => 'required|image|mimes:png,jpg,jpeg,webp|max:2048',
+            'sort_order' => 'nullable|integer|min:1',
+        ], [
+            'title.required' => 'Icon title is required.',
+            'image.required' => 'Icon image is required.',
+            'image.image' => 'File must be an image.',
+            'image.mimes' => 'Image must be PNG, JPG, JPEG, or WebP.',
+            'image.max' => 'Image must not exceed 2MB.',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'success' => false,
+                'errors' => $validator->errors(),
+            ], 422);
+        }
+
+        $data = $validator->validated();
+        $data['seed'] = false;
+
+        $file = $request->file('image');
+        $filename = time().'_'.preg_replace('/\s+/', '_', strtolower(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME))).'.'.$file->getClientOriginalExtension();
+        $file->move(public_path('images/icons'), $filename);
+        $data['image'] = '/images/icons/'.$filename;
+
+        $icon = Icon::create($data);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Icon added successfully.',
+            'data' => $icon,
+        ], 201);
+    }
+
+    public function iconShow(Icon $icon)
+    {
+        if ($icon->seed) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Seed icons cannot be managed.',
+            ], 403);
+        }
+
+        return response()->json([
+            'success' => true,
+            'data' => $icon,
+        ]);
+    }
+
+    public function iconUpdate(Request $request, Icon $icon)
+    {
+        if ($icon->seed) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Seed icons cannot be managed.',
+            ], 403);
+        }
+
+        $validator = Validator::make($request->all(), [
+            'title' => 'required|string|max:255',
+            'image' => 'nullable|image|mimes:png,jpg,jpeg,webp|max:2048',
+            'sort_order' => 'nullable|integer|min:1',
+        ], [
+            'title.required' => 'Icon title is required.',
+            'image.image' => 'File must be an image.',
+            'image.mimes' => 'Image must be PNG, JPG, JPEG, or WebP.',
+            'image.max' => 'Image must not exceed 2MB.',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'success' => false,
+                'errors' => $validator->errors(),
+            ], 422);
+        }
+
+        $data = $validator->validated();
+
+        if ($request->hasFile('image')) {
+            if ($icon->image && file_exists(public_path($icon->image))) {
+                unlink(public_path($icon->image));
+            }
+            $file = $request->file('image');
+            $filename = time().'_'.preg_replace('/\s+/', '_', strtolower(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME))).'.'.$file->getClientOriginalExtension();
+            $file->move(public_path('images/icons'), $filename);
+            $data['image'] = '/images/icons/'.$filename;
+        } else {
+            unset($data['image']);
+        }
+
+        $icon->update($data);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Icon updated successfully.',
+            'data' => $icon,
+        ]);
+    }
+
+    public function iconDestroy(Icon $icon)
+    {
+        if ($icon->seed) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Seed icons cannot be managed.',
+            ], 403);
+        }
+
+        $inUse = $icon->domainHostingPlans()->count();
+
+        if ($inUse > 0) {
+            return response()->json([
+                'success' => false,
+                'message' => "This icon is in use by {$inUse} domain & hosting plan(s). Remove it from those plans first.",
+            ], 409);
+        }
+
+        if ($icon->image && file_exists(public_path($icon->image))) {
+            unlink(public_path($icon->image));
+        }
+
+        $icon->delete();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Icon deleted successfully.',
+        ]);
+    }
+
     // ── Gallery Images CRUD ─────────────────────────────────
 
     public function galleryApiGateway(Request $request)
@@ -1913,6 +2100,7 @@ class AdminController extends Controller
         $validator = Validator::make($request->all(), [
             'category_id' => ['required', 'integer', Rule::exists('categories', 'id')->where('type', 'pricing')],
             'link' => 'nullable|string|max:1000',
+            'button_text' => 'nullable|string|max:255',
             'name' => 'required|string|max:255',
             'price' => 'required|string|max:255',
             'period' => ['nullable', 'string', Rule::in(['/Monthly', '/Yearly', 'Monthly', 'Yearly', 'monthly', 'yearly'])],
@@ -1977,6 +2165,7 @@ class AdminController extends Controller
         $validator = Validator::make($request->all(), [
             'category_id' => ['required', 'integer', Rule::exists('categories', 'id')->where('type', 'pricing')],
             'link' => 'nullable|string|max:1000',
+            'button_text' => 'nullable|string|max:255',
             'name' => 'required|string|max:255',
             'price' => 'required|string|max:255',
             'period' => ['nullable', 'string', Rule::in(['/Monthly', '/Yearly', 'Monthly', 'Yearly', 'monthly', 'yearly'])],
@@ -2034,6 +2223,10 @@ class AdminController extends Controller
 
         if (! Schema::hasColumn('pricing_plans', 'link')) {
             unset($data['link']);
+        }
+
+        if (! Schema::hasColumn('pricing_plans', 'button_text')) {
+            unset($data['button_text']);
         }
 
         $data['featured'] = isset($data['featured']) && $data['featured'];
@@ -2267,7 +2460,7 @@ class AdminController extends Controller
 
     public function domainHostingPlanIndex(Request $request)
     {
-        $query = DomainHostingPlan::where('seed', false)->with('category');
+        $query = DomainHostingPlan::where('seed', false)->with(['category', 'icon']);
 
         if ($request->filled('category_id')) {
             $query->where('category_id', $request->category_id);
@@ -2288,6 +2481,7 @@ class AdminController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'category_id' => ['required', 'integer', Rule::exists('categories', 'id')->where('type', 'domain-hosting')],
+            'icon_id' => ['nullable', 'integer', Rule::exists('icons', 'id')],
             'name' => 'required|string|max:255',
             'tagline' => 'nullable|string|max:255',
             'price' => 'required|string|max:255',
@@ -2295,6 +2489,7 @@ class AdminController extends Controller
             'period' => 'nullable|string|max:100',
             'features' => 'nullable|string',
             'link' => 'nullable|string|max:1000',
+            'button_text' => 'nullable|string|max:255',
             'featured' => 'nullable|boolean',
             'sort_order' => 'nullable|integer|min:1',
         ], [
@@ -2349,6 +2544,7 @@ class AdminController extends Controller
 
         $validator = Validator::make($request->all(), [
             'category_id' => ['required', 'integer', Rule::exists('categories', 'id')->where('type', 'domain-hosting')],
+            'icon_id' => ['nullable', 'integer', Rule::exists('icons', 'id')],
             'name' => 'required|string|max:255',
             'tagline' => 'nullable|string|max:255',
             'price' => 'required|string|max:255',
@@ -2356,6 +2552,7 @@ class AdminController extends Controller
             'period' => 'nullable|string|max:100',
             'features' => 'nullable|string',
             'link' => 'nullable|string|max:1000',
+            'button_text' => 'nullable|string|max:255',
             'featured' => 'nullable|boolean',
             'sort_order' => 'nullable|integer|min:1',
         ], [
@@ -2400,6 +2597,14 @@ class AdminController extends Controller
 
     private function buildDomainHostingPlanData(array $data): array
     {
+        if (! Schema::hasColumn('domain_hosting_plans', 'button_text')) {
+            unset($data['button_text']);
+        }
+
+        if (! Schema::hasColumn('domain_hosting_plans', 'icon_id')) {
+            unset($data['icon_id']);
+        }
+
         $data['featured'] = isset($data['featured']) && $data['featured'];
         if (isset($data['features']) && is_string($data['features'])) {
             $lines = array_filter(array_map('trim', explode("\n", $data['features'])), fn ($line) => $line !== '');
@@ -3401,6 +3606,7 @@ class AdminController extends Controller
             'hero-slides' => HeroSlide::class,
             'internet-hero-slides' => InternetHeroSlide::class,
             'gallery' => GalleryImage::class,
+            'icons' => Icon::class,
             'blogs' => BlogPost::class,
             'pricing-plans' => PricingPlan::class,
             'domain-hosting-plans' => DomainHostingPlan::class,

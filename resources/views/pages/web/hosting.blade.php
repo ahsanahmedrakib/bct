@@ -54,36 +54,8 @@
 
         <div class="reveal reveal-fade-up relative mx-auto max-w-365 px-6 lg:px-8" x-data="{
             active: '{{ $categories->isNotEmpty() ? $categories->first()->id : 'all' }}',
-            filtering: false,
-            busy: false,
             selectCategory(id) {
-                if (this.busy || String(this.active) === String(id)) return;
-                this.busy = true;
-                this.filtering = true;
-                const grid = this.$refs.filterGrid;
-                const startHeight = grid ? grid.offsetHeight : 0;
-                if (grid) {
-                    grid.style.height = startHeight + 'px';
-                    grid.style.overflow = 'hidden';
-                }
-                setTimeout(() => {
-                    this.active = id;
-                    this.filtering = false;
-                    this.$nextTick(() => {
-                        if (!grid) { this.busy = false; return; } grid.style.height = 'auto';
-                        const endHeight = grid.offsetHeight;
-                        grid.style.height = startHeight + 'px';
-                        void grid.offsetHeight;
-                        grid.style.transition = 'height 0.35s ease, opacity 0.25s ease';
-                        grid.style.height = endHeight + 'px';
-                        setTimeout(() => {
-                            grid.style.height = '';
-                            grid.style.overflow = '';
-                            grid.style.transition = '';
-                            this.busy = false;
-                        }, 360);
-                    });
-                }, 160);
+                this.active = id;
             }
         }">
             <div class="mb-12 text-center">
@@ -96,8 +68,7 @@
             @endif
 
             @if ($plans->count())
-                <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 transition-all duration-300 ease-out"
-                    x-ref="filterGrid" :class="filtering ? 'opacity-0' : 'opacity-100'">
+                <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
                     @foreach ($plans as $plan)
                         <div x-show="active === 'all' || String(active) === '{{ $plan->category_id }}'" x-cloak
                             class="group relative flex h-full flex-col overflow-hidden rounded-lg border-2 bg-white p-7 shadow-[0_12px_40px_-14px_rgba(21,124,193,0.25)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_26px_50px_-18px_rgba(21,124,193,0.45)] {{ $plan->featured ? 'border-brand-blue' : 'border-blue-300 hover:border-brand-blue' }}">
@@ -119,16 +90,25 @@
                             @endif
 
                             <div class="relative mb-3 flex items-center gap-3">
-                                <span
-                                    class="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-linear-to-br from-brand-blue to-brand-active text-white shadow-lg shadow-brand-blue/25">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                                        stroke-linecap="round" stroke-linejoin="round">
-                                        <circle cx="12" cy="12" r="10" />
-                                        <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
-                                        <path d="M2 12h20" />
-                                    </svg>
-                                </span>
+                                @if ($plan->icon)
+                                    {{-- Dynamic icon: transparent background with a border so the image stays visible. --}}
+                                    <span
+                                        class="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl border-2 border-brand-blue/30 bg-transparent p-1.5">
+                                        <img src="{{ $plan->icon->image }}" alt="{{ $plan->icon->title }}"
+                                            class="size-full object-contain">
+                                    </span>
+                                @else
+                                    <span
+                                        class="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-linear-to-br from-brand-blue to-brand-active text-white shadow-lg shadow-brand-blue/25">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                            stroke-linecap="round" stroke-linejoin="round">
+                                            <circle cx="12" cy="12" r="10" />
+                                            <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                                            <path d="M2 12h20" />
+                                        </svg>
+                                    </span>
+                                @endif
                                 <div class="min-w-0">
                                     <h3 class="truncate text-xl font-bold text-slate-900">{{ $plan->name }}</h3>
                                     @if ($plan->category)
@@ -176,7 +156,7 @@
 
                             <a href="{{ $plan->link ?: route('contact') }}" target="_blank" rel="noopener noreferrer"
                                 class="relative mt-auto flex items-center justify-center gap-2 rounded-full bg-linear-to-r from-brand-blue to-brand-hover px-8 py-3 text-center text-sm font-semibold text-white shadow-lg shadow-brand-blue/25 transition-all duration-300 hover:from-brand-hover hover:to-brand-active hover:-translate-y-0.5 hover:shadow-xl">
-                                Get Started
+                                {{ $plan->button_text ?: 'Get Started' }}
                                 <i
                                     class="fa-solid fa-arrow-right text-[10px] transition-transform duration-300 group-hover:translate-x-1"></i>
                             </a>

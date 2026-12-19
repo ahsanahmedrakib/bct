@@ -160,12 +160,24 @@
                         </div>
                         <div>
                             <label for="formImage" class="mb-1 block text-sm font-semibold text-slate-700">Photo <span id="imageRequired" class="text-red-500">*</span></label>
-                            <input type="file" id="formImage" accept="image/png,image/jpeg,image/jpg,image/webp,image/jfif"
-                                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-brand-blue file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-brand-hover">
-                            <p id="errorImage" class="mt-1 hidden text-xs text-red-500"></p>
-                            <div id="imagePreview" class="mt-3 hidden">
-                                <img id="previewImg" src="" alt="Preview"
-                                    class="h-48 w-40 rounded-lg border border-slate-200 object-cover shadow-sm">
+                            <div class="mt-1 flex items-start gap-4">
+                                <div
+                                    class="upload-box relative size-24 shrink-0 overflow-hidden rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 transition-colors hover:border-brand-blue">
+                                    <input type="file" id="formImage" accept="image/png,image/jpeg,image/jpg,image/webp,image/jfif"
+                                        class="absolute inset-0 z-20 size-full cursor-pointer opacity-0">
+                                    <div
+                                        class="upload-placeholder pointer-events-none flex size-full flex-col items-center justify-center gap-1 text-slate-400">
+                                        <i class="fa-solid fa-plus text-lg"></i>
+                                        <span class="text-[10px] font-bold uppercase tracking-wide">Upload</span>
+                                    </div>
+                                    <div id="imagePreview" class="upload-preview absolute inset-0 hidden">
+                                        <img id="previewImg" src="" alt="Preview" class="size-full object-cover">
+                                    </div>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <p class="text-xs text-slate-400">Click the box to add or replace the photo. PNG, JPG, WebP or JFIF.</p>
+                                    <p id="errorImage" class="mt-1 hidden text-xs text-red-500"></p>
+                                </div>
                             </div>
                         </div>
                     <div class="rounded-lg border border-slate-200 bg-slate-50 p-3">
@@ -309,18 +321,18 @@
                             class="flex size-6 items-center justify-center rounded-full text-[11px] text-white hover:scale-110 transition-transform ${icons[k].bg}">${icons[k].html}</a>`;
                     }).join("");
                 return `
-                <div data-sort-id="${m.id}" class="group rounded-xl border border-slate-200 bg-white overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                <div data-sort-id="${m.id}" class="group flex flex-col rounded-xl border border-slate-200 bg-white overflow-hidden shadow-sm hover:shadow-md transition-shadow">
                     <div class="relative h-52 overflow-hidden bg-slate-100">
                         <span class="absolute right-2 top-2 z-10 rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-semibold text-white">#${escapeHtml(m.sort_order || "—")}</span>
                         <img src="${escapeHtml(m.image || '')}" alt="${escapeHtml(m.name)}"
                             class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                             onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22200%22><rect fill=%22%23e2e8f0%22 width=%22400%22 height=%22200%22/><text x=%22200%22 y=%22100%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%2394a3b8%22 font-size=%2214%22>No Photo</text></svg>'">
                     </div>
-                    <div class="p-4">
+                    <div class="flex flex-1 flex-col p-4">
                         <span class="inline-block rounded-full bg-blue-50 px-2.5 py-1 text-[11px] font-semibold text-blue-700">${escapeHtml(m.role)}</span>
                         <h3 class="mt-2 text-sm font-bold text-slate-900 truncate">${escapeHtml(m.name)}</h3>
                         <div class="mt-2 flex items-center gap-1.5">${socials || '<span class="text-[11px] text-slate-400">No social links</span>'}</div>
-                        <div class="mt-3 flex items-center gap-1.5 border-t border-slate-100 pt-3">
+                        <div class="mt-auto flex items-center gap-1.5 border-t border-slate-100 pt-3">
                             <button type="button" data-action="edit" data-id="${m.id}"
                                 class="flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-[11px] font-semibold text-slate-600 hover:bg-slate-50">
                                 <i class="fa-solid fa-pen-to-square text-[10px]"></i> Edit

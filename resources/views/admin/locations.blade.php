@@ -282,7 +282,7 @@
                         <p class="mt-3 text-xs text-slate-600 leading-relaxed">${escapeHtml(loc.address || '')}</p>
                         <p class="mt-2 text-xs text-slate-500">${escapeHtml([loc.phone1, loc.phone2].filter(Boolean).join(" · "))}</p>
                         <p class="mt-0.5 text-xs text-slate-500">${escapeHtml(loc.email || '')}</p>
-                        <div class="mt-3 flex items-center gap-1.5 border-t border-slate-100 pt-3">
+                        <div class="mt-auto flex items-center gap-1.5 border-t border-slate-100 pt-3">
                             <button type="button" data-action="edit" data-id="${loc.id}"
                                 class="flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-[11px] font-semibold text-slate-600 hover:bg-slate-50">
                                 <i class="fa-solid fa-pen-to-square text-[10px]"></i> Edit

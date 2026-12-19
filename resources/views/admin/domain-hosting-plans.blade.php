@@ -48,7 +48,11 @@
         <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
             <div class="flex flex-col gap-3 border-b border-slate-200 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
                 <h2 class="text-sm font-bold text-slate-900">Your Domain & Hosting Plans</h2>
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                    <select id="filterCategory"
+                        class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-blue/40">
+                        <option value="">All Categories</option>
+                    </select>
                     <button id="refreshBtn" type="button"
                         class="flex items-center gap-2 rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">
                         <i class="fa-solid fa-rotate"></i> Refresh
@@ -172,6 +176,23 @@
                         <p class="mt-1 text-xs text-slate-400">Leave blank to link the button to the contact page.</p>
                         <p id="errorLink" class="mt-1 hidden text-xs text-red-500"></p>
                     </div>
+                    <div>
+                        <label for="formButtonText" class="mb-1 block text-sm font-semibold text-slate-700">Button Text</label>
+                        <input type="text" id="formButtonText"
+                            class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
+                            placeholder="e.g. Get Started">
+                        <p class="mt-1 text-xs text-slate-400">Text shown on the public plan button. Leave blank to use "Get Started".</p>
+                        <p id="errorButtonText" class="mt-1 hidden text-xs text-red-500"></p>
+                    </div>
+                    <div>
+                        <label for="formIcon" class="mb-1 block text-sm font-semibold text-slate-700">Card Icon</label>
+                        <select id="formIcon"
+                            class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue">
+                            <option value="">Default icon</option>
+                        </select>
+                        <p class="mt-1 text-xs text-slate-400">Optional. Shown on the public plan card. Leave as default to use the built-in globe icon. Add icons from the Icon page in the sidebar.</p>
+                        <p id="errorIconId" class="mt-1 hidden text-xs text-red-500"></p>
+                    </div>
                     <div class="flex items-center gap-3 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3">
                         <input type="checkbox" id="formFeatured"
                             class="size-4 rounded border-slate-300 text-brand-blue focus:ring-brand-blue">
@@ -244,6 +265,7 @@
         const errorState = document.getElementById("errorState");
         const gridWrap = document.getElementById("gridWrap");
         const plansGrid = document.getElementById("plansGrid");
+        const filterCategory = document.getElementById("filterCategory");
         const refreshBtn = document.getElementById("refreshBtn");
         const retryBtn = document.getElementById("retryBtn");
         const addPlanBtn = document.getElementById("addPlanBtn");
@@ -276,12 +298,13 @@
                             ${plan.featured ? '<span class="rounded-full bg-amber-500 px-2.5 py-0.5 text-[10px] font-bold text-white">Popular</span>' : ""}
                         </div>
                         ${plan.category ? `<span class="mt-1 inline-block rounded-full bg-blue-50 px-2.5 py-0.5 text-[10px] font-semibold text-blue-700">${escapeHtml(plan.category.name)}</span>` : ""}
+                        ${plan.icon ? `<span class="mt-1 ml-1 inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-600"><img src="${escapeHtml(plan.icon.image)}" alt="${escapeHtml(plan.icon.title)}" class="size-3.5 object-contain"> ${escapeHtml(plan.icon.title)}</span>` : ""}
                         ${plan.tagline ? `<p class="mt-1 text-xs text-slate-500">${escapeHtml(plan.tagline)}</p>` : ""}
                         <p class="mt-2 text-lg font-extrabold text-slate-900">${plan.price_prefix ? `<span class="text-xs font-medium text-slate-500">${escapeHtml(plan.price_prefix)} </span>` : ""}${escapeHtml(plan.price || '')}<span class="ml-1 text-xs font-normal text-slate-500">${escapeHtml(plan.period || '')}</span></p>
                         <ul class="mt-3 space-y-1.5">
                             ${(plan.features || []).map((f) => `<li class="flex items-center gap-2 text-xs text-slate-600"><i class="fa-solid fa-check text-brand-blue text-[10px]"></i>${escapeHtml(f)}</li>`).join("")}
                         </ul>
-                        <div class="mt-3 flex items-center gap-1.5 border-t border-slate-100 pt-3">
+                        <div class="mt-auto flex items-center gap-1.5 border-t border-slate-100 pt-3">
                             <button type="button" data-action="edit" data-id="${plan.id}"
                                 class="flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-[11px] font-semibold text-slate-600 hover:bg-slate-50">
                                 <i class="fa-solid fa-pen-to-square text-[10px]"></i> Edit
@@ -300,7 +323,8 @@
             const controller = new AbortController();
             const timeoutId = setTimeout(() => controller.abort(), 30000);
             try {
-                const listRes = await api(`/domain-hosting-plans`, { signal: controller.signal });
+                const query = filterCategory && filterCategory.value ? `?category_id=${encodeURIComponent(filterCategory.value)}` : "";
+                const listRes = await api(`/domain-hosting-plans${query}`, { signal: controller.signal });
 
                 if (listRes && listRes.ok) {
                     state.data = listRes.data || [];
@@ -322,6 +346,7 @@
             }
         }
 
+        filterCategory.addEventListener("change", loadPlans);
         refreshBtn.addEventListener("click", loadPlans);
         retryBtn.addEventListener("click", loadPlans);
 
@@ -337,6 +362,8 @@
         const formPeriod = document.getElementById("formPeriod");
         const formFeatures = document.getElementById("formFeatures");
         const formLink = document.getElementById("formLink");
+        const formButtonText = document.getElementById("formButtonText");
+        const formIcon = document.getElementById("formIcon");
         const formFeatured = document.getElementById("formFeatured");
         const formSortOrder = document.getElementById("formSortOrder");
         const formSubmitBtn = document.getElementById("formSubmitBtn");
@@ -369,6 +396,8 @@
                 formPeriod.value = plan.period || "";
                 formFeatures.value = (plan.features || []).join("\n");
                 formLink.value = plan.link || "";
+                formButtonText.value = plan.button_text || "";
+                formIcon.value = plan.icon_id || "";
                 formFeatured.checked = !!plan.featured;
                 formSortOrder.value = plan.sort_order || "";
             }
@@ -440,7 +469,7 @@
         });
 
         function clearErrors() {
-            ["errorName", "errorCategoryId", "errorTagline", "errorPricePrefix", "errorPrice", "errorPeriod", "errorFeatures", "errorLink", "errorSortOrder"].forEach(id => {
+            ["errorName", "errorCategoryId", "errorTagline", "errorPricePrefix", "errorPrice", "errorPeriod", "errorFeatures", "errorLink", "errorButtonText", "errorIconId", "errorSortOrder"].forEach(id => {
                 const el = document.getElementById(id);
                 el.textContent = "";
                 hide(el);
@@ -453,7 +482,7 @@
         }
 
         function showErrors(errors) {
-            ["name", "category_id", "tagline", "price_prefix", "price", "period", "features", "link", "sort_order"].forEach((key) => {
+            ["name", "category_id", "tagline", "price_prefix", "price", "period", "features", "link", "button_text", "icon_id", "sort_order"].forEach((key) => {
                 if (errors[key]) {
                     const id = "error" + key.split("_").map((p) => p.charAt(0).toUpperCase() + p.slice(1)).join("");
                     const el = document.getElementById(id);
@@ -483,6 +512,8 @@
             if (formPeriod.value.trim()) fd.append("period", formPeriod.value.trim());
             if (formFeatures.value.trim()) fd.append("features", formFeatures.value);
             if (formLink.value.trim()) fd.append("link", formLink.value.trim());
+            fd.append("button_text", formButtonText.value.trim());
+            fd.append("icon_id", formIcon.value || "");
             fd.append("featured", formFeatured.checked ? "1" : "0");
             if (formSortOrder.value) fd.append("sort_order", formSortOrder.value);
             if (id) fd.append("_method", "POST");
@@ -549,8 +580,21 @@
         async function loadCategoryOptions() {
             const res = await api("/categories/options?type=domain-hosting");
             if (res && res.ok) {
-                formCategory.innerHTML = '<option value="">Select a category</option>' +
-                    (res.data || []).map((c) => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join("");
+                const options = (res.data || []).map((c) => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join("");
+                formCategory.innerHTML = '<option value="">Select a category</option>' + options;
+                const currentFilter = filterCategory.value;
+                filterCategory.innerHTML = '<option value="">All Categories</option>' + options;
+                filterCategory.value = currentFilter;
+            }
+        }
+
+        async function loadIconOptions() {
+            const res = await api("/icons/options");
+            if (res && res.ok) {
+                const current = formIcon.value;
+                formIcon.innerHTML = '<option value="">Default icon</option>' +
+                    (res.data || []).map((i) => `<option value="${i.id}">${escapeHtml(i.title)}</option>`).join("");
+                formIcon.value = current;
             }
         }
 
@@ -562,6 +606,7 @@
             });
         });
         loadCategoryOptions();
+        loadIconOptions();
         loadPlans();
     })();
     </script>

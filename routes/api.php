@@ -90,6 +90,12 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('gallery/{galleryImage}', [AdminController::class, 'galleryUpdate'])->name('gallery.update');
         Route::delete('gallery/{galleryImage}', [AdminController::class, 'galleryDestroy'])->middleware('superadmin')->name('gallery.destroy');
 
+        Route::get('icons/options', [AdminController::class, 'iconOptions'])->name('icons.options');
+        Route::get('icons/{icon}', [AdminController::class, 'iconShow'])->name('icons.show');
+        Route::post('icons', [AdminController::class, 'iconStore'])->name('icons.store');
+        Route::post('icons/{icon}', [AdminController::class, 'iconUpdate'])->name('icons.update');
+        Route::delete('icons/{icon}', [AdminController::class, 'iconDestroy'])->middleware('superadmin')->name('icons.destroy');
+
         Route::get('blogs/{blogPost}', [AdminController::class, 'blogShow'])->name('blogs.show');
         Route::post('blogs', [AdminController::class, 'blogStore'])->name('blogs.store');
         Route::post('blogs/{blogPost}', [AdminController::class, 'blogUpdate'])->name('blogs.update');

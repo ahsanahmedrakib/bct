@@ -166,6 +166,14 @@
                         <p class="mt-1 text-xs text-slate-400">The public Buy button opens this link. Leave blank to link to the contact page.</p>
                         <p id="errorLink" class="mt-1 hidden text-xs text-red-500"></p>
                     </div>
+                    <div>
+                        <label for="formButtonText" class="mb-1 block text-sm font-semibold text-slate-700">Button Text</label>
+                        <input type="text" id="formButtonText"
+                            class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
+                            placeholder="e.g. Buy">
+                        <p class="mt-1 text-xs text-slate-400">Text shown on the public plan button. Leave blank to use "Buy".</p>
+                        <p id="errorButtonText" class="mt-1 hidden text-xs text-red-500"></p>
+                    </div>
                     <div class="flex items-center gap-3 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3">
                         <input type="checkbox" id="formFeatured"
                             class="size-4 rounded border-slate-300 text-brand-blue focus:ring-brand-blue">
@@ -275,7 +283,7 @@
                         <ul class="mt-3 space-y-1.5">
                             ${(plan.features || []).map((f) => `<li class="flex items-center gap-2 text-xs text-slate-600"><i class="fa-solid fa-check text-brand-blue text-[10px]"></i>${escapeHtml(f)}</li>`).join("")}
                         </ul>
-                        <div class="mt-3 flex items-center gap-1.5 border-t border-slate-100 pt-3">
+                        <div class="mt-auto flex items-center gap-1.5 border-t border-slate-100 pt-3">
                             <button type="button" data-action="edit" data-id="${plan.id}"
                                 class="flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-[11px] font-semibold text-slate-600 hover:bg-slate-50">
                                 <i class="fa-solid fa-pen-to-square text-[10px]"></i> Edit
@@ -331,6 +339,7 @@
         const formPeriod = document.getElementById("formPeriod");
         const formFeatures = document.getElementById("formFeatures");
         const formLink = document.getElementById("formLink");
+        const formButtonText = document.getElementById("formButtonText");
         const formFeatured = document.getElementById("formFeatured");
         const formSortOrder = document.getElementById("formSortOrder");
         const formSubmitBtn = document.getElementById("formSubmitBtn");
@@ -361,6 +370,7 @@
                 formPeriod.value = ((plan.period || "").toLowerCase().includes("year") ? "/Yearly" : (plan.period || "").toLowerCase().includes("month") ? "/Monthly" : "");
                 formFeatures.value = (plan.features || []).join("\n");
                 formLink.value = plan.link || "";
+                formButtonText.value = plan.button_text || "";
                 formFeatured.checked = !!plan.featured;
                 formSortOrder.value = plan.sort_order || "";
             }
@@ -432,7 +442,7 @@
         });
 
         function clearErrors() {
-            ["errorName", "errorCategoryId", "errorPrice", "errorPeriod", "errorFeatures", "errorLink", "errorSortOrder"].forEach(id => {
+            ["errorName", "errorCategoryId", "errorPrice", "errorPeriod", "errorFeatures", "errorLink", "errorButtonText", "errorSortOrder"].forEach(id => {
                 const el = document.getElementById(id);
                 el.textContent = "";
                 hide(el);
@@ -445,7 +455,7 @@
         }
 
         function showErrors(errors) {
-            ["name", "category_id", "price", "period", "features", "link", "sort_order"].forEach((key) => {
+            ["name", "category_id", "price", "period", "features", "link", "button_text", "sort_order"].forEach((key) => {
                 if (errors[key]) {
                     const id = "error" + key.split("_").map((p) => p.charAt(0).toUpperCase() + p.slice(1)).join("");
                     const el = document.getElementById(id);
@@ -473,6 +483,7 @@
             fd.append("period", formPeriod.value.trim());
             if (formFeatures.value.trim()) fd.append("features", formFeatures.value);
             fd.append("link", formLink.value.trim());
+            fd.append("button_text", formButtonText.value.trim());
             fd.append("featured", formFeatured.checked ? "1" : "0");
             if (formSortOrder.value) fd.append("sort_order", formSortOrder.value);
             if (id) fd.append("_method", "POST");

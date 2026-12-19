@@ -27,6 +27,104 @@
     @stack('styles')
 
     <style>
+        /* Slightly larger base size so the whole admin panel is easier to read. */
+        html.admin-layout {
+            font-size: 18px;
+        }
+
+        /* Bigger, bolder buttons so actions stand out. */
+        main button {
+            font-weight: 700;
+        }
+
+        main button:not(.size-6):not(.size-8):not([data-page]) {
+            min-height: 2.4rem;
+            font-size: 0.8125rem;
+        }
+
+        /* Selects (category filter, page size, forms) match the button size. */
+        main select {
+            min-height: 2.4rem;
+            font-size: 0.8125rem;
+            font-weight: 600;
+        }
+
+        /* Larger edit / delete icons and their labels. */
+        main [data-action] {
+            font-size: 0.8125rem;
+        }
+
+        main [data-action] i {
+            font-size: 0.9rem;
+        }
+
+        /* Category filter, Refresh and Edit controls get a 2px border. */
+        main #filterCategory,
+        main #refreshBtn,
+        main [data-action="edit"] {
+            border-width: 2px !important;
+            border-style: solid !important;
+        }
+
+        main [data-action="edit"] {
+            border-color: #94a3b8 !important;
+        }
+
+        main [data-action="edit"]:hover {
+            border-color: #157cc1 !important;
+            background-color: #eff6ff !important;
+            color: #157cc1 !important;
+        }
+
+        /* Icon-only action buttons get a bigger hit area. */
+        main button.size-8[data-action],
+        main button.size-8[data-close-modal] {
+            width: 2.5rem;
+            height: 2.5rem;
+        }
+
+        main button[data-close-modal] i {
+            font-size: 0.95rem;
+        }
+
+        /* Bigger remove (x) buttons on multi-image previews. */
+        main [data-remove-gallery],
+        main [data-remove-new-gallery] {
+            width: 1.75rem;
+            height: 1.75rem;
+            font-size: 0.85rem;
+        }
+
+        /* Delete and cancel buttons are filled red. */
+        main [data-action="delete"],
+        main button[data-close-modal] {
+            background-color: #dc2626 !important;
+            border-color: #dc2626 !important;
+            color: #ffffff !important;
+        }
+
+        main [data-action="delete"]:hover,
+        main button[data-close-modal]:hover {
+            background-color: #b91c1c !important;
+            border-color: #b91c1c !important;
+            color: #ffffff !important;
+        }
+
+        main [data-action="delete"] i,
+        main button[data-close-modal] i {
+            color: #ffffff !important;
+        }
+
+        /* Square upload box: show the "+ upload" placeholder only while
+           there is no preview image inside it. */
+        .upload-box:has(.upload-preview:not(.hidden)) .upload-placeholder {
+            display: none;
+        }
+
+        .upload-box:has(.upload-preview:not(.hidden)) {
+            border-style: solid;
+        }
+
         /* Regular admins can add, update and view, but never delete. */
         html[data-admin-role="admin"] [data-action="delete"] {
             display: none !important;
@@ -83,6 +181,13 @@
                     <i
                         class="fa-solid fa-gauge w-5 text-center {{ request()->routeIs('admin.dashboard-view') ? 'text-white' : 'text-brand-blue' }}"></i>
                     Dashboard
+                </a>
+                <a href="{{ route('admin.icons') }}"
+                    class="mt-0.5 ml-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium {{ request()->routeIs('admin.icons') ? 'bg-brand-blue text-white' : 'text-slate-200 hover:bg-white/10' }}"
+                    data-smooth>
+                    <i
+                        class="fa-solid fa-icons w-5 text-center {{ request()->routeIs('admin.icons') ? 'text-white' : 'text-brand-blue' }}"></i>
+                    Icon
                 </a>
 
                 <p class="mt-4 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Administration

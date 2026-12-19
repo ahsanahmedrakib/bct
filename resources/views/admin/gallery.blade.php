@@ -139,12 +139,24 @@
                 <div class="space-y-4">
                     <div>
                         <label for="formImage" class="mb-1 block text-sm font-semibold text-slate-700">Image <span id="imageRequired" class="text-red-500">*</span></label>
-                        <input type="file" id="formImage" accept="image/png,image/jpeg,image/jpg,image/webp"
-                            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-brand-blue file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-brand-hover">
-                        <p id="errorImage" class="mt-1 hidden text-xs text-red-500"></p>
-                        <div id="imagePreview" class="mt-3 hidden">
-                            <img id="previewImg" src="" alt="Preview"
-                                class="h-48 w-full rounded-lg border border-slate-200 object-cover shadow-sm">
+                        <div class="mt-1 flex items-start gap-4">
+                            <div
+                                class="upload-box relative size-24 shrink-0 overflow-hidden rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 transition-colors hover:border-brand-blue">
+                                <input type="file" id="formImage" accept="image/png,image/jpeg,image/jpg,image/webp"
+                                    class="absolute inset-0 z-20 size-full cursor-pointer opacity-0">
+                                <div
+                                    class="upload-placeholder pointer-events-none flex size-full flex-col items-center justify-center gap-1 text-slate-400">
+                                    <i class="fa-solid fa-plus text-lg"></i>
+                                    <span class="text-[10px] font-bold uppercase tracking-wide">Upload</span>
+                                </div>
+                                <div id="imagePreview" class="upload-preview absolute inset-0 hidden">
+                                    <img id="previewImg" src="" alt="Preview" class="size-full object-cover">
+                                </div>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <p class="text-xs text-slate-400">Click the box to add or replace the image. PNG, JPG or WebP.</p>
+                                <p id="errorImage" class="mt-1 hidden text-xs text-red-500"></p>
+                            </div>
                         </div>
                     </div>
                     <div>
@@ -253,7 +265,7 @@
                     </div>
                     <div class="flex flex-1 flex-col p-4">
                         <p class="truncate text-xs font-medium text-slate-500" title="${escapeHtml(img.image)}">${escapeHtml(img.image)}</p>
-                        <div class="mt-3 flex items-center gap-1.5 border-t border-slate-100 pt-3">
+                        <div class="mt-auto flex items-center gap-1.5 border-t border-slate-100 pt-3">
                             <button type="button" data-action="edit" data-id="${img.id}"
                                 class="flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-[11px] font-semibold text-slate-600 hover:bg-slate-50">
                                 <i class="fa-solid fa-pen-to-square text-[10px]"></i> Edit

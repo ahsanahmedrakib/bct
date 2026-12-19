@@ -16,6 +16,7 @@ class PricingPlan extends Model
         'period',
         'features',
         'link',
+        'button_text',
         'featured',
         'seed',
         'sort_order',

@@ -40,6 +40,7 @@ class PricingPlanSeeder extends Seeder
                     'price' => $plan['price'],
                     'period' => $plan['period'],
                     'features' => $plan['features'],
+                    'button_text' => 'Buy',
                     'featured' => $plan['featured'],
                     'seed' => true,
                     'sort_order' => $index + 1,

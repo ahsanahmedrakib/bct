@@ -165,7 +165,7 @@
         {{-- Default to the first pricing category (not "all"); fall back to
              'all' only when no plan has a category yet (seed/uncategorized). --}}
         <div class="max-w-365 mx-auto px-4 sm:px-6 lg:px-8"
-            x-data="{ active: '{{ !empty($pricingCategories) && $pricingCategories->count() ? $pricingCategories->first()->id : 'all' }}', filtering: false, busy: false, selectCategory(id) { if (this.busy || String(this.active) === String(id)) return; this.busy = true; this.filtering = true; const grid = this.$refs.filterGrid; const startHeight = grid ? grid.offsetHeight : 0; if (grid) { grid.style.height = startHeight + 'px'; grid.style.overflow = 'hidden'; } setTimeout(() => { this.active = id; this.filtering = false; this.$nextTick(() => { if (!grid) { this.busy = false; return; } grid.style.height = 'auto'; const endHeight = grid.offsetHeight; grid.style.height = startHeight + 'px'; void grid.offsetHeight; grid.style.transition = 'height 0.35s ease, opacity 0.25s ease'; grid.style.height = endHeight + 'px'; setTimeout(() => { grid.style.height = ''; grid.style.overflow = ''; grid.style.transition = ''; this.busy = false; }, 360); }); }, 160); } }">
+            x-data="{ active: '{{ !empty($pricingCategories) && $pricingCategories->count() ? $pricingCategories->first()->id : 'all' }}', selectCategory(id) { this.active = id; } }">
             <div class="reveal reveal-fade-up text-center mb-6">
                 <span class="inline-block text-brand-blue font-bold text-sm uppercase tracking-wider mb-3">Pick The Best
                     Option For You</span>
@@ -177,8 +177,7 @@
                     class="reveal reveal-fade-up mb-12 flex flex-wrap items-center justify-center gap-3" />
             @endif
 
-            <div class="reveal reveal-fade-up grid sm:grid-cols-2 lg:grid-cols-3 gap-8 transition-all duration-300 ease-out"
-                x-ref="filterGrid" :class="filtering ? 'opacity-0' : 'opacity-100'">
+            <div class="reveal reveal-fade-up grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
                 @forelse ($plans as $plan)
                     <div x-show="active === 'all' || String(active) === '{{ $plan->category_id }}'" x-cloak
                         class="group relative rounded-lg bg-white p-8 flex flex-col h-full border-2 border-brand-blue/40 shadow-[0_16px_42px_-16px_rgba(21,124,193,0.42)] transition-all duration-300 hover:-translate-y-1.5 hover:border-brand-blue hover:shadow-[0_30px_58px_-20px_rgba(21,124,193,0.55)]">
@@ -260,7 +259,7 @@
                         <a href="{{ $planLink }}"
                             @if ($isExternalLink) target="_blank" rel="noopener noreferrer" @endif
                             class="relative mt-auto block text-center font-semibold rounded-full px-8 py-3.5 text-white bg-linear-to-r from-brand-blue to-brand-hover shadow-lg shadow-brand-blue/25 transition-all duration-300 hover:from-brand-hover hover:to-brand-active hover:shadow-xl hover:-translate-y-0.5">
-                            Buy
+                            {{ $plan->button_text ?: 'Buy' }}
                         </a>
                     </div>
                 @empty

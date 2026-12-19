@@ -38,6 +38,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/team', [App\Http\Controllers\AdminController::class, 'teamView'])->name('team');
     Route::get('/hero-slides', [App\Http\Controllers\AdminController::class, 'heroSlideView'])->name('hero-slides');
     Route::get('/gallery', [App\Http\Controllers\AdminController::class, 'galleryView'])->name('gallery');
+    Route::get('/icons', [App\Http\Controllers\AdminController::class, 'iconView'])->name('icons');
     Route::get('/blogs', [App\Http\Controllers\AdminController::class, 'blogView'])->name('blogs');
     Route::get('/pricing-plans', [App\Http\Controllers\AdminController::class, 'pricingView'])->name('pricing-plans');
     Route::get('/internet-hero-slides', [App\Http\Controllers\AdminController::class, 'internetHeroSlideView'])->name('internet-hero-slides');
@@ -59,6 +60,7 @@ Route::get('/api/admin/case-studies', [App\Http\Controllers\AdminController::cla
 Route::get('/api/admin/team', [App\Http\Controllers\AdminController::class, 'teamApiGateway']);
 Route::get('/api/admin/hero-slides', [App\Http\Controllers\AdminController::class, 'heroSlideApiGateway']);
 Route::get('/api/admin/gallery', [App\Http\Controllers\AdminController::class, 'galleryApiGateway']);
+Route::get('/api/admin/icons', [App\Http\Controllers\AdminController::class, 'iconApiGateway']);
 Route::get('/api/admin/blogs', [App\Http\Controllers\AdminController::class, 'blogApiGateway']);
 Route::get('/api/admin/pricing-plans', [App\Http\Controllers\AdminController::class, 'pricingApiGateway']);
 Route::get('/api/admin/internet-hero-slides', [App\Http\Controllers\AdminController::class, 'internetHeroSlideApiGateway']);
